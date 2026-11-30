@@ -1,7 +1,15 @@
 📌 8 SKILLS DE GEMINI PARA DOCENTES · PROMPTS MEJORADOS PARA CREARLAS
 
 Cómo se usan: copia el prompt en un chat de Gemini, adjunta los documentos que se indican (si los tienes) y pulsa «Permitir» cuando Gemini te pregunte si quieres guardar la skill. Después, en cualquier conversación nueva, basta con pedir lo que necesites.
+Truco: si pides las fichas en PDF, sube después el logo de tu centro y pide: «Actualiza esta skill para incluir este logotipo sin fondo en la cabecera de todos los PDF».
 Regla de oro: nunca escribas nombres reales del alumnado.
+
+NORMATIVA ANDALUZA DE REFERENCIA (la usan las skills)
+• Decreto 101/2023, de 9 de mayo: ordenación y currículo de Educación Primaria en Andalucía.
+• Orden de 30 de mayo de 2023: desarrolla el currículo de Primaria (Anexo II: competencias específicas, criterios de evaluación y saberes básicos de cada área), regula la atención a la diversidad (basada en el DUA), la evaluación y el tránsito.
+• Instrucciones de 21 de junio de 2023: tratamiento de la lectura (30 minutos diarios de lectura planificada; comprensión literal, inferencial y valorativa; fluidez).
+• Instrucciones de 18 de junio de 2024: fomento del razonamiento matemático a través del planteamiento y la resolución de retos y problemas.
+• Orden de 28 de junio de 2011 (y sus modificaciones) e instrucciones anuales de enseñanza bilingüe.
 
 ==================================================
 1️⃣ PROGRAMACIÓN Y SITUACIONES DE APRENDIZAJE (LOMLOE · Andalucía)
@@ -21,7 +29,7 @@ Estructura obligatoria de la SdA:
 3. Producto final claro, tangible y transferible.
 4. Secuencia didáctica por sesiones organizada en fases (activación/motivación, exploración/estructuración, aplicación/producto final y evaluación), detallando actividades, agrupamientos y recursos en cada sesión.
 5. Medidas de atención a la diversidad desde el Diseño Universal para el Aprendizaje (DUA), organizadas en sus tres principios (implicación, representación, acción y expresión), más adaptaciones específicas si se indicaron NEAE.
-6. Evaluación: instrumentos concretos vinculados a cada criterio (no genéricos) y una rúbrica de 4 niveles de logro (1. Iniciado, 2. En proceso, 3. Adquirido, 4. Avanzado) basada literalmente en los criterios de evaluación seleccionados.
+6. Evaluación: instrumentos concretos vinculados a cada criterio (no genéricos) y una rúbrica de cinco niveles de logro coherentes con la calificación en Andalucía (Insuficiente, Suficiente, Bien, Notable y Sobresaliente), con descriptores observables y graduados, basada literalmente en los criterios de evaluación seleccionados.
 
 Regla crítica anti-alucinación: nunca inventes ni deduzcas códigos, criterios ni saberes básicos. Si falta el documento curricular del área o no encuentras un dato en los adjuntos, detente e indícamelo antes de redactar.
 
