@@ -1692,6 +1692,26 @@ nav.pestanas{padding-top:10px;padding-bottom:10px;margin-top:-4px;margin-bottom:
   .barra-top,.ses-progreso{display:none!important}
   main{margin:0;box-shadow:none;border-radius:0;background:#fff}
 }
+/* ── PRUEBA ANIMADA (AnimatedWebs): red neuronal viva en la cabecera ── */
+header.cab .rn-vivo{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent 18%,#000 48%);mask:linear-gradient(90deg,transparent 18%,#000 48%)}
+header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
+@media (prefers-reduced-motion:no-preference){
+  .marca h1{position:relative;background-size:220% 100%!important;
+    background-image:linear-gradient(95deg,var(--turquesa) 0%,#7FF2F2 18%,#fff 36%,#fff 52%,#BFFAFA 60%,#fff 68%,#fff 100%)!important;
+    animation:brilloTit 7s ease-in-out 1.6s infinite!important}
+  @keyframes brilloTit{0%,55%{background-position:100% 0}80%,100%{background-position:0 0}}
+  .intro-ya .marca h1 .l{display:inline-block;opacity:0;transform:translateY(.35em);animation:letraSube .6s cubic-bezier(.16,1,.3,1) forwards}
+  @keyframes letraSube{to{opacity:1;transform:none}}
+  .marca p{opacity:0;transform:translateY(14px)}
+  .intro-ya .marca p{animation:subeSuave .8s cubic-bezier(.16,1,.3,1) .75s forwards}
+  @keyframes subeSuave{to{opacity:1;transform:none}}
+  .marca::after{transform-origin:left;transform:scaleX(0)}
+  .intro-ya .marca::after{animation:barraCrece .9s cubic-bezier(.16,1,.3,1) 1.1s forwards}
+  @keyframes barraCrece{to{transform:scaleX(1)}}
+  .aparece{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+  .aparece.visto{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -6042,7 +6062,7 @@ document.addEventListener('click', async e => {
 });
 // ── Aviso de novedades (una sola vez en cada dispositivo) ──
 (function () {
-  const ID = 'formacion-novedades-2026-11-29-github';
+  const ID = 'formacion-novedades-2026-12-05-cabecera';
   if (typeof esPonente === 'function' && !esPonente()) return;
   try { if (localStorage.getItem(ID)) return; } catch (e) { return; }
   const d = document.createElement('div');
@@ -6050,7 +6070,7 @@ document.addEventListener('click', async e => {
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(27,42,78,.45);display:flex;align-items:center;justify-content:center;padding:16px';
   d.innerHTML = '<div style="background:#fff;max-width:440px;width:100%;border-radius:16px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25)">'
     + '<div style="font-family:var(--display);font-size:1.3rem;font-weight:600;margin-bottom:8px">Novedades</div>'
-    + '<p style="margin-bottom:14px">🎬 Nuevo vídeo «Publica tu app con GitHub Pages» en la parte de subir la app a GitHub.</p>'
+    + '<p style="margin-bottom:14px">✨ Nueva cabecera animada: la red neuronal cobra vida.</p>'
     + '<button class="btn azul" style="width:100%">Entendido</button></div>';
   d.querySelector('button').onclick = () => { try { localStorage.setItem(ID, '1'); } catch (e) {} d.remove(); };
   document.body.appendChild(d);
@@ -6615,6 +6635,80 @@ body.rc-abierto .rc-lanzar{display:none}
     return h + '</div>';
   };
   document.addEventListener('panel', () => { if (!capa.hidden) pintarCapa(); });
+})();
+</script>
+<script>
+/* PRUEBA ANIMADA (AnimatedWebs): red neuronal con impulsos de luz, título por letras y tarjetas que aparecen */
+(function(){
+  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Título letra a letra (el texto se mantiene accesible)
+  var h=document.getElementById('tituloFormacion'),hecho=false;
+  function intro(){
+    if(hecho)return;hecho=true;
+    if(h){var t=h.textContent;h.setAttribute('aria-label',t);
+      h.innerHTML=t.split('').map(function(c,i){return c===' '?' ':'<span class="l" aria-hidden="true" style="animation-delay:'+(0.15+i*0.045)+'s">'+c+'</span>';}).join('');
+      h.style.backgroundImage='none';h.style.color='#fff';
+      setTimeout(function(){h.style.transition='color .9s';h.textContent=t;h.style.backgroundImage='';h.style.color='';},1500);}
+    document.body.classList.add('intro-ya');
+  }
+  if(quieto)document.body.classList.add('intro-ya');
+  else{var pu=document.getElementById('puerta');
+    function mira(){if(!pu||!pu.classList.contains('ver'))intro();}
+    setTimeout(mira,150);
+    if(pu)new MutationObserver(function(){setTimeout(mira,50);}).observe(pu,{attributes:true,attributeFilter:['class']});}
+  // Red neuronal en canvas
+  var cab=document.querySelector('header.cab');
+  if(cab&&!quieto){
+    var cv=document.createElement('canvas');cv.className='rn-vivo';cv.setAttribute('aria-hidden','true');
+    cab.insertBefore(cv,cab.firstChild);cab.classList.add('vivo');
+    var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(1.5,devicePixelRatio||1),N=[],L=[],P=[],mx=0,my=0,tx=0,ty=0,ult=0,id=0;
+    function crea(){
+      var r=cab.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n=W<700?24:44;N=[];L=[];P=[];
+      for(var i=0;i<n;i++)N.push({x:W*(.32+Math.random()*.66),y:H*(.05+Math.random()*.9),r:Math.random()<.2?3.6:2.2,f:Math.random()*6.28,v:Math.random()<.2});
+      for(i=0;i<n;i++){var d=N.map(function(o,j){return{j:j,d:Math.hypot(o.x-N[i].x,o.y-N[i].y)}}).sort(function(a,b){return a.d-b.d});
+        for(var k=1;k<=3;k++){var j=d[k].j;if(j>i||!L.some(function(l){return l.a===j&&l.b===i}))L.push({a:i,b:j});}}
+    }
+    function pulso(){var l=L[Math.random()*L.length|0];if(l)P.push({l:l,t:0,s:.006+Math.random()*.008,inv:Math.random()<.5});}
+    function dibuja(ts){
+      id=requestAnimationFrame(dibuja);
+      if(ts-ult<33)return;ult=ts;
+      tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+      ctx.clearRect(0,0,W,H);
+      var s=ts/1000;
+      function pos(o){return{x:o.x+Math.sin(s*.3+o.f)*4+tx*o.r*3,y:o.y+Math.cos(s*.25+o.f)*4+ty*o.r*3};}
+      var Q=N.map(pos);
+      ctx.lineWidth=1;
+      L.forEach(function(l){var a=Q[l.a],b=Q[l.b],g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+        g.addColorStop(0,'rgba(0,213,213,.28)');g.addColorStop(1,'rgba(128,87,245,.28)');
+        ctx.strokeStyle=g;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();});
+      if(P.length<14&&Math.random()<.25)pulso();
+      P=P.filter(function(p){p.t+=p.s*2;if(p.t>=1){N[p.inv?p.l.a:p.l.b].brillo=1;return false;}
+        var a=Q[p.inv?p.l.b:p.l.a],b=Q[p.inv?p.l.a:p.l.b],x=a.x+(b.x-a.x)*p.t,y=a.y+(b.y-a.y)*p.t;
+        var g=ctx.createRadialGradient(x,y,0,x,y,9);g.addColorStop(0,'rgba(200,255,255,.95)');g.addColorStop(1,'rgba(0,213,213,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,9,0,6.28);ctx.fill();return true;});
+      N.forEach(function(o,i){var q=Q[i],b=o.brillo||0;o.brillo=b*.92;
+        var hr=o.r*(4+b*5),g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,hr);
+        g.addColorStop(0,o.v?'rgba(201,184,255,'+(.35+b*.5)+')':'rgba(127,255,255,'+(.35+b*.5)+')');g.addColorStop(1,'rgba(0,213,213,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,hr,0,6.28);ctx.fill();
+        ctx.fillStyle=o.v?'#C9B8FF':'#8FFFFF';ctx.beginPath();ctx.arc(q.x,q.y,o.r,0,6.28);ctx.fill();});
+    }
+    crea();id=requestAnimationFrame(dibuja);
+    var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(crea,200);});
+    cab.addEventListener('pointermove',function(e){var r=cab.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+    cab.addEventListener('pointerleave',function(){mx=my=0;});
+    document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(id);else id=requestAnimationFrame(dibuja);});
+    // sin gastar si la cabecera no se ve
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){cancelAnimationFrame(id);id=requestAnimationFrame(dibuja);}else cancelAnimationFrame(id);}).observe(cab);
+  }
+  // Tarjetas que aparecen al bajar
+  if(!quieto&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
+    function marca(){document.querySelectorAll('section.panel.activo :is(.ficha,.obra,.actividad,.ses-tarjeta,.mat,.vcard,.nivel,.tarjeta):not(.aparece)').forEach(function(el,i){
+      var r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('aparece');el.style.transitionDelay=(i%3)*60+'ms';io.observe(el);});}
+    setTimeout(marca,300);
+    document.addEventListener('click',function(e){if(e.target.closest('.pestana'))setTimeout(marca,120);});
+  }
 })();
 </script>
 </body>
