@@ -40,6 +40,11 @@
   function listo(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
 
   listo(function () {
+    /* 0. En la página de prueba, quitar el nombre extra que se pone en las páginas internas */
+    if (/index-prueba/.test(location.pathname)) {
+      var mc = document.querySelector('.cd-marca'), h1m = mc && mc.querySelector('h1');
+      if (h1m) { mc.parentNode.insertBefore(h1m, mc); mc.remove(); }
+    }
     /* 1. Barra de progreso y desplazamiento suave de la foto */
     var barra = document.createElement('div'); barra.className = 'ca-barra'; barra.setAttribute('aria-hidden', 'true');
     document.body.appendChild(barra);
