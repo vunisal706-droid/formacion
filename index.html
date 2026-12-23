@@ -1256,6 +1256,11 @@ body.dv-pizarra .dv-buzon:not(.tiene){display:none}
 .gp-p{background:#fff;border:1.5px solid var(--linea);border-radius:18px;transition:opacity .2s}
 .gp-p>summary{list-style:none;display:grid;grid-template-columns:104px 38px 1fr auto auto;gap:12px;align-items:center;padding:14px 16px;cursor:pointer}
 .gp-p>summary::-webkit-details-marker{display:none}
+.gp-casa{background:#fff;border:1.5px dashed var(--linea);border-radius:18px}
+.gp-casa>summary{list-style:none;display:flex;gap:12px;align-items:center;padding:13px 16px;cursor:pointer}
+.gp-casa>summary::-webkit-details-marker{display:none}
+.gp-casa[open]{border-style:solid;border-color:var(--ses)}.gp-casa[open]>summary{border-bottom:1px solid var(--linea)}
+.gp-casa .gp-t{font-size:1.06rem}.gp-casa .gp-texto p{font-size:1.05rem}
 .gp-h{font:800 1.05rem var(--display);color:var(--ses);font-variant-numeric:tabular-nums;white-space:nowrap}
 .gp-total{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:#FFF7E6;border:1px solid #F5D9A8;color:var(--tinta);font-size:.98rem}
 .gp-h small{font-size:.8em;font-weight:700;opacity:.7}
@@ -1722,7 +1727,6 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
   <button class="pestana" role="tab" id="t-s1" aria-controls="panel-s1" data-panel="s1">Sesión 1</button>
   <button class="pestana" role="tab" id="t-s2" aria-controls="panel-s2" data-panel="s2">Sesión 2</button>
   <button class="pestana" role="tab" id="t-s3" aria-controls="panel-s3" data-panel="s3">Sesión 3</button>
-  <button class="pestana" role="tab" id="t-s4" aria-controls="panel-s4" data-panel="s4">Sesión 4</button>
   <button class="pestana" role="tab" id="t-materiales" aria-controls="panel-materiales" data-panel="materiales"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>Materiales</button>
   <button class="pestana" role="tab" id="t-galeria" aria-controls="panel-galeria" data-panel="galeria"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>Galería</button>
   <button class="pestana solo-ponente" role="tab" id="t-directo" aria-controls="panel-directo" data-panel="directo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>Directo</button>
@@ -1741,7 +1745,7 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
 <div class="pestanas-borde"></div>
 
 <main>
-<div class="ses-progreso" id="sesProgreso" aria-hidden="true" hidden><span>1</span><i></i><span>2</span><i></i><span>3</span><i></i><span>4</span></div>
+<div class="ses-progreso" id="sesProgreso" aria-hidden="true" hidden><span>1</span><i></i><span>2</span><i></i><span>3</span></div>
 
 <!-- ═════════════════════ PRESENTACIÓN ═════════════════════ -->
 <section class="panel" id="panel-directo" role="tabpanel" aria-labelledby="t-directo">
@@ -1867,7 +1871,7 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
   </details>
 </section>
 
-<!-- ═════════════════════ SESIÓN 1 · Las apps del cole ═════════════════════ -->
+<!-- ═════════════════════ SESIÓN 1 ═════════════════════ -->
 <section class="panel" id="panel-s1" role="tabpanel" aria-labelledby="t-s1">
 
   <div class="arranque-barra solo-ponente no-imprimir">
@@ -1883,10 +1887,10 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
   </div>
 
   <div class="intro">
-    <p class="ses-etq">Sesión 1 de 4 · Mes 1 · Primero ver, después elegir</p>
+    <p class="ses-etq">Sesión 1 de 3 · Mes 1 · Primero ver, después elegir</p>
     <h2>Las apps del cole</h2>
   </div>
-  <p class="ses-lleva"><strong>Te llevas:</strong> todas las apps del cole vistas y las que más te interesen probadas en tu móvil, un juego hecho por ti con Gemini y la app que tu centro pondrá en marcha en la sesión 4, elegida por votación.</p>
+  <p class="ses-lleva"><strong>Te llevas:</strong> todas las apps del cole vistas y las que más te interesen probadas en tu móvil, un juego hecho por ti con Gemini y la app que más le interesa a tu centro, elegida por votación.</p>
   <p><strong>Antes de venir:</strong> el móvil con batería y, si puede ser, un ordenador por pareja con <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> abierto y funcionando.</p>
 
   <section class="entra" id="entrar-web" aria-labelledby="entraTit">
@@ -1914,7 +1918,7 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
         <span class="entra-num">3</span>
         <h4>⌨️ Escribiendo la dirección</h4>
         <a class="entra-url" href="https://vunisal706-droid.github.io/formacion/" target="_blank" rel="noopener">vunisal706-droid.github.io/<wbr>formacion</a>
-        <p>Guárdala en favoritos: te servirá en las cuatro sesiones y para volver desde casa.</p>
+        <p>Guárdala en favoritos: te servirá en las tres sesiones y para volver desde casa.</p>
       </div>
     </div>
     <div class="entra-clave">
@@ -1957,24 +1961,23 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
   <div class="gp-cab"><p class="gp-ayuda">Cada parte de la sesión, en orden. Ábrela para leer lo que se cuenta y ver el material. Con <b>✓</b> se marca como vista y se pliega.</p><p class="gp-reinicio solo-ponente no-imprimir"><button class="enlace" data-gpreset="s1">Desmarcar todas</button> · <button class="enlace" data-gptodo="s1">Abrir todas</button></p></div>
   <div class="gp">
   <details class="gp-p" id="parte-s1-0" data-sid="s1" data-i="0"><summary><span class="gp-h">0:00<small>–0:06</small></span><span class="gp-n">1</span><span class="gp-t">Bienvenida</span><span class="gp-min">6 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Buenas tardes y gracias por estar aquí. Soy director de un colegio público y maestro de Pedagogía Terapéutica. No soy informático ni programador: todo lo que vais a ver estos meses lo he hecho hablando con una inteligencia artificial, igual que vais a hacer vosotros.</p><p>Esta formación tiene cuatro sesiones, una al mes. Hoy es la sesión de ver: os enseño las apps que usamos en mi colegio, las probáis en vuestro móvil, hacéis un pequeño juego y votáis cuál queréis para vuestro centro. A partir de la segunda sesión, el protagonismo es vuestro: cada sesión termina con algo hecho por vosotros.</p><p>La forma de trabajar es sencilla: primero vemos algo que funciona, después lo hacemos, y la teoría justa llega cuando ya habéis hecho algo. Entre sesión y sesión os propondré un reto pequeño para usar en clase. No hace falta apuntar nada: todo lo que digamos está en esta web, en la pestaña de cada sesión.</p></div><div class="gp-mat"><div class="infog-grid comic-grid"><figure class="comic-card"><button type="button" class="comic-abrir" data-base="materiales/comics/de-la-servilleta-al-movil" data-v="3" data-tit="De la servilleta al móvil" aria-label="Leer el cómic viñeta a viñeta: De la servilleta al móvil"><img src="materiales/comics/de-la-servilleta-al-movil-mini.jpg?v=3" alt="Cómic: De la servilleta al móvil" width="800" height="420" loading="lazy"><span class="comic-badge">Cómic · 6 viñetas</span><span class="comic-leer" aria-hidden="true">▶ Leer viñeta a viñeta</span></button><figcaption><div><b>De la servilleta al móvil</b><small>Una idea del recreo y cuatro sesiones</small></div><span class="infog-acc"><a href="materiales/comics/de-la-servilleta-al-movil.pdf?v=3" download>PDF</a><a href="materiales/comics/de-la-servilleta-al-movil.jpg?v=3" download>Imagen</a></span></figcaption></figure></div><div class="infog-grid no-imprimir-no"><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/camino-4-sesiones.jpg" data-tit="De la idea a la app en 4 sesiones" aria-label="Ampliar la infografía: De la idea a la app en 4 sesiones"><img src="materiales/infografias/camino-4-sesiones-mini.jpg" alt="Infografía: De la idea a la app en 4 sesiones" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>De la idea a la app en 4 sesiones</b><span class="infog-acc"><a href="materiales/infografias/camino-4-sesiones.pdf" download>PDF</a><a href="materiales/infografias/camino-4-sesiones.jpg" download>Imagen</a></span></figcaption></figure></div><div class="diapos lamina"><div class="diapo" aria-roledescription="diapositiva" data-notas="Bienvenida. Presentarse en 30 segundos: director y maestro de PT, no programador. Cuatro sesiones, una al mes: hoy la muestra de apps y, desde la segunda, cada persona hace las suyas.">
+  <div class="gp-c"><div class="gp-texto"><p>Buenas tardes y gracias por estar aquí. Soy director de un colegio público y maestro de Pedagogía Terapéutica. No soy informático ni programador: todo lo que vais a ver estos meses lo he hecho hablando con una inteligencia artificial, igual que vais a hacer vosotros.</p><p>Esta formación tiene tres sesiones. Hoy es la sesión de ver: os enseño las apps que usamos en mi colegio, las probáis en vuestro móvil, hacéis un pequeño juego y votáis cuál queréis para vuestro centro. A partir de la segunda sesión, el protagonismo es vuestro: cada sesión termina con algo hecho por vosotros.</p><p>La forma de trabajar es sencilla: primero vemos algo que funciona, después lo hacemos, y la teoría justa llega cuando ya habéis hecho algo. Entre sesión y sesión os propondré un reto pequeño para usar en clase. No hace falta apuntar nada: todo lo que digamos está en esta web, en la pestaña de cada sesión.</p></div><div class="gp-mat"><div class="infog-grid comic-grid"><figure class="comic-card"><button type="button" class="comic-abrir" data-base="materiales/comics/de-la-servilleta-al-movil" data-v="3" data-tit="De la servilleta al móvil" aria-label="Leer el cómic viñeta a viñeta: De la servilleta al móvil"><img src="materiales/comics/de-la-servilleta-al-movil-mini.jpg?v=3" alt="Cómic: De la servilleta al móvil" width="800" height="420" loading="lazy"><span class="comic-badge">Cómic · 6 viñetas</span><span class="comic-leer" aria-hidden="true">▶ Leer viñeta a viñeta</span></button><figcaption><div><b>De la servilleta al móvil</b><small>De una idea del recreo a una app</small></div><span class="infog-acc"><a href="materiales/comics/de-la-servilleta-al-movil.pdf?v=3" download>PDF</a><a href="materiales/comics/de-la-servilleta-al-movil.jpg?v=3" download>Imagen</a></span></figcaption></figure></div><div class="diapos lamina"><div class="diapo" aria-roledescription="diapositiva" data-notas="Bienvenida. Presentarse en 30 segundos: director y maestro de PT, no programador. Tres sesiones: hoy la muestra de apps y, desde la segunda, cada persona hace las suyas.">
       <h2>IA en el cole</h2>
-      <p class="lead">Una formación de cuatro sesiones para crear herramientas para tu aula y tu centro con inteligencia artificial, sin saber programar. Primero ves lo que se puede hacer; después lo haces tú, y de cada sesión te vas con algo funcionando.</p>
+      <p class="lead">Una formación de tres sesiones para crear herramientas para tu aula y tu centro con inteligencia artificial, sin saber programar. Primero ves lo que se puede hacer; después lo haces tú, y de cada sesión te vas con algo funcionando.</p>
       <p class="firma" id="firmaDiapo"></p>
     </div><div class="diapo" aria-roledescription="diapositiva" data-notas="Insistir: hoy nadie se va sin haber creado algo, aunque sea un juego. La teoría justa, después de haber hecho algo.">
       <h2 class="medio">Cómo vamos a trabajar</h2>
       <div class="tres">
         <div style="--c:var(--azul)"><b>Ver y hacer</b><p>Hoy ves lo que ya funciona en un colegio y lo pruebas en tu móvil. Desde la sesión 2, a los veinte minutos ya tienes algo tuyo en la pantalla.</p></div>
-        <div style="--c:var(--ok)"><b>Salir con algo hecho</b><p>Cada sesión termina con algo tuyo: un juego, tu primera app, tu app publicada y la app del centro con sus datos.</p></div>
+        <div style="--c:var(--ok)"><b>Salir con algo hecho</b><p>Cada sesión termina con algo tuyo: un juego, tus skills, tu app publicada y una app del centro con sus datos.</p></div>
         <div style="--c:var(--rojo)"><b>Un reto al mes</b><p>Entre sesión y sesión, algo pequeño para usar en tu clase. Lo enseñamos al empezar la siguiente.</p></div>
       </div>
-    </div><div class="diapo" aria-roledescription="diapositiva" data-notas="Recorrer las cuatro. Cada sesión usa solo lo aprendido en las anteriores. Todo queda en las pestañas: no hace falta apuntar nada.">
-      <h2 class="medio">Las cuatro sesiones</h2>
+    </div><div class="diapo" aria-roledescription="diapositiva" data-notas="Recorrer las tres. Cada sesión usa solo lo aprendido en las anteriores. Todo queda en las pestañas: no hace falta apuntar nada.">
+      <h2 class="medio">Las tres sesiones</h2>
       <ol class="agenda">
         <li><div><strong>Las apps del cole</strong><span>Ves las apps de un colegio, las pruebas en tu móvil, creas un juego y votas cuál quiere tu centro.</span></div></li>
-        <li><div><strong>Tu primera app</strong><span>Una rueda de participación y una herramienta propia para tu clase, hechas con Gemini y con tu asistente.</span></div></li>
-        <li><div><strong>Que salga de tu ordenador</strong><span>Tu app publicada en internet, con su QR, instalada en el móvil y con el estilo del centro.</span></div></li>
-        <li><div><strong>La app del centro</strong><span>La app elegida, funcionando con vuestra propia base de datos, de forma segura, y las apps de todos en la galería.</span></div></li>
+        <li><div><strong>Tu primera app y tus skills</strong><span>Una herramienta tuya publicada con su QR y asistentes de Gemini para lo que repites cada semana.</span></div></li>
+        <li><div><strong>Una app con datos, y cada uno con su llave</strong><span>Firebase, una app con usuarios y contraseñas, y la prueba de que nadie entra sin permiso.</span></div></li>
       </ol>
     </div></div></div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 6 min</button></div></div>
 </details>
@@ -2140,7 +2143,7 @@ En la base de datos en la nube guarda solo siglas. Dame el archivo completo.</pr
 <div class="fx-grupos" data-grupo="0"></div></div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 15 min</button></div></div>
 </details>
   <details class="gp-p" id="parte-s1-5" data-sid="s1" data-i="5"><summary><span class="gp-h">0:41<small>–0:54</small></span><span class="gp-n">6</span><span class="gp-t">Las apps del cole · Con base de datos</span><span class="gp-min">13 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Segundo bloque: las apps que guardan datos en la nube. Así, lo que apunta una maestra lo ve el resto del claustro, desde cualquier ordenador o móvil. Esto es lo que aprenderéis en las sesiones 3 y 4.</p><p>El Tablón de Avisos reúne los avisos a familias y profesorado sin cadenas de mensajes. El Gestor de Evaluaciones analiza los resultados de cada evaluación sin hojas de cálculo. Convivencia+ hace el sociograma de la clase y Convive+ registra el parte de convivencia en dos minutos, conforme al Decreto. Teletrabajo lleva las reuniones en línea y deja el acta casi hecha. El Registro de Lectura y Problemas recoge cada semana lo que ha hecho cada curso. El Gestor de Refuerzo y el Gestor PT y AL siguen al alumnado que recibe apoyo. Programas del cole lleva el PROA+ y los demás programas. Y la Agenda del Equipo Directivo avisa de los plazos de cada mes.</p><p>Casi todas guardan datos del alumnado o del centro, por eso piden usuario y contraseña. Os las enseño con un centro inventado: en una formación nunca se usan datos reales. Os mando al móvil el enlace, para que veáis la entrada, y un documento de ejemplo de lo que sale de cada una. En Teletrabajo podéis entrar como invitados.</p></div><div class="gp-mat"><div class="fx-grupos" data-grupo="1"></div></div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 13 min</button></div></div>
+  <div class="gp-c"><div class="gp-texto"><p>Segundo bloque: las apps que guardan datos en la nube. Así, lo que apunta una maestra lo ve el resto del claustro, desde cualquier ordenador o móvil. Esto es lo que montaremos en la sesión 3.</p><p>El Tablón de Avisos reúne los avisos a familias y profesorado sin cadenas de mensajes. El Gestor de Evaluaciones analiza los resultados de cada evaluación sin hojas de cálculo. Convivencia+ hace el sociograma de la clase y Convive+ registra el parte de convivencia en dos minutos, conforme al Decreto. Teletrabajo lleva las reuniones en línea y deja el acta casi hecha. El Registro de Lectura y Problemas recoge cada semana lo que ha hecho cada curso. El Gestor de Refuerzo y el Gestor PT y AL siguen al alumnado que recibe apoyo. Programas del cole lleva el PROA+ y los demás programas. Y la Agenda del Equipo Directivo avisa de los plazos de cada mes.</p><p>Casi todas guardan datos del alumnado o del centro, por eso piden usuario y contraseña. Os las enseño con un centro inventado: en una formación nunca se usan datos reales. Os mando al móvil el enlace, para que veáis la entrada, y un documento de ejemplo de lo que sale de cada una. En Teletrabajo podéis entrar como invitados.</p></div><div class="gp-mat"><div class="fx-grupos" data-grupo="1"></div></div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 13 min</button></div></div>
 </details>
   <details class="gp-p" id="parte-s1-6" data-sid="s1" data-i="6"><summary><span class="gp-h">0:54<small>–0:58</small></span><span class="gp-n">7</span><span class="gp-t">Las apps del cole · El ecosistema</span><span class="gp-min">4 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
   <div class="gp-c"><div class="gp-texto"><p>Y para terminar la muestra, la pieza que lo une todo: Capitoolappciones. Todas las apps del centro en una sola pantalla, con los avisos del día y un asistente que responde dudas. Desde ella, cualquier maestro llega a cualquier herramienta en dos toques.</p><p>No hace falta empezar por aquí: se empieza por una app que resuelva un problema, luego otra, y un día te das cuenta de que tienes un ecosistema.</p><p>Una pregunta antes de seguir: de todo lo que habéis visto, ¿cuál os llevaríais mañana a vuestro centro? Pensadlo, porque dentro de un rato vamos a votar.</p></div><div class="gp-mat"><div class="fx-grupos" data-grupo="2"></div></div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 4 min</button></div></div>
@@ -2205,7 +2208,7 @@ Dame el archivo completo, de principio a fin.</pre><button class="btn suave copi
 </details>
   <span class="ancla" id="fxVotar"></span>
   <details class="gp-p" id="parte-s1-9" data-sid="s1" data-i="9"><summary><span class="gp-h">1:28<small>–1:33</small></span><span class="gp-n">10</span><span class="gp-t">La votación</span><span class="gp-min">5 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Llega el momento de decidir. Desde vuestro móvil podéis votar hasta tres. Los juegos van todos juntos, en «Juegos educativos». Votad pensando en el centro, no solo en vuestra clase: la que gane es la que pondremos en marcha en la cuarta sesión, con vuestra propia base de datos y vuestros usuarios.</p><p>Los votos aparecen en directo en la pantalla. Cuando hayáis votado casi todos, cerramos la votación y descubrimos la ganadora. Si hay empate, o dos apps muy igualadas, podemos trabajar las dos en dos grupos.</p></div><div class="gp-mat">
+  <div class="gp-c"><div class="gp-texto"><p>Llega el momento de decidir. Desde vuestro móvil podéis votar hasta tres. Los juegos van todos juntos, en «Juegos educativos». Votad pensando en el centro, no solo en vuestra clase: la que gane nos dice por dónde empezar en la tercera sesión, con vuestra propia base de datos y vuestros usuarios.</p><p>Los votos aparecen en directo en la pantalla. Cuando hayáis votado casi todos, cerramos la votación y descubrimos la ganadora. Si hay empate, o dos apps muy igualadas, podemos trabajar las dos en dos grupos.</p></div><div class="gp-mat">
   <div class="fx-mivoto" id="fxMiVoto" style="display:none"></div>
   <div class="fx-podio" id="fxPodio">
     <h4 id="fxPodioTit">¿Qué app quiere este centro?</h4>
@@ -2218,45 +2221,44 @@ Dame el archivo completo, de principio a fin.</pre><button class="btn suave copi
 </details>
   <span class="ancla" id="fxDespues"></span>
   <details class="gp-p" id="parte-s1-10" data-sid="s1" data-i="10"><summary><span class="gp-h">1:33<small>–1:38</small></span><span class="gp-n">11</span><span class="gp-t">Qué viene ahora y reto del mes</span><span class="gp-min">5 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Hoy habéis visto lo que se puede hacer. A partir de ahora, lo hacéis vosotros. En la segunda sesión aprenderéis a pedirle una app a la IA: haréis una rueda de participación para la clase y una herramienta para esa tarea que hoy habéis escrito en la radiografía. En la tercera la publicaréis en internet, con su dirección y su código QR, y la instalaréis en el móvil. Y en la cuarta, la app ganadora de hoy quedará funcionando en vuestro centro, con vuestros datos.</p><p>Desde hoy, tres reglas que no se negocian. Ningún dato del alumnado, ni en la conversación con la IA ni dentro del código: números de lista o datos inventados. Una base de datos, siempre con reglas de seguridad; las veremos en la cuarta sesión. Y estas apps no sustituyen a Séneca: ayudan a organizar y a analizar, pero lo oficial se sigue registrando donde corresponde.</p><p>Y como cada mes, un reto pequeño. Usad en clase el juego que habéis hecho hoy, o haced otro de otro tema con el mismo encargo. Y durante el mes, apuntad paso a paso cómo hacéis ahora esa tarea que os quita tiempo: en la segunda sesión la convertiréis en vuestra herramienta. La próxima sesión empieza con vosotros: dos o tres voluntarios enseñarán su juego en la pantalla grande.</p><p>Para la próxima sesión, comprobad también que entráis en Gemini con vuestra cuenta. Muchas gracias.</p></div><div class="gp-mat"><div class="diapos lamina"><div class="diapo" aria-roledescription="diapositiva" data-notas="Recordar qué traer a cada sesión. La cuenta de Google del centro solo hace falta en la cuarta.">
+  <div class="gp-c"><div class="gp-texto"><p>Hoy habéis visto lo que se puede hacer. A partir de ahora, lo hacéis vosotros. En la segunda sesión publicaréis en internet vuestra primera herramienta y crearéis vuestras skills, asistentes de Gemini para lo que repetís cada semana. Y en la tercera, una app del cole quedará funcionando en vuestro centro, con base de datos, usuarios y contraseñas.</p><p>Desde hoy, tres reglas que no se negocian. Ningún dato del alumnado, ni en la conversación con la IA ni dentro del código: números de lista o datos inventados. Una base de datos, siempre con reglas de seguridad; las veremos en la tercera sesión. Y estas apps no sustituyen a Séneca: ayudan a organizar y a analizar, pero lo oficial se sigue registrando donde corresponde.</p><p>Y como cada mes, un reto pequeño. Usad en clase el juego que habéis hecho hoy, o haced otro de otro tema con el mismo encargo. Y durante el mes, apuntad paso a paso cómo hacéis ahora esa tarea que os quita tiempo: en la segunda sesión la convertiréis en vuestra skill. La próxima sesión empieza con vosotros: dos o tres voluntarios enseñarán su juego en la pantalla grande.</p><p>Para la próxima sesión, comprobad también que entráis en Gemini con vuestra cuenta. Muchas gracias.</p></div><div class="gp-mat"><div class="diapos lamina"><div class="diapo" aria-roledescription="diapositiva" data-notas="Recordar qué traer a cada sesión. La cuenta de Google del centro solo hace falta en la tercera.">
       <h2 class="medio">Qué necesitas en cada sesión</h2>
       <div class="tres">
-        <div style="--c:var(--azul)"><b>Sesiones 1 y 2</b><p>El móvil con batería, un ordenador y tu cuenta de Gemini funcionando. En la segunda, una tarea que repitas cada semana.</p></div>
-        <div style="--c:var(--ok)"><b>Sesión 3</b><p>Una cuenta gratuita de GitHub, creada antes de venir, y el archivo de tu reto del mes.</p></div>
-        <div style="--c:var(--rojo)"><b>Sesión 4</b><p>La cuenta de Google del centro, mejor que la personal: si cambias de destino, la app sigue.</p></div>
+        <div style="--c:var(--azul)"><b>Sesión 1</b><p>El móvil con batería y, si puede ser, un ordenador con tu cuenta de Gemini.</p></div>
+        <div style="--c:var(--ok)"><b>Sesión 2</b><p>Un ordenador, tu cuenta de Gemini y una cuenta gratuita de GitHub ya creada.</p></div>
+        <div style="--c:var(--rojo)"><b>Sesión 3</b><p>La cuenta de Google del centro, para crear la base de datos, y tu cuenta de GitHub.</p></div>
       </div>
     </div><div class="diapo" aria-roledescription="diapositiva" data-notas="La primera regla es la que más se olvida: ningún dato del alumnado, ni en la conversación con la IA ni en el código.">
       <h2 class="medio">Tres reglas desde el primer día</h2>
       <div class="tres">
         <div style="--c:var(--rojo)"><b>Ningún dato del alumnado</b><p>Ni en la conversación con la IA ni dentro del código, que es público. Números de lista o datos inventados.</p></div>
-        <div style="--c:var(--rojo)"><b>Reglas de seguridad siempre</b><p>Una base de datos sin reglas está abierta a cualquiera. La veremos en la sesión 4.</p></div>
+        <div style="--c:var(--rojo)"><b>Reglas de seguridad siempre</b><p>Una base de datos sin reglas está abierta a cualquiera. La veremos en la sesión 3.</p></div>
         <div style="--c:var(--rojo)"><b>No sustituyen a Séneca</b><p>Ayudan a organizar y analizar. Lo oficial se sigue registrando donde corresponde.</p></div>
       </div>
     </div></div>
   <div class="retos">
-    <div class="reto"><b>Sesión 2 · Tu primera app</b><p>Aprendes a pedirle una app a la IA: una rueda de participación y una herramienta para lo que más tiempo te quita.</p></div>
-    <div class="reto"><b>Sesión 3 · Que salga de tu ordenador</b><p>La publicas en internet con su dirección y su QR, y la instalas en el móvil.</p></div>
-    <div class="reto"><b>Sesión 4 · La app del centro</b><p>La app ganadora de hoy, con la base de datos del centro, las cuentas del claustro y las reglas de seguridad.</p></div>
+    <div class="reto"><b>Sesión 2 · Tu primera app y tus skills</b><p>Ocho skills listas, tu asistente para hacer apps y una herramienta tuya en internet.</p></div>
+    <div class="reto"><b>Sesión 3 · Una app con datos</b><p>Firebase, usuarios y contraseñas: una app del cole funcionando con la base de datos de tu centro.</p></div>
   </div>
   <p class="consejo"><strong>Para la sesión 2:</strong> comprueba que entras en <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> con tu cuenta y trae pensada una tarea que repitas cada semana. Si te apetece, usa en clase el juego que has hecho hoy.</p>
-<p class="consejo"><strong>🎯 Reto del mes:</strong> usa en clase el juego que has hecho hoy, o haz otro de otro tema con el mismo encargo. Y apunta, paso a paso, cómo haces ahora esa tarea que te quita tiempo: en la sesión 2 la convertirás en tu herramienta. La sesión 2 empieza con dos o tres juegos vuestros en la pantalla grande.</p>
+<p class="consejo"><strong>🎯 Reto del mes:</strong> usa en clase el juego que has hecho hoy, o haz otro de otro tema con el mismo encargo. Y apunta, paso a paso, cómo haces ahora esa tarea que te quita tiempo: en la sesión 2 la convertirás en tu skill. La sesión 2 empieza con dos o tres juegos vuestros en la pantalla grande.</p>
 </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 5 min</button></div></div>
 </details>
   <details class="gp-p" id="parte-s1-11" data-sid="s1" data-i="11"><summary><span class="gp-h">1:38<small>–1:48</small></span><span class="gp-n">12</span><span class="gp-t">Repaso de la sesión y dudas</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Antes de irnos, repasamos en cinco minutos lo que nos llevamos de hoy.</p><p>Primero, los datos: a una IA nunca le damos nada que identifique a un alumno o a una familia. Siglas, número de lista o datos inventados, y la cuenta del cole siempre que se pueda.</p><p>Segundo, lo que habéis visto: apps que funcionan cada día en un colegio público, hechas por un maestro que no es programador. Unas no guardan nada y se usan al momento; otras guardan datos con usuario y contraseña, y por eso llevan reglas de seguridad.</p><p>Tercero, lo que habéis hecho: un juego para vuestra clase en diez minutos, pidiéndolo con palabras normales y cambiándolo con una frase. Esa es la forma de trabajar: un encargo claro y un cambio cada vez.</p><p>Y cuarto, lo que habéis decidido: la app que queréis para vuestro centro. Esa es la que montaremos juntos en la cuarta sesión.</p><p>Ahora os toca a vosotros: ¿qué os ha sorprendido más? ¿Qué os llevaríais mañana a clase? Cualquier duda, este es el momento.</p></div><div class="gp-mat">
+  <div class="gp-c"><div class="gp-texto"><p>Antes de irnos, repasamos en cinco minutos lo que nos llevamos de hoy.</p><p>Primero, los datos: a una IA nunca le damos nada que identifique a un alumno o a una familia. Siglas, número de lista o datos inventados, y la cuenta del cole siempre que se pueda.</p><p>Segundo, lo que habéis visto: apps que funcionan cada día en un colegio público, hechas por un maestro que no es programador. Unas no guardan nada y se usan al momento; otras guardan datos con usuario y contraseña, y por eso llevan reglas de seguridad.</p><p>Tercero, lo que habéis hecho: un juego para vuestra clase en diez minutos, pidiéndolo con palabras normales y cambiándolo con una frase. Esa es la forma de trabajar: un encargo claro y un cambio cada vez.</p><p>Y cuarto, lo que habéis decidido: la app que queréis para vuestro centro. Con ella trabajaremos en la tercera sesión.</p><p>Ahora os toca a vosotros: ¿qué os ha sorprendido más? ¿Qué os llevaríais mañana a clase? Cualquier duda, este es el momento.</p></div><div class="gp-mat">
   <div class="retos">
     <div class="reto"><b>🔒 Los datos, primero</b><p>Ni nombres, ni fotos, ni salud. Siglas o datos inventados, y la cuenta del cole.</p></div>
     <div class="reto"><b>📱 Apps reales del cole</b><p>Hechas hablando con una IA, sin saber programar.</p></div>
     <div class="reto"><b>🗂️ Con datos o sin datos</b><p>Las que guardan datos llevan usuario y reglas de seguridad.</p></div>
     <div class="reto"><b>🎈 Tu primer juego</b><p>Gemini, «+», Canvas y el encargo: funcionando en un minuto.</p></div>
     <div class="reto"><b>✍️ Un cambio cada vez</b><p>Si algo no te gusta, pídelo en una frase.</p></div>
-    <div class="reto"><b>🗳️ La app del centro</b><p>La ganadora de hoy la montamos juntos en la sesión 4.</p></div>
+    <div class="reto"><b>🗳️ La app del centro</b><p>La ganadora de hoy marca la sesión 3.</p></div>
   </div>
   <p class="consejo"><strong>Si sobra tiempo:</strong> proyecta otra vez uno de los juegos del grupo o abre la app ganadora y cuenta lo que hará en vuestro centro.</p>
 </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
 </details>
-  
   </div>
+
   <div class="diapos" id="diapos" hidden style="display:none" tabindex="-1" aria-roledescription="presentación">
 
     
@@ -2291,31 +2293,248 @@ Dame el archivo completo, de principio a fin.</pre><button class="btn suave copi
   </div>
 </section>
 
-<div class="fx-crono no-imprimir" id="fxCrono" role="timer"><span id="fxCronoTit"></span><span class="t" id="fxCronoT">0:00</span><button id="fxCronoX" aria-label="Parar el reloj">✕</button></div>
-<div class="fx-gana" id="fxGana" role="dialog" aria-label="App ganadora"><canvas id="fxConfeti" aria-hidden="true"></canvas><div id="fxGanaIn"></div></div>
-
-<!-- ═════════════════════ SESIÓN 2 · Tu primera app ═════════════════════ -->
+<!-- ═════════════════════ SESIÓN 2 ═════════════════════ -->
 <section class="panel" id="panel-s2" role="tabpanel" aria-labelledby="t-s2">
   <div class="intro">
-    <p class="ses-etq">Sesión 2 de 4 · Mes 2 · Libro, capítulos 1 a 5</p>
-    <h2>Tu primera app</h2>
+    <p class="ses-etq">Sesión 2 de 3 · Mes 2 · Libro, capítulos 1 a 7</p>
+    <h2>Tu primera app y tus skills</h2>
   </div>
-  <p class="ses-lleva"><strong>Te llevas:</strong> la rueda de participación hecha y personalizada, una herramienta propia para tu clase, tu asistente «Constructor de apps del cole» creado y un cuaderno de NotebookLM con documentos de tu centro.</p>
-  <p><strong>Antes de venir:</strong> entra en <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> con tu cuenta y comprueba que funciona. Trae pensada una tarea que repitas cada semana (o lo que respondiste en la sesión 1 a «qué te quita más tiempo») y 2 o 3 documentos del centro sin datos personales (Plan de Convivencia, ROF, una unidad) para NotebookLM.</p>
+  <p class="ses-lleva"><strong>Te llevas:</strong> dos skills de Gemini funcionando, tu asistente para hacer apps y una herramienta tuya para clase, publicada en internet con su código QR.</p>
+  <p><strong>Antes de venir:</strong> crea tu cuenta gratuita en <a href="https://github.com" target="_blank" rel="noopener">github.com</a> y confirma el correo que te envían. Comprueba que entras en <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> y trae pensada una tarea que repitas cada semana.</p>
   <h3 class="bloque" style="margin-top:26px" id="guion-s2">La sesión, paso a paso</h3>
+  <p class="gp-total solo-ponente no-imprimir">⏱ Previsto: <b>1 h 50 min</b> de 2 h · margen de unos <b>10 min</b> para imprevistos (conexiones, dudas, esperas de la IA).</p>
   <div class="gp-cab"><p class="gp-ayuda">Cada parte de la sesión, en orden. Ábrela para leer lo que se cuenta y ver el material. Con <b>✓</b> se marca como vista y se pliega.</p><p class="gp-reinicio solo-ponente no-imprimir"><button class="enlace" data-gpreset="s2">Desmarcar todas</button> · <button class="enlace" data-gptodo="s2">Abrir todas</button></p></div>
   <div class="gp">
   <span class="ancla" id="bloqueBienvenida"></span>
-  <details class="gp-p" id="parte-s2-0" data-sid="s2" data-i="0"><summary><span class="gp-h">0:00<small>–0:10</small></span><span class="gp-n">1</span><span class="gp-t">Ronda del reto y lo que salió en la sesión 1</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Bienvenidos a la segunda sesión. Empezamos por el reto: dos o tres voluntarios nos enseñan en la pantalla grande el juego que han usado en clase este mes, cómo lo pidieron y qué cambiarían. Después, recordamos lo que salió en la primera: la app que votó el centro, que pondremos en marcha en la cuarta sesión, y las respuestas a la pregunta «¿qué tarea te quita más tiempo?».</p><p>Hoy cambia todo: dejáis de mirar y empezáis a hacer. Al terminar la sesión os llevaréis una rueda de participación para la clase, vuestro propio asistente para crear apps y una herramienta hecha por vosotros para esa tarea que os quita tiempo. Buscad la vuestra en la radiografía y tenedla a mano: la usaréis en la parte 5.</p><p>Y una regla desde el primer minuto: nunca escribáis nombres de alumnos en una conversación con la IA. Números de lista o datos inventados.</p></div><div class="gp-mat">
-  <p style="max-width:70ch">Repasamos la app que eligió el centro y las respuestas a «¿qué tarea te quita más tiempo?». Quédate con la tuya: en el bloque 5, con tu asistente ya creado, la convertirás en tu herramienta propia.</p>
+  <details class="gp-p" id="parte-s2-0" data-sid="s2" data-i="0"><summary><span class="gp-h">0:00<small>–0:05</small></span><span class="gp-n">1</span><span class="gp-t">Ronda del reto y lo que salió en la sesión 1</span><span class="gp-min">5 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <div class="gp-c"><div class="gp-texto"><p>Bienvenidos a la segunda sesión. Empezamos por el reto: dos o tres voluntarios nos enseñan en la pantalla grande el juego que han usado en clase, cómo lo pidieron y qué cambiarían.</p><p>Hoy hay dos partes. En la primera, vuestra primera herramienta, hecha con Gemini y publicada en internet. En la segunda, más Skills: asistentes de Gemini para lo que hacéis todas las semanas.</p></div><div class="gp-mat">
+  <p style="max-width:70ch">Repasamos la app que eligió el centro y las respuestas a «¿qué tarea te quita más tiempo?». Quédate con la tuya: en el bloque 3, con tu asistente ya creado, la convertirás en tu herramienta propia.</p>
   <p class="fila solo-ponente" style="margin-top:12px"><button class="btn azul" data-ir="directo">Abrir «En directo»</button></p>
   <p class="alerta">Desde el primer día: nunca nombres de alumnos en una conversación con la IA. Números de lista o datos inventados.</p>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
+  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 5 min</button></div></div>
 </details>
+  <details class="gp-p" id="parte-s2-1" data-sid="s2" data-i="1"><summary><span class="gp-h">0:05<small>–0:20</small></span><span class="gp-n">2</span><span class="gp-t">Tu asistente para hacer apps</span><span class="gp-min">15 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <div class="gp-c"><div class="gp-texto"><p>Empezamos creando vuestro propio asistente para hacer apps. Es una skill: una Gemini con las instrucciones ya guardadas, que ya sabe cómo queremos las apps del cole, en un solo archivo y listas para publicar.</p><p>Abrid una conversación nueva, escribid «Crea una skill llamada constructor-apps-cole con estas instrucciones:», pegad debajo las instrucciones y pulsad Permitir.</p></div><div class="gp-mat">
+<span class="ancla" id="bloqueAsistente"></span><div class="dos-col"><div><ol class="pasos-lista" style="margin-bottom:14px">
+        <li>Abre <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> en una <strong>conversación nueva</strong>.</li>
+        <li>Escribe: <em>«Crea una skill llamada constructor-apps-cole con estas instrucciones:»</em> y pega debajo las instrucciones de abajo.</li>
+        <li>Opcional: adjunta como ejemplo el <code>index.html</code> de una app pequeña que ya te funcione.</li>
+        <li>Cuando Gemini pregunte si quieres guardar la skill, pulsa <strong>Permitir</strong>.</li>
+        <li>Para usarla, en cualquier conversación nueva pide tu app (o escribe <em>«usa constructor-apps-cole»</em>). Activa <strong>Canvas</strong> en el menú + para ver la app funcionando junto a la conversación.</li>
+        <li>Si en tu cuenta todavía aparece <strong>Gems</strong> en vez de Skills, vale igual: crea una Nueva Gem con estas instrucciones. Google convierte los Gems en Skills automáticamente.</li>
+      </ol>
+      <div class="caja-codigo">
+        <pre class="codigo" id="gemConstructor" style="white-space:pre-wrap;max-height:300px"></pre>
+        <button class="btn suave copiar" data-copiar="gemConstructor">Copiar instrucciones</button>
+      </div>
+      <p class="consejo">Una skill (antes, Gem) guarda las instrucciones en tu cuenta: no tendrás que repetirlas en cada conversación. A partir de ahora, tus apps se las pides a ella.</p>
+    </div></div>
+  <div class="guias" style="margin-top:14px"><details class="guia"><summary><div><b>Otra skill, para lo que tú quieras</b><small>Un encargo que te pregunta y la escribe por ti</small></div></summary><div class="guia-cuerpo"><div class="tres" style="margin-bottom:16px">
+    <div style="--c:var(--azul)"><b>1 · Una tarea que se repite</b><p>El dictado, los avisos, la ficha de repaso, el resumen de una reunión. Si la haces cada semana, sirve.</p></div>
+    <div style="--c:var(--ok)"><b>2 · Deja que pregunte</b><p>Pega el encargo y contesta a sus preguntas. Cuanto más concreto respondas, mejor saldrá.</p></div>
+    <div style="--c:var(--rojo)"><b>3 · Pruébala dos veces</b><p>Con dos ejemplos distintos. Si algo no te gusta, dile qué cambiar y que actualice la skill.</p></div>
+  </div>
+  <h4 class="ses-h4">Prompt · Crea mi skill</h4>
+  <div class="caja-codigo"><pre class="codigo" id="miSkill" style="white-space:pre-wrap">Quiero crear una skill de Gemini para una tarea que repito cada semana: [describe la tarea, por ejemplo: preparar el dictado del viernes con las palabras que hemos fallado].
+
+Soy docente de [curso y área] en un colegio público de Andalucía.
+
+Antes de escribirla, hazme como máximo 5 preguntas, de una en una, para saber qué te voy a dar yo cada vez, qué tienes que devolverme y en qué formato.
+
+Después, escribe la skill con estos apartados:
+- Nombre corto, en minúsculas y con guiones.
+- Cuándo se usa.
+- Qué necesita que yo le dé.
+- Pasos que tiene que seguir.
+- Formato del resultado (extensión, partes y tamaño de letra si es para imprimir).
+- Qué no debe hacer nunca.
+
+Normas fijas: español de España, lenguaje claro, nivel adecuado al curso. Nunca me pidas nombres, diagnósticos ni datos del alumnado o de sus familias. Si te falta un dato, pregúntame; no te lo inventes.
+
+Enséñamela primero. Cuando te diga que está bien, guárdala.</pre><button class="btn suave copiar" data-copiar="miSkill">Copiar</button></div>
+  <ol class="pasos-lista" style="max-width:70ch;margin-top:14px">
+    <li>Abre <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> en una <strong>conversación nueva</strong> y pega el prompt con tu tarea.</li>
+    <li>Contesta a las preguntas y lee la skill que te propone.</li>
+    <li>Cuando Gemini pregunte si quieres guardarla, pulsa <strong>Permitir</strong>.</li>
+    <li>Pruébala en otra conversación: pide la tarea como la pedirías un lunes cualquiera.</li>
+  </ol>
+  <p class="consejo"><strong>¿Sin idea?</strong> Un dictado con las palabras falladas, avisos para familias en lenguaje sencillo, una lectura corta con cuatro preguntas o tres versiones de la misma ficha.</p>
+</div></details></div>
+
+</div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 15 min</button></div></div>
+</details>
+  <details class="gp-p" id="parte-s2-2" data-sid="s2" data-i="2"><summary><span class="gp-h">0:20<small>–0:50</small></span><span class="gp-n">3</span><span class="gp-t">Tu herramienta propia</span><span class="gp-min">30 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <div class="gp-c"><div class="gp-texto"><p>Con el asistente creado, pedidle vuestra herramienta. Partid de lo que más tiempo os quita, lo que respondisteis en la primera sesión, o elegid uno de los retos.</p><p>Empezad siempre con este encargo, para que os pregunte antes de programar. Después, cambios de uno en uno, y siempre el archivo completo.</p><p>Cuando funcione, copiad el código entero, pegadlo en el Bloc de notas y guardadlo como index.html en una carpeta nueva: lo publicamos ahora mismo.</p></div><div class="gp-mat">
+<span class="ancla" id="bloqueHerramienta"></span><h4 class="ses-h4">Tu herramienta propia</h4>
+  <p style="max-width:70ch;margin-bottom:12px">Con el asistente creado, ábrelo y pídele tu herramienta. Parte de lo que más tiempo te quita (lo que respondiste en la sesión 1) o elige uno de los retos de abajo. Empieza siempre con este encargo, para que pregunte antes de programar:</p>
+  <h4 class="ses-h4">Prompt 3 · Que me pregunte antes de programar</h4>
+        <div class="caja-codigo"><pre class="codigo" id="sesP6" style="white-space:pre-wrap">Quiero hacer una app para [lo que necesitas] en [dónde se usa]. Antes de escribir código, hazme las preguntas que necesites para entender bien lo que quiero. Cuando las conteste, hazme primero solo lo imprescindible para que funcione.</pre><button class="btn suave copiar" data-copiar="sesP6">Copiar</button></div>
+  
+  <p class="consejo solo-ponente">Ponente: en «En directo», el botón «Convertir en encargo para la IA» copia un encargo hecho con las respuestas del claustro. Pégalo en tu asistente y proyéctalo como ejemplo.</p>
+  <h4 class="ses-h4">¿Sin idea? Elige un reto</h4>
+  <p style="color:var(--tinta-suave);margin:-6px 0 16px">Elige uno y constrúyelo con tu asistente durante la sesión. Ninguno necesita base de datos.</p>
+  <div class="retos">
+    <div class="reto"><b>Temporizador de rincones</b><p>Grupos que rotan cada X minutos, con aviso sonoro y el nombre del rincón en grande para la pizarra digital.</p></div>
+    <div class="reto"><b>Semáforo del ruido</b><p>Usa el micrófono del ordenador y cambia de verde a rojo cuando el aula pasa de cierto nivel.</p></div>
+    <div class="reto"><b>Préstamos de la biblioteca de aula</b><p>Quién tiene qué libro y desde cuándo. Exporta e importa un archivo para no perder nada.</p></div>
+  </div>
+  
+  <h4 class="ses-h4">Otra opción: una app para el centro, las sustituciones</h4>
+  <div class="tarjeta apoyo-libro"><div class="apoyo-qr" data-qr-apoyo="https://vunisal706-droid.github.io/formacion/sustituciones/"></div><div><h3>Sustituciones</h3><p>Propone quién cubre cada grupo cuando falta alguien, según el orden de sustituciones y los criterios del centro, con hueco para el recreo y el PDF del día. Sin cuentas ni base de datos: la primera vez, un asistente pide los datos del centro, y se guarda todo en el propio dispositivo. Con «Cargar un centro de ejemplo» se prueba sin meter nada.</p><div class="fila"><a class="btn azul" href="https://vunisal706-droid.github.io/formacion/sustituciones/" target="_blank" rel="noopener">Abrir la app</a><a class="btn linea" href="descargas/sustituciones.zip" download>Descargar</a></div></div></div>
+  <ol class="pasos-lista" style="max-width:70ch">
+    <li>Ábrela y pulsa <strong>Cargar un centro de ejemplo</strong>. Marca a alguien que falte y pulsa <strong>Proponer sustituciones</strong>.</li>
+    <li>Descárgala y adjunta el archivo <code>index.html</code> a tu asistente con el encargo de abajo, para adaptarla a tu centro.</li>
+    <li>Guarda el archivo que te devuelva y ábrelo con doble clic: ya es tu app.</li>
+  </ol>
+  <div class="caja-codigo"><button class="btn suave copiar" data-copiar="promptSust">Copiar prompt</button><pre class="codigo" id="promptSust" style="white-space:pre-wrap">Te adjunto una app de sustituciones del profesorado, en un solo archivo HTML. Quiero adaptarla a mi centro.
+- En nuestro centro, [explica un criterio vuestro: por ejemplo, «Infantil se cubre siempre con maestras de Infantil»].
+- Cambia [lo que quieras: colores, textos, el pie del PDF…].
+Antes de cambiar nada, hazme las preguntas que necesites. Después, dame el archivo completo, de principio a fin.</pre></div>
+
+  <h4 class="ses-h4">Otra opción: de la ficha al juego</h4>
+  <div class="actividades">
+    <article class="actividad" style="--c:#E8612C">
+      <small>Actividad · en la sesión o en casa</small>
+      <h4>De la ficha al juego</h4>
+      <p>Cada docente trae una ficha de papel de su aula y sale con un juego para la pizarra digital.</p>
+      <ol>
+        <li>Haz una foto a la ficha con el móvil.</li>
+        <li>En Gemini: <b>+</b> → <b>Canvas</b>, y adjunta la foto con <b>Subir archivos</b>.</li>
+        <li>Pega el prompt y envíalo. El juego aparece a la derecha.</li>
+        <li>Juega y pide cambios: «más grande», «más lento», «con sonido».</li>
+        <li>Pulsa <b>Compartir</b> y copia el enlace. Puedes subirlo a la pestaña <b>Galería</b>.</li>
+      </ol>
+      <div class="caja-codigo"><button class="btn suave copiar" data-copiar="promptFicha">Copiar prompt</button><pre class="codigo" id="promptFicha" style="white-space:pre-wrap">Te adjunto una foto de una ficha de [curso]. Conviértela en un juego interactivo para la pizarra digital:
+- las mismas actividades de la ficha, una en cada pantalla;
+- botones grandes y letra grande;
+- al acertar, una animación y un sonido suave; al fallar, una pista, nunca la palabra «error»;
+- colores claros y alegres;
+- al final, una pantalla de «¡Conseguido!» con los aciertos.
+Que funcione también en el móvil.</pre></div>
+    </article>
+  </div>
+  
+  <h4 class="ses-h4">Para consultar: más encargos que funcionan</h4>
+  <p style="color:var(--tinta-suave);margin:-6px 0 16px;max-width:70ch">Cambia lo que está entre corchetes. Sirven igual con Gemini, ChatGPT o Claude. El de Firebase es para la sesión 3.</p>
+  <div class="prompts" id="prompts"></div>
+
+  
+</div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 30 min</button></div></div>
+</details>
+  <span class="ancla" id="bloquePublicar"></span>
+  <details class="gp-p" id="parte-s2-3" data-sid="s2" data-i="3"><summary><span class="gp-h">0:50<small>–1:20</small></span><span class="gp-n">4</span><span class="gp-t">Publicar en GitHub Pages</span><span class="gp-min">30 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <div class="gp-c"><div class="gp-texto"><p>Ya sabéis compartir una app desde Gemini con un enlace o con Google Sites. Eso vale para enseñarla, pero la app depende de vuestra cuenta y no se puede instalar. Hoy le daremos una dirección propia con GitHub Pages, que es gratis: así la app es del centro, se instala en el móvil y más adelante podrá guardar datos.</p><p>Entrad en github.com con vuestra cuenta. Vuestro nombre de usuario formará parte de la dirección. Cread un repositorio nuevo, con un nombre corto y sin espacios, por ejemplo «rueda», y marcadlo como público. Cambiad el nombre de vuestro archivo a index.html y subidlo.</p><p>Por último, activad Pages en la configuración del repositorio, siguiendo los pasos de abajo. En uno o dos minutos vuestra app estará en vuestrousuario.github.io/rueda. Esperamos a que todos tengáis la vuestra antes de seguir.</p></div><div class="gp-mat">
+  <section class="vcard vcard-gh" id="video-github-pages">
+    <div class="vcard-in">
+      <div class="vcard-media">
+        <button type="button" class="vcard-play" data-yt="Wn74DFKl0fQ" aria-label="Reproducir el vídeo: publica tu app con GitHub Pages">
+          <img src="materiales/miniaturas/github-pages-paso-a-paso.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span class="vcard-velo" aria-hidden="true"></span>
+          <span class="vcard-boton" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="vcard-dur" aria-hidden="true">2:11</span>
+        </button>
+      </div>
+      <div class="vcard-txt">
+        <p class="vcard-kicker"><span class="vcard-dot"></span>Vídeo · 2 minutos</p>
+        <h3>Publica tu app con GitHub Pages</h3>
+        <p class="vcard-sub">Míralo una vez y hazlo a la vez conmigo:</p>
+        <ol class="vcard-pasos">
+          <li><b>Repositorio nuevo</b>, público y con nombre corto</li>
+          <li>Sube tu <b>index.html</b> y pulsa <b>Commit changes</b></li>
+          <li><b>Settings › Pages</b> › Branch <b>main</b> › <b>Save</b></li>
+        </ol>
+        <div class="vcard-acc">
+          <button type="button" class="btn azul vcard-ver">▶ Ver el vídeo</button>
+          <a class="btn linea" href="https://youtu.be/Wn74DFKl0fQ" target="_blank" rel="noopener">Abrir en YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<div class="infog-grid no-imprimir-no"><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/como-funciona-una-app.jpg" data-tit="Cómo funciona una app del cole" aria-label="Ampliar la infografía: Cómo funciona una app del cole"><img src="materiales/infografias/como-funciona-una-app-mini.jpg" alt="Infografía: Cómo funciona una app del cole" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Cómo funciona una app del cole</b><span class="infog-acc"><a href="materiales/infografias/como-funciona-una-app.pdf" download>PDF</a><a href="materiales/infografias/como-funciona-una-app.jpg" download>Imagen</a></span></figcaption></figure></div>
+  <div class="compartir3">
+    <div style="--c:#8B5CF6"><b>Enlace de Gemini</b><small>Solo cuenta personal de Gmail</small><ul><li>Compartir → Copiar enlace (share.gemini.google/…).</li><li>Con la cuenta g.educaand no sale este botón.</li><li>Se abre en la web de Gemini.</li><li>Para probar y enseñar.</li></ul></div>
+    <div style="--c:#F59E0B"><b>Google Sites</b><small>Cuenta del centro o personal</small><ul><li>Exportar → Google Sites → Publicar.</li><li>Sigue publicada mientras no la borres y exista tu cuenta.</li><li>Comprueba en incógnito quién puede abrirla.</li></ul></div>
+    <div style="--c:var(--ok)"><b>GitHub Pages</b><small>La app del centro</small><ul><li>Dirección propia y código QR fijo.</li><li>Se instala en el móvil como una app.</li><li>No depende de Gemini y admite Firebase (sesión 3).</li></ul></div>
+  </div>
+  <h3 style="margin:22px 0 0;font-family:var(--display)">Un ejemplo completo: de la idea a la app publicada</h3>
+  <p style="color:var(--tinta-suave);margin:4px 0 0;max-width:70ch">Una app para crear SdA, hecha con Claude, subida a GitHub Pages y compartida con un QR. Es justo lo que vamos a hacer hoy, de principio a fin.</p>
+  <div class="vmini-grid uno" id="video-sda-minutos">
+    <section class="vcard vmini vm-sda">
+      <div class="vcard-in">
+        <div class="vcard-media">
+          <button type="button" class="vcard-play" data-yt="OK_ZgZIzwDk" aria-label="Reproducir el vídeo: Haz tus SdA en minutos con Claude">
+            <img src="materiales/miniaturas/claude-sda-minutos.jpg" alt="" width="1280" height="720" loading="lazy">
+            <span class="vcard-velo" aria-hidden="true"></span>
+            <span class="vcard-boton" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="vcard-dur" aria-hidden="true">2:40</span>
+          </button>
+        </div>
+        <h3>Haz tus SdA en minutos</h3>
+        <p class="vm-s">Claude, GitHub y un código QR, paso a paso.</p>
+        <div class="vcard-acc"><button type="button" class="btn azul vcard-ver">▶ Ver</button><a class="btn linea" href="https://youtu.be/OK_ZgZIzwDk" target="_blank" rel="noopener">YouTube</a></div>
+      </div>
+    </section>
+  </div>
+  <p class="consejo" style="max-width:70ch"><strong>Regla fácil:</strong> para probar y enseñar, el enlace de Gemini o Google Sites; para usarla en el cole de verdad, GitHub Pages. Datos del alumnado, nunca en un enlace público.</p>
+  <div class="guias"><details class="guia">
+      <summary><div><b>5. Publicar en GitHub Pages</b><small>Tu app con dirección web gratuita</small></div></summary>
+      <div class="guia-cuerpo">
+        <ol>
+          <li>Entra en <a href="https://github.com" target="_blank" rel="noopener">github.com</a> con tu cuenta (si no la tienes, créala ahora). Tu nombre de usuario formará parte de la dirección: <code>usuario.github.io</code>.</li>
+          <li>Pulsa <strong>New repository</strong>. Nombre corto y sin espacios (por ejemplo <code>rueda</code>), marca <strong>Public</strong> y crea el repositorio.</li>
+          <li>Cambia el nombre de tu archivo a <code>index.html</code>. Pulsa <strong>uploading an existing file</strong>, arrástralo y pulsa <strong>Commit changes</strong>. De momento es el único archivo; en el bloque 3 subirás aquí mismo los demás.</li>
+          <li>Ve a <code>Settings</code> → <code>Pages</code>. En <em>Branch</em> elige <code>main</code> y la carpeta <code>/ (root)</code>. Guarda.</li>
+          <li>En uno o dos minutos la app estará en <code>https://usuario.github.io/rueda/</code>.</li>
+        </ol>
+        <p class="consejo">El repositorio es público: cualquiera puede ver el código. Por eso no lleva nombres ni datos personales.</p>
+      </div>
+    </details></div>
+  
+  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 30 min</button></div></div>
+</details>
+  <details class="gp-p" id="parte-s2-4" data-sid="s2" data-i="4"><summary><span class="gp-h">1:20<small>–1:45</small></span><span class="gp-n">5</span><span class="gp-t">Skills: ocho asistentes listos para usar</span><span class="gp-min">25 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <div class="gp-c"><div class="gp-texto"><p>La app ya está en internet. Segunda parte: lo que más vais a usar mañana mismo, las Skills. Una skill (antes se llamaban Gems) es una Gemini con las instrucciones ya guardadas. Se lo explicas una vez y no tienes que repetírselo nunca más.</p><p>Os enseño ocho que he preparado para maestros y maestras de Andalucía, con nuestra normativa: situaciones de aprendizaje, presentaciones, cuestionarios, adaptaciones DUA, lecturas, problemas, dictados e inglés.</p><p>Elegid dos: el adaptador DUA, si queréis, y otra de vuestra área. Creadlas y probadlas con algo de verdad: la ficha de mañana o el dictado del viernes. Y recordad: nunca nombres ni diagnósticos del alumnado.</p></div><div class="gp-mat">
+<div class="vmini-grid" style="margin-bottom:14px">
+    <section class="vcard vmini">
+      <div class="vcard-in">
+        <div class="vcard-media">
+          <button type="button" class="vcard-play" data-yt="o2Mv7JfEISg" aria-label="Reproducir el vídeo: TOP Skills de Gemini para maestros y maestras">
+            <img src="materiales/miniaturas/top-skills-maestros.jpg" alt="" width="1280" height="720" loading="lazy">
+            <span class="vcard-velo" aria-hidden="true"></span>
+            <span class="vcard-boton" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="vcard-dur" aria-hidden="true">2:51</span>
+          </button>
+        </div>
+        <h3>TOP Skills para docentes</h3>
+        <p class="vm-s">Situaciones de aprendizaje, presentaciones, quiz, DUA, lecturas, problemas, dictados e inglés.</p>
+        <div class="vcard-acc"><button type="button" class="btn azul vcard-ver">▶ Ver</button><a class="btn linea" href="https://tinyurl.com/skills-maestros" target="_blank" rel="noopener">📄 Los 8 prompts</a></div>
+      </div>
+    </section>
+  </div>
+  <ol class="pasos-lista" style="max-width:70ch">
+    <li>Abre los prompts en <a href="https://tinyurl.com/skills-maestros" target="_blank" rel="noopener">tinyurl.com/skills-maestros</a> y elige dos skills (por ejemplo, el adaptador DUA y otra de tu área).</li>
+    <li>Pega cada prompt en una conversación nueva de Gemini, adjunta los documentos que se indican y pulsa <strong>Permitir</strong>.</li>
+    <li>Pruébalas con algo real: la ficha de mañana, el dictado del viernes o la lectura de la semana.</li>
+    <li>Recuerda: nunca escribas nombres ni diagnósticos del alumnado.</li>
+  </ol>
+
+  
+</div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 25 min</button></div></div>
+</details>
+  <span class="ancla" id="bloqueReto1"></span>
+  <details class="gp-p" id="parte-s2-5" data-sid="s2" data-i="5"><summary><span class="gp-h">1:45<small>–1:50</small></span><span class="gp-n">6</span><span class="gp-t">Reto del mes y dudas</span><span class="gp-min">5 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <div class="gp-c"><div class="gp-texto"><p>El reto: usad en clase la herramienta y la skill que habéis hecho hoy. En «Para casa» tenéis más: la rueda de participación, NotebookLM, el taller de errores y la canción de vuestra clase.</p><p>Para la sesión 3 traed la cuenta de Google del centro. ¿Dudas?</p></div><div class="gp-mat">
+  <p class="consejo"><strong>Reto del mes:</strong> usa en clase al menos una semana la herramienta que has hecho hoy, o haz otra pequeña (un semáforo de rutinas, un sorteo de grupos o un marcador por equipos). Para la sesión 3, trae la cuenta de Google del centro.</p>
+</div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 5 min</button></div></div>
+</details>
+  </div>
+
+  <h3 class="bloque">Para casa y para consultar</h3>
+  <p class="gp-ayuda" style="margin-bottom:14px">No entra en las dos horas. Aquí queda todo, con los mismos pasos, para hacerlo a tu ritmo.</p>
+  <div class="gp gp-casas">
   <span class="ancla" id="bloqueGemini"></span>
-  <details class="gp-p" id="parte-s2-1" data-sid="s2" data-i="1"><summary><span class="gp-h">0:10<small>–0:20</small></span><span class="gp-n">2</span><span class="gp-t">Gemini por dentro</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-casa" id="casa-s2-1"><summary><span aria-hidden="true">🏠</span><span class="gp-t">Gemini por dentro</span></summary>
   <div class="gp-c"><div class="gp-texto"><p>Gemini es la inteligencia artificial de Google y la vamos a usar con vuestra cuenta. Mucha gente la usa solo como un chat para preguntar cosas, pero tiene mucho más. Junto al cuadro donde se escribe hay un botón +: desde ahí se eligen herramientas para investigar a fondo, crear imágenes o construir una app.</p><p>La que más vamos a usar es Canvas. Con Canvas, Gemini no solo escribe el código: os enseña la app funcionando a la derecha de la conversación, y podéis probarla y pedir cambios sin salir de ahí.</p><p>Abajo tenéis cada herramienta con un encargo para probarla. Hoy vemos dos o tres juntos; el resto queda aquí para que lo probéis cuando queráis.</p></div><div class="gp-mat">
   <p style="color:var(--tinta-suave);margin:-6px 0 16px;max-width:70ch">Visita rápida para empezar: qué hace cada opción del menú <strong>+</strong> de Gemini y un encargo para probarla. Hoy probamos dos o tres; el resto, para consultar cuando quieras.</p>
   <div class="gem-dos">
@@ -2375,11 +2594,11 @@ Dame el archivo completo, de principio a fin.</pre><button class="btn suave copi
       </div>
     </section>
   </div>
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
+  </div></div>
 </details>
   <span class="ancla" id="bloqueRueda"></span>
-  <details class="gp-p" id="parte-s2-2" data-sid="s2" data-i="2"><summary><span class="gp-h">0:20<small>–0:45</small></span><span class="gp-n">3</span><span class="gp-t">La rueda de participación</span><span class="gp-min">25 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Vamos a hacer todos a la vez nuestra primera app: una rueda de participación para la pizarra digital. Sirve para elegir al azar quién sale, quién responde o quién empieza, sin que nadie piense que siempre le toca al mismo.</p><p>Copiad el primer encargo, el Prompt 1, abrid Gemini con Canvas y pegadlo. En un par de minutos la rueda estará funcionando a la derecha. Probadla: giradla y mirad cómo elige un número.</p><p>Ahora la hacéis vuestra con el Prompt 2: cambiad los colores, añadid un sonido, quitad los números de quien no ha venido. La regla de oro: un cambio cada vez. Si pedís diez cosas a la vez, la IA se lía. Cuando os guste, descargad el archivo y guardadlo bien: en la tercera sesión lo publicaremos en internet.</p></div><div class="gp-mat">
+  <details class="gp-casa" id="casa-s2-2"><summary><span aria-hidden="true">🏠</span><span class="gp-t">La rueda de participación</span></summary>
+  <div class="gp-c"><div class="gp-texto"><p>Vamos a hacer todos a la vez nuestra primera app: una rueda de participación para la pizarra digital. Sirve para elegir al azar quién sale, quién responde o quién empieza, sin que nadie piense que siempre le toca al mismo.</p><p>Copiad el primer encargo, el Prompt 1, abrid Gemini con Canvas y pegadlo. En un par de minutos la rueda estará funcionando a la derecha. Probadla: giradla y mirad cómo elige un número.</p><p>Ahora la hacéis vuestra con el Prompt 2: cambiad los colores, añadid un sonido, quitad los números de quien no ha venido. La regla de oro: un cambio cada vez. Si pedís diez cosas a la vez, la IA se lía. Cuando os guste, descargad el archivo y guardadlo bien: ya sabéis publicarlo en internet.</p></div><div class="gp-mat">
   <p style="max-width:70ch">Todo el grupo a la vez: copias el encargo, lo pegas en Gemini con Canvas y en unos minutos la rueda funciona. Después, la haces tuya pidiendo cambios de uno en uno.</p>
   <h4 class="ses-h4">Prompt 1 · La rueda</h4>
         <div class="caja-codigo"><pre class="codigo" id="sesP1" style="white-space:pre-wrap">Hazme una rueda de participación para usar en la pizarra digital de mi clase.
@@ -2408,7 +2627,7 @@ Pon debajo de la rueda una lista pequeña con los números que ya han salido. Da
   <ol class="pasos-lista" style="max-width:70ch">
     <li>En Canvas, cambia de la vista previa a la vista de <strong>código</strong> y cópialo entero.</li>
     <li>Abre el Bloc de notas, pega el código y guárdalo con el nombre <code>rueda.html</code>.</li>
-    <li>Ábrelo con doble clic: la rueda funciona en tu navegador, sin Gemini y sin internet. Ese archivo es tu app; lo publicaremos en la sesión 3.</li>
+    <li>Ábrelo con doble clic: la rueda funciona en tu navegador, sin Gemini y sin internet. Ese archivo es tu app; publícalo como en la sesión 2.</li>
   </ol>
   <h4 class="ses-h4">¿La quieres enseñar ya? Compártela desde Gemini</h4>
   <ul style="max-width:70ch;line-height:1.6">
@@ -2417,122 +2636,24 @@ Pon debajo de la rueda una lista pequeña con los números que ya han salido. Da
   </ul>
   <p class="consejo" style="max-width:70ch"><strong>Antes de enviarlo:</strong> ábrelo en una ventana de incógnito. Si te pide iniciar sesión, solo lo podrá abrir quien tenga cuenta del centro. Y nunca metas datos del alumnado en una app compartida así.</p>
 
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 25 min</button></div></div>
+  </div></div>
 </details>
   <span class="ancla" id="bloqueMetodo"></span>
-  <details class="gp-p" id="parte-s2-3" data-sid="s2" data-i="3"><summary><span class="gp-h">0:45<small>–0:55</small></span><span class="gp-n">4</span><span class="gp-t">Por qué ha funcionado: el método</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-casa" id="casa-s2-3"><summary><span aria-hidden="true">🏠</span><span class="gp-t">Por qué ha funcionado: el método</span></summary>
   <div class="gp-c"><div class="gp-texto"><p>¿Por qué os ha funcionado a todos? No ha sido suerte: habéis seguido, sin daros cuenta, un método que sirve para cualquier app.</p><p>Primero, describid el problema, no la app. «Nunca sabemos quién tiene el carro de portátiles» funciona mejor que «hazme un formulario de reservas», porque la IA entiende qué necesitáis y propone la mejor solución. Segundo, dejad que la IA os pregunte antes de programar: pedidle que os haga preguntas y ahorraréis muchas vueltas. Tercero, exigid siempre el archivo completo, de principio a fin, nunca trozos sueltos. Y cuarto, probad: si algo falla, pulsad F12, copiad lo que sale en rojo y pegadlo en la conversación.</p><p>Con estas cuatro ideas podéis hacer cualquier app que os imaginéis.</p></div><div class="gp-mat"><div class="infog-grid comic-grid"><figure class="comic-card"><button type="button" class="comic-abrir" data-base="materiales/comics/siempre-salen-los-mismos" data-v="2" data-tit="Siempre salen los mismos" aria-label="Leer el cómic viñeta a viñeta: Siempre salen los mismos"><img src="materiales/comics/siempre-salen-los-mismos-mini.jpg?v=2" alt="Cómic: Siempre salen los mismos" width="800" height="420" loading="lazy"><span class="comic-badge">Cómic · 6 viñetas</span><span class="comic-leer" aria-hidden="true">▶ Leer viñeta a viñeta</span></button><figcaption><div><b>Siempre salen los mismos</b><small>Cómo pedirle una app a la IA, en 6 viñetas</small></div><span class="infog-acc"><a href="materiales/comics/siempre-salen-los-mismos.pdf?v=2" download>PDF</a><a href="materiales/comics/siempre-salen-los-mismos.jpg?v=2" download>Imagen</a></span></figcaption></figure></div><div class="infog-grid no-imprimir-no"><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/como-pedir-una-app.jpg" data-tit="Cómo pedirle una app a la IA" aria-label="Ampliar la infografía: Cómo pedirle una app a la IA"><img src="materiales/infografias/como-pedir-una-app-mini.jpg?v=2" alt="Infografía: Cómo pedirle una app a la IA" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Cómo pedirle una app a la IA</b><span class="infog-acc"><a href="materiales/infografias/como-pedir-una-app.pdf" download>PDF</a><a href="materiales/infografias/como-pedir-una-app.jpg" download>Imagen</a></span></figcaption></figure></div>
   <ol class="metodo">
         <li><b>Describe el problema, no la app</b><span>"Nunca sabemos quién tiene el carro de portátiles" funciona mejor que "hazme un formulario de reservas".</span></li>
         <li><b>Deja que la IA pregunte</b><span>Pídele que te haga preguntas antes de programar. Ahorra muchas vueltas.</span></li>
         <li><b>Un único archivo</b><span>Exige siempre el index.html completo. Nada de fragmentos sueltos.</span></li>
         <li><b>Prueba, copia el error y pégalo</b><span>Tecla F12 → Consola. Lo que salga en rojo, a la conversación.</span></li>
-        <li><b>Primero sin base de datos</b><span>Cuando todo funcione, y solo si hace falta compartir datos, se conecta con Firebase (sesión 4).</span></li>
-        <li><b>Publica y comparte</b><span>GitHub Pages y un código QR para el claustro (sesión 3).</span></li>
+        <li><b>Primero sin base de datos</b><span>Cuando todo funcione, y solo si hace falta compartir datos, se conecta con Firebase (sesión 3).</span></li>
+        <li><b>Publica y comparte</b><span>GitHub Pages y un código QR para el claustro (sesión 2).</span></li>
       </ol>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
-</details>
-  <span class="ancla" id="bloqueAsistente"></span>
-  <details class="gp-p" id="parte-s2-4" data-sid="s2" data-i="4"><summary><span class="gp-h">0:55<small>–1:20</small></span><span class="gp-n">5</span><span class="gp-t">Tu asistente y tu herramienta propia</span><span class="gp-min">25 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Ahora vais a crear vuestro propio asistente para hacer apps. En Gemini se llaman Skills (antes, Gems): una skill es una Gemini con instrucciones fijas que ya sabe cómo queremos las apps del cole, así que no tenéis que explicárselo cada vez.</p><p>Abrid una conversación nueva en gemini.google.com y escribid: «Crea una skill llamada constructor-apps-cole con estas instrucciones:», pegad debajo las instrucciones que tenéis abajo y, cuando Gemini pregunte si la guarda, pulsad Permitir.</p><p>Ya tenéis vuestro asistente. Ahora usadlo: contadle la tarea que escribisteis en la radiografía, la que más tiempo os quita, y dejad que os pregunte lo que necesite. Al final de esta parte enseñamos dos o tres herramientas del grupo.</p></div><div class="gp-mat">
-  <div class="dos-col"><div><ol class="pasos-lista" style="margin-bottom:14px">
-        <li>Abre <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> en una <strong>conversación nueva</strong>.</li>
-        <li>Escribe: <em>«Crea una skill llamada constructor-apps-cole con estas instrucciones:»</em> y pega debajo las instrucciones de abajo.</li>
-        <li>Opcional: adjunta como ejemplo el archivo de la rueda que acabas de guardar: es una app completa en un solo archivo.</li>
-        <li>Cuando Gemini pregunte si quieres guardar la skill, pulsa <strong>Permitir</strong>.</li>
-        <li>Para usarla, en cualquier conversación nueva pide tu app (o escribe <em>«usa constructor-apps-cole»</em>). Activa <strong>Canvas</strong> en el menú + para ver la app funcionando junto a la conversación.</li>
-        <li>Si en tu cuenta todavía aparece <strong>Gems</strong> en vez de Skills, vale igual: crea una Nueva Gem con estas instrucciones. Google convierte los Gems en Skills automáticamente.</li>
-      </ol>
-      <div class="caja-codigo">
-        <pre class="codigo" id="gemConstructor" style="white-space:pre-wrap;max-height:300px"></pre>
-        <button class="btn suave copiar" data-copiar="gemConstructor">Copiar instrucciones</button>
-      </div>
-      <p class="consejo">Una skill (antes, Gem) guarda las instrucciones en tu cuenta: no tendrás que repetirlas en cada conversación. A partir de ahora, tus apps se las pides a ella.</p>
-    </div></div>
-  <h4 class="ses-h4">TOP Skills para maestros y maestras de Andalucía</h4>
-  <p style="max-width:70ch;margin-bottom:12px">La misma idea sirve para todo lo que repites cada semana. Estas 8 skills están preparadas con la normativa andaluza (Decreto 101/2023, Orden de 30 de mayo de 2023 e instrucciones de lectura y de razonamiento matemático). Elige dos, créalas y pruébalas con algo que necesites esta semana.</p>
-  <div class="vmini-grid" style="margin-bottom:14px">
-    <section class="vcard vmini">
-      <div class="vcard-in">
-        <div class="vcard-media">
-          <button type="button" class="vcard-play" data-yt="o2Mv7JfEISg" aria-label="Reproducir el vídeo: TOP Skills de Gemini para maestros y maestras">
-            <img src="materiales/miniaturas/top-skills-maestros.jpg" alt="" width="1280" height="720" loading="lazy">
-            <span class="vcard-velo" aria-hidden="true"></span>
-            <span class="vcard-boton" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="vcard-dur" aria-hidden="true">2:51</span>
-          </button>
-        </div>
-        <h3>TOP Skills para docentes</h3>
-        <p class="vm-s">Situaciones de aprendizaje, presentaciones, quiz, DUA, lecturas, problemas, dictados e inglés.</p>
-        <div class="vcard-acc"><button type="button" class="btn azul vcard-ver">▶ Ver</button><a class="btn linea" href="https://tinyurl.com/skills-maestros" target="_blank" rel="noopener">📄 Los 8 prompts</a></div>
-      </div>
-    </section>
-  </div>
-  <ol class="pasos-lista" style="max-width:70ch">
-    <li>Abre los prompts en <a href="https://tinyurl.com/skills-maestros" target="_blank" rel="noopener">tinyurl.com/skills-maestros</a> y elige dos skills (por ejemplo, el adaptador DUA y otra de tu área).</li>
-    <li>Pega cada prompt en una conversación nueva de Gemini, adjunta los documentos que se indican y pulsa <strong>Permitir</strong>.</li>
-    <li>Pruébalas con algo real: la ficha de mañana, el dictado del viernes o la lectura de la semana.</li>
-    <li>Recuerda: nunca escribas nombres ni diagnósticos del alumnado.</li>
-  </ol>
-
-  <h4 class="ses-h4">Tu herramienta propia</h4>
-  <p style="max-width:70ch;margin-bottom:12px">Con el asistente creado, ábrelo y pídele tu herramienta. Parte de lo que más tiempo te quita (lo que respondiste en la sesión 1) o elige uno de los retos de abajo. Empieza siempre con este encargo, para que pregunte antes de programar:</p>
-  <h4 class="ses-h4">Prompt 3 · Que me pregunte antes de programar</h4>
-        <div class="caja-codigo"><pre class="codigo" id="sesP6" style="white-space:pre-wrap">Quiero hacer una app para [lo que necesitas] en [dónde se usa]. Antes de escribir código, hazme las preguntas que necesites para entender bien lo que quiero. Cuando las conteste, hazme primero solo lo imprescindible para que funcione.</pre><button class="btn suave copiar" data-copiar="sesP6">Copiar</button></div>
-  
-  <p class="consejo solo-ponente">Ponente: en «En directo», el botón «Convertir en encargo para la IA» copia un encargo hecho con las respuestas del claustro. Pégalo en tu asistente y proyéctalo como ejemplo.</p>
-  <h4 class="ses-h4">¿Sin idea? Elige un reto</h4>
-  <p style="color:var(--tinta-suave);margin:-6px 0 16px">Elige uno y constrúyelo con tu asistente durante la sesión. Ninguno necesita base de datos.</p>
-  <div class="retos">
-    <div class="reto"><b>Temporizador de rincones</b><p>Grupos que rotan cada X minutos, con aviso sonoro y el nombre del rincón en grande para la pizarra digital.</p></div>
-    <div class="reto"><b>Semáforo del ruido</b><p>Usa el micrófono del ordenador y cambia de verde a rojo cuando el aula pasa de cierto nivel.</p></div>
-    <div class="reto"><b>Préstamos de la biblioteca de aula</b><p>Quién tiene qué libro y desde cuándo. Exporta e importa un archivo para no perder nada.</p></div>
-  </div>
-  
-  <h4 class="ses-h4">Otra opción: una app para el centro, las sustituciones</h4>
-  <div class="tarjeta apoyo-libro"><div class="apoyo-qr" data-qr-apoyo="https://vunisal706-droid.github.io/formacion/sustituciones/"></div><div><h3>Sustituciones</h3><p>Propone quién cubre cada grupo cuando falta alguien, según el orden de sustituciones y los criterios del centro, con hueco para el recreo y el PDF del día. Sin cuentas ni base de datos: la primera vez, un asistente pide los datos del centro, y se guarda todo en el propio dispositivo. Con «Cargar un centro de ejemplo» se prueba sin meter nada.</p><div class="fila"><a class="btn azul" href="https://vunisal706-droid.github.io/formacion/sustituciones/" target="_blank" rel="noopener">Abrir la app</a><a class="btn linea" href="descargas/sustituciones.zip" download>Descargar</a></div></div></div>
-  <ol class="pasos-lista" style="max-width:70ch">
-    <li>Ábrela y pulsa <strong>Cargar un centro de ejemplo</strong>. Marca a alguien que falte y pulsa <strong>Proponer sustituciones</strong>.</li>
-    <li>Descárgala y adjunta el archivo <code>index.html</code> a tu asistente con el encargo de abajo, para adaptarla a tu centro.</li>
-    <li>Guarda el archivo que te devuelva y ábrelo con doble clic: ya es tu app.</li>
-  </ol>
-  <div class="caja-codigo"><button class="btn suave copiar" data-copiar="promptSust">Copiar prompt</button><pre class="codigo" id="promptSust" style="white-space:pre-wrap">Te adjunto una app de sustituciones del profesorado, en un solo archivo HTML. Quiero adaptarla a mi centro.
-- En nuestro centro, [explica un criterio vuestro: por ejemplo, «Infantil se cubre siempre con maestras de Infantil»].
-- Cambia [lo que quieras: colores, textos, el pie del PDF…].
-Antes de cambiar nada, hazme las preguntas que necesites. Después, dame el archivo completo, de principio a fin.</pre></div>
-
-  <h4 class="ses-h4">Otra opción: de la ficha al juego</h4>
-  <div class="actividades">
-    <article class="actividad" style="--c:#E8612C">
-      <small>Actividad · en la sesión o en casa</small>
-      <h4>De la ficha al juego</h4>
-      <p>Cada docente trae una ficha de papel de su aula y sale con un juego para la pizarra digital.</p>
-      <ol>
-        <li>Haz una foto a la ficha con el móvil.</li>
-        <li>En Gemini: <b>+</b> → <b>Canvas</b>, y adjunta la foto con <b>Subir archivos</b>.</li>
-        <li>Pega el prompt y envíalo. El juego aparece a la derecha.</li>
-        <li>Juega y pide cambios: «más grande», «más lento», «con sonido».</li>
-        <li>Pulsa <b>Compartir</b> y copia el enlace. Puedes subirlo a la pestaña <b>Galería</b>.</li>
-      </ol>
-      <div class="caja-codigo"><button class="btn suave copiar" data-copiar="promptFicha">Copiar prompt</button><pre class="codigo" id="promptFicha" style="white-space:pre-wrap">Te adjunto una foto de una ficha de [curso]. Conviértela en un juego interactivo para la pizarra digital:
-- las mismas actividades de la ficha, una en cada pantalla;
-- botones grandes y letra grande;
-- al acertar, una animación y un sonido suave; al fallar, una pista, nunca la palabra «error»;
-- colores claros y alegres;
-- al final, una pantalla de «¡Conseguido!» con los aciertos.
-Que funcione también en el móvil.</pre></div>
-    </article>
-  </div>
-  
-  <h4 class="ses-h4">Para consultar: más encargos que funcionan</h4>
-  <p style="color:var(--tinta-suave);margin:-6px 0 16px;max-width:70ch">Cambia lo que está entre corchetes. Sirven igual con Gemini, ChatGPT o Claude. El de Firebase es para la sesión 4.</p>
-  <div class="prompts" id="prompts"></div>
-
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 25 min</button></div></div>
+  </div></div>
 </details>
   <span class="ancla" id="bloqueTaller"></span>
-  <details class="gp-p" id="parte-s2-5" data-sid="s2" data-i="5"><summary><span class="gp-h">1:20<small>–1:30</small></span><span class="gp-n">6</span><span class="gp-t">Taller de errores</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-casa" id="casa-s2-5"><summary><span aria-hidden="true">🏠</span><span class="gp-t">Taller de errores</span></summary>
   <div class="gp-c"><div class="gp-texto"><p>Las apps fallan, y las vuestras también fallarán. Lo importante no es que no fallen, sino saber contarle el fallo a la IA para que lo arregle.</p><p>Aquí tenéis tres apps rotas a propósito. Pulsad «Probar» y veréis que algo no va. Copiad el fallo para la IA con el botón, pegadlo en la conversación, traed aquí su respuesta entera y volved a probar. Si queréis ver el error vosotros, la tecla F12 abre la consola: lo que sale en rojo es el error.</p><p>Hoy hacemos juntos el primer nivel. Los otros dos os los dejo para casa: es exactamente lo mismo que haréis con vuestras propias apps.</p></div><div class="gp-mat">
   <p style="color:var(--tinta-suave);margin:-6px 0 16px;max-width:70ch">Tres apps rotas a propósito. Pulsa <strong>Probar</strong>, copia el fallo para la IA, pega aquí su respuesta y vuelve a probar. Es lo mismo que harás con tus apps. En la sesión hacemos juntos el primer nivel; los otros dos, en casa.</p>
   <div class="niveles" id="niveles"></div>
@@ -2565,10 +2686,10 @@ Que funcione también en el móvil.</pre></div>
     </div>
   </div>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
+  </div></div>
 </details>
   <span class="ancla" id="bloqueNotebook"></span>
-  <details class="gp-p" id="parte-s2-6" data-sid="s2" data-i="6"><summary><span class="gp-h">1:30<small>–1:55</small></span><span class="gp-n">7</span><span class="gp-t">NotebookLM (ahora Gemini Notebook): tu centro en un cuaderno</span><span class="gp-min">25 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-casa" id="casa-s2-6"><summary><span aria-hidden="true">🏠</span><span class="gp-t">NotebookLM (ahora Gemini Notebook): tu centro en un cuaderno</span></summary>
   <div class="gp-c"><div class="gp-texto"><p>Cambiamos de herramienta. NotebookLM es otra IA de Google con una diferencia importante: responde solo con lo que hay en los documentos que vosotros le dais, y dice de dónde saca cada respuesta. No se inventa nada.</p><p>Entrad en notebooklm.google.com con vuestra cuenta y cread un cuaderno nuevo. Subid documentos de vuestro centro: el Plan de Convivencia, el ROF, una unidad didáctica… Y preguntadle, por ejemplo: «¿Qué hay que hacer si un alumno llega tarde tres veces?». Os contestará citando el documento.</p><p>Además, con un clic convierte esos documentos en un audio tipo pódcast, un mapa mental o un cuestionario. Probad el audio: es una forma estupenda de explicar las normas a las familias.</p></div><div class="gp-mat">
   <p style="max-width:70ch">Subes tus documentos (Plan de Convivencia, ROF, una unidad didáctica…) y la IA responde <strong>solo con lo que hay en ellos</strong>, diciendo de dónde lo saca. Además, con un clic los convierte en un audio tipo pódcast, un mapa mental o un cuestionario.</p>
   <p class="consejo" style="margin-top:0;margin-bottom:16px"><strong>25 minutos.</strong> <strong>Te llevas:</strong> un cuaderno con documentos de tu centro y un audio para familias.</p>
@@ -2638,113 +2759,10 @@ Reglas: lenguaje sencillo; todo sacado de las fuentes, sin inventar; letras gran
   </div>
   <p class="alerta">Solo documentos del centro sin datos personales: nada de actas con nombres, informes del alumnado ni listados. Y aunque se ciña a tus fuentes, también puede equivocarse: revisa siempre antes de compartir.</p>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 25 min</button></div></div>
-</details>
-  <span class="ancla" id="bloqueReto1"></span>
-  <details class="gp-p" id="parte-s2-7" data-sid="s2" data-i="7"><summary><span class="gp-h">1:55<small>–2:00</small></span><span class="gp-n">8</span><span class="gp-t">Reto del mes y dudas</span><span class="gp-min">5 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Para terminar, el reto de este mes: usad en clase al menos una semana la herramienta que habéis hecho hoy. Si os apetece, haced otra pequeña: un semáforo de rutinas, un sorteo de grupos o un marcador por equipos.</p><p>Guardad bien el archivo, porque en la tercera sesión lo enseñamos y lo publicamos en internet. Y antes de venir, cread vuestra cuenta gratuita de GitHub: la necesitaréis para publicar. ¿Alguna duda?</p></div><div class="gp-mat">
-  <p class="consejo"><strong>Reto del mes:</strong> usa en clase al menos una semana la herramienta que has hecho hoy, o haz otra pequeña (un semáforo de rutinas, un sorteo de grupos o un marcador por equipos). Guarda el archivo: en la sesión 3 lo enseñamos y lo publicamos. Antes de venir, crea tu cuenta gratuita de GitHub.</p>
-</div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 5 min</button></div></div>
-</details>
-  </div>
-  
-
-
-
-
-  </section>
-
-<!-- ═════════════════════ SESIÓN 3 · Que salga de tu ordenador ═════════════════════ -->
-<section class="panel" id="panel-s3" role="tabpanel" aria-labelledby="t-s3">
-  <div class="intro">
-    <p class="ses-etq">Sesión 3 de 4 · Mes 3 · Libro, capítulos 6, 7, 10 y 11</p>
-    <h2>Que salga de tu ordenador</h2>
-  </div>
-  <p class="ses-lleva"><strong>Te llevas:</strong> tu app publicada en internet con su dirección y su código QR, instalada en el móvil con su icono y con el estilo del centro, y una canción para tu clase hecha con IA.</p>
-  <p><strong>Antes de venir:</strong> crea tu cuenta en <a href="https://github.com" target="_blank" rel="noopener">github.com</a> (gratuita) y trae el archivo de la herramienta que hiciste en la sesión 2 o de tu reto del mes. Para la música, piensa el tema de la canción de tu clase.</p>
-  <div class="tarjeta apoyo-libro"><div class="apoyo-qr" data-qr-apoyo="https://vunisal706-droid.github.io/IAparadocentes/"></div><div><h3>IA para docentes · página de apoyo</h3><p>Las plantillas de las apps al día, el configurador, Firebase paso a paso y la ayuda para publicar. Sin datos de ningún centro: os sirve para seguir cuando acabe la formación.</p><div class="fila"><a class="btn azul" href="https://vunisal706-droid.github.io/IAparadocentes/" target="_blank" rel="noopener">Abrir la página de apoyo</a><span class="apoyo-url">vunisal706-droid.github.io/IAparadocentes</span></div></div></div>
-  <h3 class="bloque" style="margin-top:26px" id="guion-s3">La sesión, paso a paso</h3>
-  <div class="gp-cab"><p class="gp-ayuda">Cada parte de la sesión, en orden. Ábrela para leer lo que se cuenta y ver el material. Con <b>✓</b> se marca como vista y se pliega.</p><p class="gp-reinicio solo-ponente no-imprimir"><button class="enlace" data-gpreset="s3">Desmarcar todas</button> · <button class="enlace" data-gptodo="s3">Abrir todas</button></p></div>
-  <div class="gp">
-  <span class="ancla" id="bloqueGaleriaReto"></span>
-  <details class="gp-p" id="parte-s3-0" data-sid="s3" data-i="0"><summary><span class="gp-h">0:00<small>–0:10</small></span><span class="gp-n">1</span><span class="gp-t">Ronda del reto</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Empezamos por lo vuestro: lo que habéis hecho este mes vale más que cualquier ejemplo mío. Necesito tres o cuatro voluntarios que enseñen en la pantalla grande lo que hicieron en la segunda sesión o en el reto.</p><p>Contadnos tres cosas: qué problema resuelve, cómo se lo pedisteis a la IA y qué falló por el camino. Los fallos son lo más útil, porque a todos nos van a pasar.</p><p>Al final de esta sesión cada app tendrá su dirección en internet y la subiremos a la galería del claustro.</p></div><div class="gp-mat">
-  <p style="max-width:70ch">Tres o cuatro personas enseñan en la pantalla grande lo que hicieron en la sesión 2 o en el reto del mes: qué problema resuelve, cómo lo pidieron y qué falló por el camino. La galería del claustro se llenará al final de la sesión, cuando cada app tenga su dirección.</p>
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
-</details>
-  <span class="ancla" id="bloquePublicar"></span>
-  <details class="gp-p" id="parte-s3-1" data-sid="s3" data-i="1"><summary><span class="gp-h">0:10<small>–0:40</small></span><span class="gp-n">2</span><span class="gp-t">Publicar en GitHub Pages</span><span class="gp-min">30 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Ya sabéis compartir una app desde Gemini con un enlace o con Google Sites. Eso vale para enseñarla, pero la app depende de vuestra cuenta y no se puede instalar. Hoy le daremos una dirección propia con GitHub Pages, que es gratis: así la app es del centro, se instala en el móvil y más adelante podrá guardar datos.</p><p>Entrad en github.com con vuestra cuenta. Vuestro nombre de usuario formará parte de la dirección. Cread un repositorio nuevo, con un nombre corto y sin espacios, por ejemplo «rueda», y marcadlo como público. Cambiad el nombre de vuestro archivo a index.html y subidlo.</p><p>Por último, activad Pages en la configuración del repositorio, siguiendo los pasos de abajo. En uno o dos minutos vuestra app estará en vuestrousuario.github.io/rueda. Esperamos a que todos tengáis la vuestra antes de seguir.</p></div><div class="gp-mat">
-  <section class="vcard vcard-gh" id="video-github-pages">
-    <div class="vcard-in">
-      <div class="vcard-media">
-        <button type="button" class="vcard-play" data-yt="Wn74DFKl0fQ" aria-label="Reproducir el vídeo: publica tu app con GitHub Pages">
-          <img src="materiales/miniaturas/github-pages-paso-a-paso.jpg" alt="" width="1280" height="720" loading="lazy">
-          <span class="vcard-velo" aria-hidden="true"></span>
-          <span class="vcard-boton" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          <span class="vcard-dur" aria-hidden="true">2:11</span>
-        </button>
-      </div>
-      <div class="vcard-txt">
-        <p class="vcard-kicker"><span class="vcard-dot"></span>Vídeo · 2 minutos</p>
-        <h3>Publica tu app con GitHub Pages</h3>
-        <p class="vcard-sub">Míralo una vez y hazlo a la vez conmigo:</p>
-        <ol class="vcard-pasos">
-          <li><b>Repositorio nuevo</b>, público y con nombre corto</li>
-          <li>Sube tu <b>index.html</b> y pulsa <b>Commit changes</b></li>
-          <li><b>Settings › Pages</b> › Branch <b>main</b> › <b>Save</b></li>
-        </ol>
-        <div class="vcard-acc">
-          <button type="button" class="btn azul vcard-ver">▶ Ver el vídeo</button>
-          <a class="btn linea" href="https://youtu.be/Wn74DFKl0fQ" target="_blank" rel="noopener">Abrir en YouTube</a>
-        </div>
-      </div>
-    </div>
-  </section>
-<div class="infog-grid no-imprimir-no"><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/como-funciona-una-app.jpg" data-tit="Cómo funciona una app del cole" aria-label="Ampliar la infografía: Cómo funciona una app del cole"><img src="materiales/infografias/como-funciona-una-app-mini.jpg" alt="Infografía: Cómo funciona una app del cole" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Cómo funciona una app del cole</b><span class="infog-acc"><a href="materiales/infografias/como-funciona-una-app.pdf" download>PDF</a><a href="materiales/infografias/como-funciona-una-app.jpg" download>Imagen</a></span></figcaption></figure></div>
-  <div class="compartir3">
-    <div style="--c:#8B5CF6"><b>Enlace de Gemini</b><small>Solo cuenta personal de Gmail</small><ul><li>Compartir → Copiar enlace (share.gemini.google/…).</li><li>Con la cuenta g.educaand no sale este botón.</li><li>Se abre en la web de Gemini.</li><li>Para probar y enseñar.</li></ul></div>
-    <div style="--c:#F59E0B"><b>Google Sites</b><small>Cuenta del centro o personal</small><ul><li>Exportar → Google Sites → Publicar.</li><li>Sigue publicada mientras no la borres y exista tu cuenta.</li><li>Comprueba en incógnito quién puede abrirla.</li></ul></div>
-    <div style="--c:var(--ok)"><b>GitHub Pages</b><small>La app del centro</small><ul><li>Dirección propia y código QR fijo.</li><li>Se instala en el móvil como una app.</li><li>No depende de Gemini y admite Firebase (sesión 4).</li></ul></div>
-  </div>
-  <h3 style="margin:22px 0 0;font-family:var(--display)">Un ejemplo completo: de la idea a la app publicada</h3>
-  <p style="color:var(--tinta-suave);margin:4px 0 0;max-width:70ch">Una app para crear SdA, hecha con Claude, subida a GitHub Pages y compartida con un QR. Es justo lo que vamos a hacer hoy, de principio a fin.</p>
-  <div class="vmini-grid uno" id="video-sda-minutos">
-    <section class="vcard vmini vm-sda">
-      <div class="vcard-in">
-        <div class="vcard-media">
-          <button type="button" class="vcard-play" data-yt="OK_ZgZIzwDk" aria-label="Reproducir el vídeo: Haz tus SdA en minutos con Claude">
-            <img src="materiales/miniaturas/claude-sda-minutos.jpg" alt="" width="1280" height="720" loading="lazy">
-            <span class="vcard-velo" aria-hidden="true"></span>
-            <span class="vcard-boton" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="vcard-dur" aria-hidden="true">2:40</span>
-          </button>
-        </div>
-        <h3>Haz tus SdA en minutos</h3>
-        <p class="vm-s">Claude, GitHub y un código QR, paso a paso.</p>
-        <div class="vcard-acc"><button type="button" class="btn azul vcard-ver">▶ Ver</button><a class="btn linea" href="https://youtu.be/OK_ZgZIzwDk" target="_blank" rel="noopener">YouTube</a></div>
-      </div>
-    </section>
-  </div>
-  <p class="consejo" style="max-width:70ch"><strong>Regla fácil:</strong> para probar y enseñar, el enlace de Gemini o Google Sites; para usarla en el cole de verdad, GitHub Pages. Datos del alumnado, nunca en un enlace público.</p>
-  <div class="guias"><details class="guia">
-      <summary><div><b>5. Publicar en GitHub Pages</b><small>Tu app con dirección web gratuita</small></div></summary>
-      <div class="guia-cuerpo">
-        <ol>
-          <li>Entra en <a href="https://github.com" target="_blank" rel="noopener">github.com</a> con tu cuenta (si no la tienes, créala ahora). Tu nombre de usuario formará parte de la dirección: <code>usuario.github.io</code>.</li>
-          <li>Pulsa <strong>New repository</strong>. Nombre corto y sin espacios (por ejemplo <code>rueda</code>), marca <strong>Public</strong> y crea el repositorio.</li>
-          <li>Cambia el nombre de tu archivo a <code>index.html</code>. Pulsa <strong>uploading an existing file</strong>, arrástralo y pulsa <strong>Commit changes</strong>. De momento es el único archivo; en el bloque 3 subirás aquí mismo los demás.</li>
-          <li>Ve a <code>Settings</code> → <code>Pages</code>. En <em>Branch</em> elige <code>main</code> y la carpeta <code>/ (root)</code>. Guarda.</li>
-          <li>En uno o dos minutos la app estará en <code>https://usuario.github.io/rueda/</code>.</li>
-        </ol>
-        <p class="consejo">El repositorio es público: cualquiera puede ver el código. Por eso no lleva nombres ni datos personales.</p>
-      </div>
-    </details></div>
-  
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 30 min</button></div></div>
+  </div></div>
 </details>
   <span class="ancla" id="bloquePWA"></span>
-  <details class="gp-p" id="parte-s3-2" data-sid="s3" data-i="2"><summary><span class="gp-h">0:40<small>–1:00</small></span><span class="gp-n">3</span><span class="gp-t">De web a app instalable</span><span class="gp-min">20 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-casa" id="casa-s3-2"><summary><span aria-hidden="true">🏠</span><span class="gp-t">De web a app instalable</span></summary>
   <div class="gp-c"><div class="gp-texto"><p>Ahora vamos a hacer que vuestra app se pueda instalar en el móvil como cualquier otra, con su icono en la pantalla de inicio y funcionando aunque no haya conexión. A esto se le llama una app web instalable.</p><p>Copiad el Prompt 4, poned el nombre y el color de vuestra app y pegadlo en la conversación junto con vuestro archivo. La IA os devolverá lo necesario: un archivo con el nombre y el icono de la app, y otro que la guarda en el móvil para usarla sin conexión.</p><p>Subid los archivos nuevos a GitHub, abrid la dirección en el móvil y veréis la opción «Instalar» o «Añadir a pantalla de inicio».</p></div><div class="gp-mat">
   <h4 class="ses-h4">Prompt 4 · Convertirla en app instalable</h4>
         <div class="caja-codigo"><pre class="codigo" id="sesP3" style="white-space:pre-wrap">Esta es una app web que tengo publicada en GitHub Pages. Te pego el archivo completo.
@@ -2773,10 +2791,10 @@ Dame cada archivo completo por separado, con su nombre exacto, y dime cuáles te
       </div>
     </details></div>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 20 min</button></div></div>
+  </div></div>
 </details>
   <span class="ancla" id="bloqueEstilo"></span>
-  <details class="gp-p" id="parte-s3-3" data-sid="s3" data-i="3"><summary><span class="gp-h">1:00<small>–1:15</small></span><span class="gp-n">4</span><span class="gp-t">Que se vea bien</span><span class="gp-min">15 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-casa" id="casa-s3-3"><summary><span aria-hidden="true">🏠</span><span class="gp-t">Que se vea bien</span></summary>
   <div class="gp-c"><div class="gp-texto"><p>Una app clara se usa más. Y si es del centro, tiene que parecer del centro: sus colores y su estilo.</p><p>El Prompt 5 le pide a la IA que aplique un estilo sencillo sin cambiar lo que la app hace: fondo blanco, el color del centro en el botón principal, letra grande y botones grandes y redondeados.</p><p>Después, que revise la accesibilidad: que el texto se lea bien sobre el fondo, que todo funcione con el teclado y que se entienda en una pantalla pequeña. Comparad el antes y el después: la diferencia se nota.</p></div><div class="gp-mat">
   <h4 class="ses-h4">Prompt 5 · El estilo del centro</h4>
         <div class="caja-codigo"><pre class="codigo" id="sesP4" style="white-space:pre-wrap">Aplica este estilo a la app sin cambiar lo que hace:
@@ -2788,10 +2806,10 @@ Dame cada archivo completo por separado, con su nombre exacto, y dime cuáles te
 
 Después revisa la accesibilidad: buen contraste, que nada dependa solo del color y sonidos desactivables. Dame el archivo completo y la lista de cambios.</pre><button class="btn suave copiar" data-copiar="sesP4">Copiar</button></div>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 15 min</button></div></div>
+  </div></div>
 </details>
   <span class="ancla" id="bloqueCompartir"></span>
-  <details class="gp-p" id="parte-s3-4" data-sid="s3" data-i="4"><summary><span class="gp-h">1:15<small>–1:30</small></span><span class="gp-n">5</span><span class="gp-t">Compartir y mantenerla al día</span><span class="gp-min">15 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-casa" id="casa-s3-4"><summary><span aria-hidden="true">🏠</span><span class="gp-t">Compartir y mantenerla al día</span></summary>
   <div class="gp-c"><div class="gp-texto"><p>Una app publicada se comparte y se mejora. Para compartirla, lo más fácil es un código QR: abrid vuestra app en Chrome, en el ordenador, pulsad el menú de los tres puntos, «Compartir» y «Crear código QR», y descargadlo. Probadlo: que un compañero lo escanee con su móvil.</p><p>Para mantenerla al día, cada vez que mejoréis algo subid el archivo nuevo a GitHub con el mismo nombre. Y con el encargo de abajo, la app mostrará un aviso de novedades una sola vez en cada dispositivo, para que quien la use sepa qué ha cambiado.</p></div><div class="gp-mat">
   <h4 class="ses-h4" style="margin-top:0">El código QR</h4>
   <ol class="pasos-lista" style="max-width:70ch">
@@ -2822,10 +2840,10 @@ Después revisa la accesibilidad: buen contraste, que nada dependa solo del colo
   <p style="max-width:70ch">Tu app ya tiene dirección: compártela con el claustro en la galería, con el encargo con el que empezaste.</p>
   <p class="fila" style="margin-top:12px"><button class="btn azul" data-ir="galeria">Abrir la galería</button></p>
 
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 15 min</button></div></div>
+  </div></div>
 </details>
   <span class="ancla" id="bloqueMusica"></span>
-  <details class="gp-p" id="parte-s3-5" data-sid="s3" data-i="5"><summary><span class="gp-h">1:30<small>–1:55</small></span><span class="gp-n">6</span><span class="gp-t">Música con IA: la canción de tu clase</span><span class="gp-min">25 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-casa" id="casa-s3-5"><summary><span aria-hidden="true">🏠</span><span class="gp-t">Música con IA: la canción de tu clase</span></summary>
   <div class="gp-c"><div class="gp-texto"><p>Para terminar, algo que a vuestros alumnos les va a encantar: una canción hecha para vuestra clase.</p><p>Primero, la letra. Decidid el tema: el valor del mes, una rutina, las tablas, la vuelta del recreo… Podéis escribirla con el alumnado o pedirle ayuda a Gemini. Después, la música: Gemini sirve para piezas cortas y sintonías, y Suno para canciones completas con varias estrofas.</p><p>Escuchad las versiones, quedaos con la que más os guste y descargadla. Y la próxima vez que entréis en clase, que suene.</p></div><div class="gp-mat">
   <p style="max-width:70ch">La letra la escribís en clase (o con ayuda de Gemini) y la IA le pone música y voz. Dos herramientas: <strong>Gemini</strong>, que ya tienes con tu cuenta, para piezas cortas y sintonías; y <strong>Suno</strong>, para canciones completas con varias estrofas.</p>
   <p class="consejo" style="margin-top:0;margin-bottom:16px"><strong>25 minutos.</strong> <strong>Te llevas:</strong> una canción para tu clase, descargada y lista para sonar.</p>
@@ -2872,15 +2890,10 @@ Usa esta letra:
   </div>
   <p class="alerta">La crea el docente, no el alumnado: la música de Gemini exige ser mayor de 18 años, y Suno también tiene edad mínima. Sin nombres del alumnado en la letra, sin imitar a artistas reales y sin usar letras de canciones conocidas. Revisa las condiciones de Suno: con el plan gratuito, las canciones no pueden tener uso comercial.</p>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 25 min</button></div></div>
-</details>
-  <span class="ancla" id="bloqueReto2"></span>
-  <details class="gp-p" id="parte-s3-6" data-sid="s3" data-i="6"><summary><span class="gp-h">1:55<small>–2:00</small></span><span class="gp-n">7</span><span class="gp-t">Reto del mes y dudas</span><span class="gp-min">5 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>El reto de este mes: publicad una segunda herramienta pequeña, una cuenta atrás, un concurso de preguntas o unas votaciones, y compartidla por QR con un compañero o con las familias.</p><p>La próxima es la última sesión y la más importante: la app que eligió el claustro, funcionando con vuestros propios datos. Para ella necesitáis la cuenta de Google del centro, no la personal. Conseguidla antes de venir y pensad qué cambiaríais de la app ganadora. ¿Alguna duda?</p></div><div class="gp-mat">
-  <p class="consejo"><strong>Reto del mes:</strong> publica una segunda herramienta pequeña (una cuenta atrás, un concurso de preguntas o unas votaciones) y compártela por QR con un compañero o con tus familias. Para la sesión 4, consigue la cuenta de Google del centro y piensa qué cambiarías de la app que eligió el claustro.</p>
-</div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 5 min</button></div></div>
+  </div></div>
 </details>
   </div>
+
   
 
 
@@ -2888,22 +2901,23 @@ Usa esta letra:
 
   </section>
 
-<!-- ═════════════════════ SESIÓN 4 · La app del centro ═════════════════════ -->
-<section class="panel" id="panel-s4" role="tabpanel" aria-labelledby="t-s4">
+<!-- ═════════════════════ SESIÓN 3 ═════════════════════ -->
+<section class="panel" id="panel-s3" role="tabpanel" aria-labelledby="t-s3">
   <div class="intro">
-    <p class="ses-etq">Sesión 4 de 4 · Mes 4 · Libro, capítulos 8, 9 y 12 a 18</p>
-    <h2>La app del centro, con datos</h2>
+    <p class="ses-etq">Sesión 3 de 3 · Mes 3 · Libro, capítulos 8, 9 y 12 a 18</p>
+    <h2>La app del centro</h2>
   </div>
-  <p class="ses-lleva"><strong>Te llevas:</strong> la app que eligió el centro funcionando con vuestra propia base de datos, con inicio de sesión y reglas de seguridad, tu app revisada y presentada en la galería, y un plan para que todo siga funcionando.</p>
-  <p><strong>Antes de venir:</strong> trae la cuenta de Google del centro. La app será la que ganó la votación de la sesión 1; si prefieres otra, mírala antes en la pestaña <a href="https://vunisal706-droid.github.io/IAparadocentes/#apps" target="_blank" rel="noopener">Apps</a> de la página de apoyo. Ten a mano tu cuenta de GitHub de la sesión 3.</p>
+  <p class="ses-lleva"><strong>Te llevas:</strong> Firebase creado con la cuenta del centro, una app del cole funcionando con vuestra base de datos, con usuarios y contraseñas, y la prueba de la cerradura superada.</p>
+  <p><strong>Antes de venir:</strong> trae la <strong>cuenta de Google del centro</strong> y tu cuenta de GitHub de la sesión 2.</p>
   <div class="tarjeta apoyo-libro"><div class="apoyo-qr" data-qr-apoyo="https://vunisal706-droid.github.io/IAparadocentes/"></div><div><h3>IA para docentes · página de apoyo</h3><p>Las plantillas de las apps al día, el configurador, Firebase paso a paso y la ayuda para publicar. Sin datos de ningún centro: os sirve para seguir cuando acabe la formación.</p><div class="fila"><a class="btn azul" href="https://vunisal706-droid.github.io/IAparadocentes/" target="_blank" rel="noopener">Abrir la página de apoyo</a><span class="apoyo-url">vunisal706-droid.github.io/IAparadocentes</span></div></div></div>
-  <h3 class="bloque" style="margin-top:26px" id="guion-s4">La sesión, paso a paso</h3>
-  <div class="gp-cab"><p class="gp-ayuda">Cada parte de la sesión, en orden. Ábrela para leer lo que se cuenta y ver el material. Con <b>✓</b> se marca como vista y se pliega.</p><p class="gp-reinicio solo-ponente no-imprimir"><button class="enlace" data-gpreset="s4">Desmarcar todas</button> · <button class="enlace" data-gptodo="s4">Abrir todas</button></p></div>
+  <h3 class="bloque" style="margin-top:26px" id="guion-s3">La sesión, paso a paso</h3>
+  <p class="gp-total solo-ponente no-imprimir">⏱ Previsto: <b>1 h 45 min</b> de 2 h · margen de unos <b>15 min</b> para imprevistos (conexiones, dudas, esperas de la IA).</p>
+  <div class="gp-cab"><p class="gp-ayuda">Cada parte de la sesión, en orden. Ábrela para leer lo que se cuenta y ver el material. Con <b>✓</b> se marca como vista y se pliega.</p><p class="gp-reinicio solo-ponente no-imprimir"><button class="enlace" data-gpreset="s3">Desmarcar todas</button> · <button class="enlace" data-gptodo="s3">Abrir todas</button></p></div>
   <div class="gp">
   <span class="ancla" id="bloqueGuardar"></span>
-  <details class="gp-p" id="parte-s4-0" data-sid="s4" data-i="0"><summary><span class="gp-h">0:00<small>–0:10</small></span><span class="gp-n">1</span><span class="gp-t">Dos sitios para guardar</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-p" id="parte-s3-0" data-sid="s3" data-i="0"><summary><span class="gp-h">0:00<small>–0:10</small></span><span class="gp-n">1</span><span class="gp-t">Dos sitios para guardar</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
   <div class="gp-c"><div class="gp-texto"><p>Hasta ahora vuestras apps guardaban todo en el propio aparato. Es lo más sencillo: no hace falta cuenta ni configuración. Pero cada ordenador o móvil tiene sus propios datos, no se comparten con nadie y se pierden si se borra el navegador. Sirve para herramientas de una sola persona: la rueda, un marcador, un cronómetro.</p><p>La app del centro es distinta: varias personas tienen que ver y escribir los mismos datos. Para eso los datos se guardan en la nube, en una base de datos, y eso exige cuentas de usuario y reglas que digan quién puede ver y escribir qué.</p><p>Antes de crear nada, preguntaos siempre: ¿estos datos los usa una persona o varias? La respuesta decide dónde se guardan.</p></div><div class="gp-mat"><div class="infog-grid no-imprimir-no"><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/como-funciona-una-app.jpg" data-tit="Cómo funciona una app del cole" aria-label="Ampliar la infografía: Cómo funciona una app del cole"><img src="materiales/infografias/como-funciona-una-app-mini.jpg" alt="Infografía: Cómo funciona una app del cole" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Cómo funciona una app del cole</b><span class="infog-acc"><a href="materiales/infografias/como-funciona-una-app.pdf" download>PDF</a><a href="materiales/infografias/como-funciona-una-app.jpg" download>Imagen</a></span></figcaption></figure></div>
-  <p style="max-width:70ch">Las apps que hiciste en las sesiones 2 y 3 guardan todo en el propio aparato. Las del centro, en la nube. Antes de crear nada, conviene saber cuándo usar cada una.</p>
+  <p style="max-width:70ch">Las apps que hiciste en la sesión 2 guardan todo en el propio aparato. Las del centro, en la nube. Antes de crear nada, conviene saber cuándo usar cada una.</p>
   <div class="retos" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
     <div class="reto"><b>En el aparato (el navegador)</b><p>Sin cuentas ni configuración. Pero cada ordenador o móvil tiene sus propios datos, no se comparten y se pierden si se borra el navegador. Para herramientas de una sola persona: la rueda, un temporizador, un marcador.</p></div>
     <div class="reto"><b>En la nube (Firebase)</b><p>Los datos se comparten con el claustro y no se pierden al cambiar de aparato. A cambio, hay que crear el proyecto, las cuentas y las reglas. Para todo lo que usen varias personas: evaluaciones, convivencia, reuniones.</p></div>
@@ -2912,7 +2926,7 @@ Usa esta letra:
   </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
 </details>
   <span class="ancla" id="bloqueDatos"></span>
-  <details class="gp-p" id="parte-s4-1" data-sid="s4" data-i="1"><summary><span class="gp-h">0:10<small>–0:25</small></span><span class="gp-n">2</span><span class="gp-t">Datos del alumnado</span><span class="gp-min">15 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-p" id="parte-s3-1" data-sid="s3" data-i="1"><summary><span class="gp-h">0:10<small>–0:20</small></span><span class="gp-n">2</span><span class="gp-t">Datos del alumnado</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
   <div class="gp-c"><div class="gp-texto"><p>Antes de tocar la base de datos, hablemos de lo que no se hace nunca con los datos del alumnado.</p><p>Nada de nombres, usuarios ni notas escritos dentro del código, porque el código es público. El proyecto se crea con la cuenta del centro y la base de datos, en Europa. Las reglas de seguridad se publican siempre, y quien tenga que escribir datos tiene su propia cuenta. Se guarda solo lo que la app necesita: si un dato no hace falta, no se pide. Y, cuando se pueda, siglas o números en lugar de nombres.</p><p>Ahora, en parejas, leed los casos de abajo y decidid si se puede hacer o no, y por qué. Tres minutos, y lo ponemos en común.</p></div><div class="gp-mat">
   <div class="guias"><details class="guia">
       <summary><div><b>Lo mínimo imprescindible</b><small>Antes de meter datos de alumnado o familias</small></div></summary>
@@ -2929,10 +2943,10 @@ Usa esta letra:
   <h4 class="ses-h4">Prompt 6 · Siglas en lugar de nombres</h4>
         <div class="caja-codigo"><pre class="codigo" id="sesP5" style="white-space:pre-wrap">El alumnado debe aparecer solo con sus siglas: inicial del nombre, del primer apellido y del segundo. Si importo una lista con nombres completos en formato «Apellido1 Apellido2, Nombre», convierte cada alumno en siglas y no guardes el nombre en ningún sitio. Si dos coinciden, añade un número al segundo. Ordena la lista por el primer apellido. Dame el archivo completo.</pre><button class="btn suave copiar" data-copiar="sesP5">Copiar</button></div>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 15 min</button></div></div>
+  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
 </details>
   <span class="ancla" id="bloqueFirebase"></span>
-  <details class="gp-p" id="parte-s4-2" data-sid="s4" data-i="2"><summary><span class="gp-h">0:25<small>–0:50</small></span><span class="gp-n">3</span><span class="gp-t">Firebase paso a paso</span><span class="gp-min">25 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-p" id="parte-s3-2" data-sid="s3" data-i="2"><summary><span class="gp-h">0:20<small>–0:45</small></span><span class="gp-n">3</span><span class="gp-t">Firebase paso a paso</span><span class="gp-min">25 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
   <div class="gp-c"><div class="gp-texto"><p>Firebase es el servicio de Google donde la app guardará los datos del centro. Lo vamos a crear juntos, pantalla a pantalla, con la cuenta del centro.</p><p>Son tres pasos. Primero, crear el proyecto. Segundo, crear la base de datos eligiendo como ubicación Bélgica, para que los datos se queden en Europa. Tercero, activar el inicio de sesión, para que cada persona entre con su usuario.</p><p>Seguid las guías de la página de apoyo: tienen las pantallas de hoy. No pasamos a la siguiente parte hasta que todos tengáis el proyecto creado.</p></div><div class="gp-mat">
   <p style="color:var(--tinta-suave);margin:-6px 0 16px;max-width:70ch">Crear el proyecto, la base de datos en Europa y el acceso con usuario. Lo hacemos juntos, antes de descargar la app, siguiendo las guías de la página de apoyo: son las del capítulo 8 del libro, con las pantallas de hoy.</p>
   <section class="vcard vcard-fb" id="video-firebase">
@@ -2971,7 +2985,7 @@ Usa esta letra:
   </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 25 min</button></div></div>
 </details>
   <span class="ancla" id="bloqueTuApp"></span>
-  <details class="gp-p" id="parte-s4-3" data-sid="s4" data-i="3"><summary><span class="gp-h">0:50<small>–1:15</small></span><span class="gp-n">4</span><span class="gp-t">Tu app del centro</span><span class="gp-min">25 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-p" id="parte-s3-3" data-sid="s3" data-i="3"><summary><span class="gp-h">0:45<small>–1:20</small></span><span class="gp-n">4</span><span class="gp-t">Tu app del centro</span><span class="gp-min">35 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
   <div class="gp-c"><div class="gp-texto"><p>Ahora sí: la app que votasteis en la primera sesión, funcionando con vuestros datos. Son cuatro pasos seguidos.</p><p>Uno: descargad la plantilla de la app desde la página de apoyo. Dos: pasadla por el configurador, que la adapta a vuestro proyecto de Firebase. Tres: publicad en vuestra base de datos las reglas de seguridad que os da el configurador. Y cuatro: subid el archivo a GitHub, como en la sesión anterior.</p><p>Cuando terminéis, abrid la dirección en el móvil y entrad con vuestro usuario. Esperamos a que todos la tengáis funcionando.</p></div><div class="gp-mat">
   <p style="max-width:70ch">Con Firebase creado, ya puedes instalar la app que eligió el centro en la sesión 1 (o cualquier otra del catálogo). Son cuatro pasos seguidos.</p>
   <h4 class="ses-h4" id="bloqueApps">Paso 1 · Elige y descarga la app</h4>
@@ -2989,7 +3003,7 @@ Usa esta letra:
     <p style="margin-top:12px"><a class="btn azul" href="https://vunisal706-droid.github.io/IAparadocentes/#configurar" target="_blank" rel="noopener">Abrir la página de apoyo</a></p></div>
   </details></div>
   <h4 class="ses-h4">Pasos 3 y 4 · Publica las reglas, súbela y da de alta al claustro</h4>
-  <p style="color:var(--tinta-suave);margin:-6px 0 16px;max-width:70ch">Se publica en GitHub igual que en la sesión 3. La primera entrada, el alta de cada docente, los errores más frecuentes y la lista de comprobación están en la página de apoyo, con el asistente «Soporte de instalación» para las dudas de cualquier tarde.</p>
+  <p style="color:var(--tinta-suave);margin:-6px 0 16px;max-width:70ch">Se publica en GitHub igual que en la sesión 2. La primera entrada, el alta de cada docente, los errores más frecuentes y la lista de comprobación están en la página de apoyo, con el asistente «Soporte de instalación» para las dudas de cualquier tarde.</p>
   <div class="guias" style="margin-bottom:18px"><details class="guia" open>
     <summary><div><b>Publicar, dar de alta y comprobar</b><small>Página de apoyo · pestaña «Publicar y resolver dudas»</small></div></summary>
     <div class="guia-cuerpo"><p>Primera entrada, alta del claustro, soluciones a los errores más comunes y lista de comprobación para imprimir.</p>
@@ -3009,10 +3023,10 @@ Usa esta letra:
       </div>
     </details></div>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 25 min</button></div></div>
+  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 35 min</button></div></div>
 </details>
   <span class="ancla" id="bloqueCerradura"></span>
-  <details class="gp-p" id="parte-s4-4" data-sid="s4" data-i="4"><summary><span class="gp-h">1:15<small>–1:25</small></span><span class="gp-n">5</span><span class="gp-t">Prueba de la cerradura</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <details class="gp-p" id="parte-s3-4" data-sid="s3" data-i="4"><summary><span class="gp-h">1:20<small>–1:30</small></span><span class="gp-n">5</span><span class="gp-t">Prueba de la cerradura</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
   <div class="gp-c"><div class="gp-texto"><p>Llega la comprobación más importante del día: que quien no tiene permiso no ve nada.</p><p>Entrad en vuestra app publicada con vuestro usuario: tenéis que ver vuestros datos. Ahora pasad el enlace o el QR a un compañero al que no hayáis dado de alta. Él solo debe ver la pantalla de acceso o un aviso de que no está autorizado. Ningún dato.</p><p>Si ve datos, las reglas no están publicadas o están abiertas. Volvemos al paso de las reglas y lo arreglamos juntos antes de seguir.</p></div><div class="gp-mat">
   <p style="max-width:70ch">La comprobación más importante del día: que quien no tiene permiso no ve nada.</p>
   <ol class="pasos-lista" style="max-width:70ch">
@@ -3026,19 +3040,9 @@ Usa esta letra:
   
   </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
 </details>
-  <span class="ancla" id="bloqueSegunda"></span>
-  <details class="gp-p" id="parte-s4-5" data-sid="s4" data-i="5"><summary><span class="gp-h">1:25<small>–1:35</small></span><span class="gp-n">6</span><span class="gp-t">La segunda opinión</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Antes de dar por buena una app, que la revise otra IA, igual que pediríamos a un compañero que le eche un vistazo a un documento importante.</p><p>Abrid una conversación nueva y pegad el Prompt 7 junto con vuestro archivo. Le pedimos que la revise como un programador con experiencia: qué errores ve, qué podría fallar en el móvil y qué riesgos tiene para los datos.</p><p>Leed lo que os dice, quedaos con lo importante y pedid que lo arregle. Una app revisada es una app más segura.</p></div><div class="gp-mat">
-  <p style="max-width:70ch">Antes de enseñar tu app (la que publicaste en la sesión 3 o la del centro), pide a otra IA que la revise. Pega el encargo y tu archivo en una conversación nueva.</p>
-  <h4 class="ses-h4">Prompt 7 · La segunda opinión</h4>
-        <div class="caja-codigo"><pre class="codigo" id="sesP7" style="white-space:pre-wrap">Esta app la va a usar el profesorado de un colegio. Revísala como lo haría un programador con experiencia: dime qué errores ves, qué podría fallar en el móvil y qué riesgos tiene para los datos. No la reescribas todavía; solo dame la lista.</pre><button class="btn suave copiar" data-copiar="sesP7">Copiar</button></div>
-  <p class="consejo">Después, repasa tu app con la lista de comprobación de la <a href="https://vunisal706-droid.github.io/IAparadocentes/#instalar" target="_blank" rel="noopener">página de apoyo</a>.</p>
-  
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
-</details>
   <span class="ancla" id="bloqueGaleria"></span>
-  <details class="gp-p" id="parte-s4-6" data-sid="s4" data-i="6"><summary><span class="gp-h">1:35<small>–1:50</small></span><span class="gp-n">7</span><span class="gp-t">Galería final y recreativa del claustro</span><span class="gp-min">15 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Mirad todo lo que habéis hecho en cuatro meses. Vamos a verlo juntos.</p><p>Si vuestra app todavía no está en la galería, copiad su dirección o el enlace de vuestro juego de Canvas, id a la pestaña Galería, pulsad «Añadir mi app» y pegadlo. En la pantalla grande abriremos la recreativa del claustro: todas las apps y juegos del curso, como una sala de máquinas.</p><p>Probad las de vuestros compañeros desde el móvil y votad vuestra favorita. Al final anunciamos la ganadora.</p></div><div class="gp-mat">
+  <details class="gp-p" id="parte-s3-5" data-sid="s3" data-i="5"><summary><span class="gp-h">1:30<small>–1:40</small></span><span class="gp-n">6</span><span class="gp-t">Galería final y recreativa del claustro</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <div class="gp-c"><div class="gp-texto"><p>Mirad todo lo que habéis hecho en tres sesiones. Vamos a verlo juntos.</p><p>Si vuestra app todavía no está en la galería, copiad su dirección o el enlace de vuestro juego de Canvas, id a la pestaña Galería, pulsad «Añadir mi app» y pegadlo. En la pantalla grande abriremos la recreativa del claustro: todas las apps y juegos del curso, como una sala de máquinas.</p><p>Probad las de vuestros compañeros desde el móvil y votad vuestra favorita. Al final anunciamos la ganadora.</p></div><div class="gp-mat">
   <div class="actividades" style="margin-bottom:18px">
     <article class="actividad" style="--c:#7C3AED">
       <small>Actividad · 15 min</small>
@@ -3057,11 +3061,11 @@ Usa esta letra:
     </article>
   </div>
 
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 15 min</button></div></div>
+  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
 </details>
   <span class="ancla" id="bloqueSeguir"></span>
-  <details class="gp-p" id="parte-s4-7" data-sid="s4" data-i="7"><summary><span class="gp-h">1:50<small>–2:00</small></span><span class="gp-n">8</span><span class="gp-t">Cómo seguir</span><span class="gp-min">10 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
-  <div class="gp-c"><div class="gp-texto"><p>Para que todo esto siga funcionando cuando acabe la formación, hace falta organizarse un poco.</p><p>Cada app del centro necesita una persona responsable y otra con acceso de administración, por si la primera cambia de destino. Todo se crea con las cuentas del centro, no con las personales: Firebase, GitHub y las skills de Gemini. Y conviene tener una carpeta común en Drive con los enlaces, los códigos QR, los prompts con los que se hizo cada app y una copia de cada versión.</p><p>Muchas gracias por estas cuatro sesiones. Ya sabéis hacerlo: ahora, a seguir creando.</p></div><div class="gp-mat">
+  <details class="gp-p" id="parte-s3-6" data-sid="s3" data-i="6"><summary><span class="gp-h">1:40<small>–1:45</small></span><span class="gp-n">7</span><span class="gp-t">Cómo seguir</span><span class="gp-min">5 min</span><button type="button" class="gp-ok no-imprimir" data-gpok title="Marcar como vista" aria-label="Marcar como vista">✓</button></summary>
+  <div class="gp-c"><div class="gp-texto"><p>Para que todo esto siga funcionando cuando acabe la formación, hace falta organizarse un poco.</p><p>Cada app del centro necesita una persona responsable y otra con acceso de administración, por si la primera cambia de destino. Todo se crea con las cuentas del centro, no con las personales: Firebase, GitHub y las skills de Gemini. Y conviene tener una carpeta común en Drive con los enlaces, los códigos QR, los prompts con los que se hizo cada app y una copia de cada versión.</p><p>Muchas gracias por estas tres sesiones. Ya sabéis hacerlo: ahora, a seguir creando.</p></div><div class="gp-mat">
   <ul class="pasos-lista" style="max-width:70ch;list-style:disc">
     <li><strong>Quién mantiene cada app:</strong> una persona responsable y una segunda con acceso de administración, por si la primera cambia de destino.</li>
     <li><strong>Cuentas del centro:</strong> Firebase, GitHub y las skills de Gemini, con la cuenta del centro y no con la personal.</li>
@@ -3069,12 +3073,24 @@ Usa esta letra:
   </ul>
   <p class="consejo"><strong>Para después:</strong> un grupo para dudas donde cada uno comparta las apps que vaya haciendo.</p>
   
-  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 10 min</button></div></div>
+  </div><div class="gp-acc no-imprimir solo-ponente"><button type="button" class="btn linea" data-gpcrono>⏱ Reloj de 5 min</button></div></div>
 </details>
   </div>
+
+  <h3 class="bloque">Para casa y para consultar</h3>
+  <p class="gp-ayuda" style="margin-bottom:14px">No entra en las dos horas. Aquí queda todo, con los mismos pasos, para hacerlo a tu ritmo.</p>
+  <div class="gp gp-casas">
+  <span class="ancla" id="bloqueSegunda"></span>
+  <details class="gp-casa" id="casa-s4-5"><summary><span aria-hidden="true">🏠</span><span class="gp-t">La segunda opinión</span></summary>
+  <div class="gp-c"><div class="gp-texto"><p>Antes de dar por buena una app, que la revise otra IA, igual que pediríamos a un compañero que le eche un vistazo a un documento importante.</p><p>Abrid una conversación nueva y pegad el Prompt 7 junto con vuestro archivo. Le pedimos que la revise como un programador con experiencia: qué errores ve, qué podría fallar en el móvil y qué riesgos tiene para los datos.</p><p>Leed lo que os dice, quedaos con lo importante y pedid que lo arregle. Una app revisada es una app más segura.</p></div><div class="gp-mat">
+  <p style="max-width:70ch">Antes de enseñar tu app (la que publicaste en la sesión 2 o la del centro), pide a otra IA que la revise. Pega el encargo y tu archivo en una conversación nueva.</p>
+  <h4 class="ses-h4">Prompt 7 · La segunda opinión</h4>
+        <div class="caja-codigo"><pre class="codigo" id="sesP7" style="white-space:pre-wrap">Esta app la va a usar el profesorado de un colegio. Revísala como lo haría un programador con experiencia: dime qué errores ves, qué podría fallar en el móvil y qué riesgos tiene para los datos. No la reescribas todavía; solo dame la lista.</pre><button class="btn suave copiar" data-copiar="sesP7">Copiar</button></div>
+  <p class="consejo">Después, repasa tu app con la lista de comprobación de la <a href="https://vunisal706-droid.github.io/IAparadocentes/#instalar" target="_blank" rel="noopener">página de apoyo</a>.</p>
   
-
-
+  </div></div>
+</details>
+  </div>
 
 
   <h3 class="bloque" id="bloqueAIStudio">Extra para casa · Google AI Studio: el generador de fichas de cálculo</h3>
@@ -3127,7 +3143,7 @@ Añade una opción para practicar una tabla de multiplicar concreta, del 1 al 10
       </div>
     </details></div>
   </div></div>
-  <p class="consejo"><strong>¿AI Studio o Gemini Canvas?</strong> Canvas te da un único archivo que publicas en GitHub, como en la sesión 3. AI Studio construye proyectos más grandes y los prueba al momento, pero lo que descarga son varios archivos, no un index.html. Para empezar en clase, cualquiera de los dos sirve.</p>
+  <p class="consejo"><strong>¿AI Studio o Gemini Canvas?</strong> Canvas te da un único archivo que publicas en GitHub, como en la sesión 2. AI Studio construye proyectos más grandes y los prueba al momento, pero lo que descarga son varios archivos, no un index.html. Para empezar en clase, cualquiera de los dos sirve.</p>
   
   <h3 class="bloque">Para consultar: vocabulario</h3>
   <dl class="glosario">
@@ -3150,9 +3166,9 @@ Añade una opción para practicar una tabla de multiplicar concreta, del 1 al 10
 
   
   <h3 class="bloque">Cómics de la formación</h3>
-  <div class="infog-grid comic-grid"><figure class="comic-card"><button type="button" class="comic-abrir" data-base="materiales/comics/de-la-servilleta-al-movil" data-v="3" data-tit="De la servilleta al móvil" aria-label="Leer el cómic viñeta a viñeta: De la servilleta al móvil"><img src="materiales/comics/de-la-servilleta-al-movil-mini.jpg?v=3" alt="Cómic: De la servilleta al móvil" width="800" height="420" loading="lazy"><span class="comic-badge">Cómic · 6 viñetas</span><span class="comic-leer" aria-hidden="true">▶ Leer viñeta a viñeta</span></button><figcaption><div><b>De la servilleta al móvil</b><small>Una idea del recreo y cuatro sesiones</small></div><span class="infog-acc"><a href="materiales/comics/de-la-servilleta-al-movil.pdf?v=3" download>PDF</a><a href="materiales/comics/de-la-servilleta-al-movil.jpg?v=3" download>Imagen</a></span></figcaption></figure><figure class="comic-card"><button type="button" class="comic-abrir" data-base="materiales/comics/siempre-salen-los-mismos" data-v="2" data-tit="Siempre salen los mismos" aria-label="Leer el cómic viñeta a viñeta: Siempre salen los mismos"><img src="materiales/comics/siempre-salen-los-mismos-mini.jpg?v=2" alt="Cómic: Siempre salen los mismos" width="800" height="420" loading="lazy"><span class="comic-badge">Cómic · 6 viñetas</span><span class="comic-leer" aria-hidden="true">▶ Leer viñeta a viñeta</span></button><figcaption><div><b>Siempre salen los mismos</b><small>Cómo pedirle una app a la IA, en 6 viñetas</small></div><span class="infog-acc"><a href="materiales/comics/siempre-salen-los-mismos.pdf?v=2" download>PDF</a><a href="materiales/comics/siempre-salen-los-mismos.jpg?v=2" download>Imagen</a></span></figcaption></figure></div>
+  <div class="infog-grid comic-grid"><figure class="comic-card"><button type="button" class="comic-abrir" data-base="materiales/comics/de-la-servilleta-al-movil" data-v="3" data-tit="De la servilleta al móvil" aria-label="Leer el cómic viñeta a viñeta: De la servilleta al móvil"><img src="materiales/comics/de-la-servilleta-al-movil-mini.jpg?v=3" alt="Cómic: De la servilleta al móvil" width="800" height="420" loading="lazy"><span class="comic-badge">Cómic · 6 viñetas</span><span class="comic-leer" aria-hidden="true">▶ Leer viñeta a viñeta</span></button><figcaption><div><b>De la servilleta al móvil</b><small>De una idea del recreo a una app</small></div><span class="infog-acc"><a href="materiales/comics/de-la-servilleta-al-movil.pdf?v=3" download>PDF</a><a href="materiales/comics/de-la-servilleta-al-movil.jpg?v=3" download>Imagen</a></span></figcaption></figure><figure class="comic-card"><button type="button" class="comic-abrir" data-base="materiales/comics/siempre-salen-los-mismos" data-v="2" data-tit="Siempre salen los mismos" aria-label="Leer el cómic viñeta a viñeta: Siempre salen los mismos"><img src="materiales/comics/siempre-salen-los-mismos-mini.jpg?v=2" alt="Cómic: Siempre salen los mismos" width="800" height="420" loading="lazy"><span class="comic-badge">Cómic · 6 viñetas</span><span class="comic-leer" aria-hidden="true">▶ Leer viñeta a viñeta</span></button><figcaption><div><b>Siempre salen los mismos</b><small>Cómo pedirle una app a la IA, en 6 viñetas</small></div><span class="infog-acc"><a href="materiales/comics/siempre-salen-los-mismos.pdf?v=2" download>PDF</a><a href="materiales/comics/siempre-salen-los-mismos.jpg?v=2" download>Imagen</a></span></figcaption></figure></div>
   <h3 class="bloque">Infografías para proyectar o imprimir</h3>
-  <div class="infog-grid no-imprimir-no"><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/camino-4-sesiones.jpg" data-tit="De la idea a la app en 4 sesiones" aria-label="Ampliar la infografía: De la idea a la app en 4 sesiones"><img src="materiales/infografias/camino-4-sesiones-mini.jpg" alt="Infografía: De la idea a la app en 4 sesiones" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>De la idea a la app en 4 sesiones</b><span class="infog-acc"><a href="materiales/infografias/camino-4-sesiones.pdf" download>PDF</a><a href="materiales/infografias/camino-4-sesiones.jpg" download>Imagen</a></span></figcaption></figure><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/donde-vive-cada-dato.jpg" data-tit="¿Dónde vive cada dato?" aria-label="Ampliar la infografía: ¿Dónde vive cada dato?"><img src="materiales/infografias/donde-vive-cada-dato-mini.jpg" alt="Infografía: ¿Dónde vive cada dato?" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>¿Dónde vive cada dato?</b><span class="infog-acc"><a href="materiales/infografias/donde-vive-cada-dato.pdf" download>PDF</a><a href="materiales/infografias/donde-vive-cada-dato.jpg" download>Imagen</a></span></figcaption></figure><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/semaforo-ia.jpg" data-tit="El semáforo de la IA" aria-label="Ampliar la infografía: El semáforo de la IA"><img src="materiales/infografias/semaforo-ia-mini.jpg" alt="Infografía: El semáforo de la IA" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>El semáforo de la IA</b><span class="infog-acc"><a href="materiales/infografias/semaforo-ia.pdf" download>PDF</a><a href="materiales/infografias/semaforo-ia.jpg" download>Imagen</a></span></figcaption></figure><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/como-pedir-una-app.jpg" data-tit="Cómo pedirle una app a la IA" aria-label="Ampliar la infografía: Cómo pedirle una app a la IA"><img src="materiales/infografias/como-pedir-una-app-mini.jpg?v=2" alt="Infografía: Cómo pedirle una app a la IA" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Cómo pedirle una app a la IA</b><span class="infog-acc"><a href="materiales/infografias/como-pedir-una-app.pdf" download>PDF</a><a href="materiales/infografias/como-pedir-una-app.jpg" download>Imagen</a></span></figcaption></figure><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/como-funciona-una-app.jpg" data-tit="Cómo funciona una app del cole" aria-label="Ampliar la infografía: Cómo funciona una app del cole"><img src="materiales/infografias/como-funciona-una-app-mini.jpg" alt="Infografía: Cómo funciona una app del cole" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Cómo funciona una app del cole</b><span class="infog-acc"><a href="materiales/infografias/como-funciona-una-app.pdf" download>PDF</a><a href="materiales/infografias/como-funciona-una-app.jpg" download>Imagen</a></span></figcaption></figure><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/chuleta-firebase.jpg" data-tit="Firebase en 3 pasos" aria-label="Ampliar la infografía: Firebase en 3 pasos"><img src="materiales/infografias/chuleta-firebase-mini.jpg" alt="Infografía: Firebase en 3 pasos" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Firebase en 3 pasos</b><span class="infog-acc"><a href="materiales/infografias/chuleta-firebase.pdf" download>PDF</a><a href="materiales/infografias/chuleta-firebase.jpg" download>Imagen</a></span></figcaption></figure></div>
+  <div class="infog-grid no-imprimir-no"><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/donde-vive-cada-dato.jpg" data-tit="¿Dónde vive cada dato?" aria-label="Ampliar la infografía: ¿Dónde vive cada dato?"><img src="materiales/infografias/donde-vive-cada-dato-mini.jpg" alt="Infografía: ¿Dónde vive cada dato?" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>¿Dónde vive cada dato?</b><span class="infog-acc"><a href="materiales/infografias/donde-vive-cada-dato.pdf" download>PDF</a><a href="materiales/infografias/donde-vive-cada-dato.jpg" download>Imagen</a></span></figcaption></figure><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/semaforo-ia.jpg" data-tit="El semáforo de la IA" aria-label="Ampliar la infografía: El semáforo de la IA"><img src="materiales/infografias/semaforo-ia-mini.jpg" alt="Infografía: El semáforo de la IA" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>El semáforo de la IA</b><span class="infog-acc"><a href="materiales/infografias/semaforo-ia.pdf" download>PDF</a><a href="materiales/infografias/semaforo-ia.jpg" download>Imagen</a></span></figcaption></figure><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/como-pedir-una-app.jpg" data-tit="Cómo pedirle una app a la IA" aria-label="Ampliar la infografía: Cómo pedirle una app a la IA"><img src="materiales/infografias/como-pedir-una-app-mini.jpg?v=2" alt="Infografía: Cómo pedirle una app a la IA" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Cómo pedirle una app a la IA</b><span class="infog-acc"><a href="materiales/infografias/como-pedir-una-app.pdf" download>PDF</a><a href="materiales/infografias/como-pedir-una-app.jpg" download>Imagen</a></span></figcaption></figure><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/como-funciona-una-app.jpg" data-tit="Cómo funciona una app del cole" aria-label="Ampliar la infografía: Cómo funciona una app del cole"><img src="materiales/infografias/como-funciona-una-app-mini.jpg" alt="Infografía: Cómo funciona una app del cole" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Cómo funciona una app del cole</b><span class="infog-acc"><a href="materiales/infografias/como-funciona-una-app.pdf" download>PDF</a><a href="materiales/infografias/como-funciona-una-app.jpg" download>Imagen</a></span></figcaption></figure><figure class="infog"><button type="button" class="infog-ver" data-full="materiales/infografias/chuleta-firebase.jpg" data-tit="Firebase en 3 pasos" aria-label="Ampliar la infografía: Firebase en 3 pasos"><img src="materiales/infografias/chuleta-firebase-mini.jpg" alt="Infografía: Firebase en 3 pasos" width="800" height="450" loading="lazy"><span class="infog-lupa" aria-hidden="true">⤢ Ampliar</span></button><figcaption><b>Firebase en 3 pasos</b><span class="infog-acc"><a href="materiales/infografias/chuleta-firebase.pdf" download>PDF</a><a href="materiales/infografias/chuleta-firebase.jpg" download>Imagen</a></span></figcaption></figure></div>
   <h3 class="bloque">Para consultar: enlaces</h3>
   <ul class="enlaces">
     <li><a class="btn azul" href="https://vunisal706-droid.github.io/IAparadocentes/" target="_blank" rel="noopener">Página de apoyo del libro</a></li>
@@ -3167,6 +3183,11 @@ Añade una opción para practicar una tabla de multiplicar concreta, del 1 al 10
     <li><a class="btn linea" href="https://suno.com" target="_blank" rel="noopener">Suno</a></li>
   </ul>
 </section>
+
+
+<div class="fx-crono no-imprimir" id="fxCrono" role="timer"><span id="fxCronoTit"></span><span class="t" id="fxCronoT">0:00</span><button id="fxCronoX" aria-label="Parar el reloj">✕</button></div>
+<div class="fx-gana" id="fxGana" role="dialog" aria-label="App ganadora"><canvas id="fxConfeti" aria-hidden="true"></canvas><div id="fxGanaIn"></div></div>
+
 
 <!-- ═════════════════════ GALERÍA ═════════════════════ -->
 <section class="panel" id="panel-galeria" role="tabpanel" aria-labelledby="t-galeria">
@@ -3463,7 +3484,6 @@ const MATERIALES = [
     pasos: ['La monitora pasa lista desde el móvil; el informe se hace solo.'] },
   // ── Infografías, cómics y guías de cada sesión ──
   { en: ['lecturas1'], archivo: 'materiales/comics/de-la-servilleta-al-movil.pdf', color: '#7C3AED', nombre: 'Cómic: De la servilleta al móvil', etiqueta: 'Cómic', que: 'Cómo nace una app del cole, de la idea apuntada en una servilleta al móvil del claustro.', pasos: [] },
-  { en: ['lecturas1'], archivo: 'materiales/infografias/camino-4-sesiones.pdf', color: '#0E7490', nombre: 'De la idea a la app en 4 sesiones', etiqueta: 'Infografía', que: 'El recorrido de la formación de un vistazo.', pasos: [] },
   { en: ['lecturas1'], archivo: 'materiales/infografias/donde-vive-cada-dato.pdf', color: '#0E7490', nombre: 'Dónde vive cada dato', etiqueta: 'Infografía', que: 'Qué se queda en el dispositivo, qué va a la nube y qué no debe llegar nunca a la IA.', pasos: [] },
   { en: ['lecturas1'], archivo: 'materiales/infografias/semaforo-ia.pdf', color: '#0E7490', nombre: 'Semáforo de la IA', etiqueta: 'Infografía', que: 'Qué datos se pueden usar con la IA, cuáles con cuidado y cuáles nunca.', pasos: [] },
   { en: ['lecturas1'], archivo: 'materiales/Guia_buenas_practicas_Google_Workspace_v08.pdf', color: '#047857', nombre: 'Guía de buenas prácticas de Google Workspace', etiqueta: 'Guía oficial · Protección de datos', que: 'La guía de la Consejería sobre el uso de Google Workspace y la protección de datos.', pasos: [] },
@@ -3622,7 +3642,7 @@ const PROMPTS = [
 Ahora lo resolvemos así: [papel, correos, hoja de cálculo…].
 Lo usarían: [docentes / alumnado de X curso / familias / dirección], sobre todo desde [móvil / ordenador / pizarra digital].
 Antes de programar, hazme las preguntas que necesites y propón qué debería hacer la app en su primera versión.` },
-  { t: 'Conectar con Firebase', d: 'Para la sesión 4: cuando la app ya funciona sin base de datos.', p: `Esta app ya funciona guardando en el navegador. Quiero que los datos se compartan entre varios docentes con Firebase Realtime Database.
+  { t: 'Conectar con Firebase', d: 'Para la sesión 3: cuando la app ya funciona sin base de datos.', p: `Esta app ya funciona guardando en el navegador. Quiero que los datos se compartan entre varios docentes con Firebase Realtime Database.
 - Pon la configuración en el bloque <script id="config-centro"> al principio del archivo.
 - Si falta la configuración, muestra un aviso en lugar de fallar.
 - Dame las reglas de seguridad y explícame qué permiten.
@@ -3633,7 +3653,7 @@ Esto es lo que aparece en la consola (F12):
 [pega el error]
 Explícame la causa en una frase y devuélveme el index.html completo corregido.
 [pega aquí tu archivo]` },
-  { t: 'Hacerla instalable', d: 'Para la sesión 3: que se pueda añadir a la pantalla de inicio.', p: `Convierte esta app en una PWA instalable para publicarla en GitHub Pages dentro de una carpeta.
+  { t: 'Hacerla instalable', d: 'Para casa: que se pueda añadir a la pantalla de inicio.', p: `Convierte esta app en una PWA instalable para publicarla en GitHub Pages dentro de una carpeta.
 Necesito: manifest.json, sw.js que priorice la red y use la caché solo sin conexión, y las etiquetas necesarias en el index.html. Usa rutas relativas.
 Dame cada archivo completo por separado.
 [pega aquí tu archivo]` },
@@ -3643,7 +3663,7 @@ Dame cada archivo completo por separado.
 3. Problemas de accesibilidad o de uso en móvil.
 No cambies nada todavía: primero el informe.
 [pega aquí tu archivo]` },
-  { t: 'Adaptar una de estas apps', d: 'Para la sesión 4: ajustar una plantilla a tu centro.', p: `Esta es una app de la formación. Quiero adaptarla a mi centro: [describe el cambio, por ejemplo añadir un campo, cambiar textos o quitar una pestaña].
+  { t: 'Adaptar una de estas apps', d: 'Para la sesión 3: ajustar una plantilla a tu centro.', p: `Esta es una app de la formación. Quiero adaptarla a mi centro: [describe el cambio, por ejemplo añadir un campo, cambiar textos o quitar una pestaña].
 No toques el bloque <script id="config-centro"> ni la forma de conectarse con Firebase.
 Devuélveme el index.html completo e indícame qué partes has cambiado.
 [pega aquí el archivo]` }
@@ -3686,7 +3706,7 @@ const r=(x,s)=>(x>>>s)|(x<<(32-s));for(let j=0;j<L;j+=16){const m=[];let[a,bb,c,
 const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+m[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
 H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
 return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
-const SESIONES = ['s1', 's2', 's3', 's4'];
+const SESIONES = ['s1', 's2', 's3'];
 let ROL = leer('rol', '');                       // '' · asistente · ponente
 let ABIERTAS = new Set(leer('abiertas', null) || ACCESO.abiertas);
 const esPonente = () => ROL === 'ponente';
@@ -3730,8 +3750,8 @@ function pedirClave(soloPonente, despues) {
 
 window.abrirDestino = function (id) {
   const el = document.getElementById(id); if (!el) return false;
-  let card = el.closest('.gp-p');
-  if (!card && el.classList.contains('ancla') && el.nextElementSibling && el.nextElementSibling.classList.contains('gp-p')) card = el.nextElementSibling;
+  let card = el.closest('.gp-p, .gp-casa');
+  if (!card && el.classList.contains('ancla') && el.nextElementSibling && el.nextElementSibling.matches('.gp-p, .gp-casa')) card = el.nextElementSibling;
   if (card && !card.open) card.open = true;
   if (el.tagName === 'DETAILS') el.open = true;
   setTimeout(() => el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 40);
@@ -3740,7 +3760,7 @@ window.abrirDestino = function (id) {
 /* ── Pestañas ─────────────────────────────────────────── */
 const pestanas = [...document.querySelectorAll('.pestana')];
 // Pestañas antiguas → sesión y apartado donde viven ahora
-const ALIAS = { inicio: ['s1', 'guion-s1'], privacidad: ['s1', 'datos'], presentacion: ['s1', 'guion-s1'], feria: ['s1', null], sesiones: ['s1', null], apps: ['s4', 'bloqueApps'], configurar: ['s4', 'bloqueConfig'], guias: ['s4', 'bloqueFirebase'], ia: ['s2', 'bloqueMetodo'], gemini: ['s2', 'bloqueGemini'], taller: ['s2', 'bloqueTaller'], recursos: ['s4', null] };
+const ALIAS = { inicio: ['s1', 'guion-s1'], privacidad: ['s1', 'datos'], presentacion: ['s1', 'guion-s1'], feria: ['s1', null], sesiones: ['s1', null], apps: ['s3', 'bloqueApps'], configurar: ['s3', 'bloqueConfig'], guias: ['s3', 'bloqueFirebase'], ia: ['s2', 'bloqueMetodo'], gemini: ['s2', 'bloqueGemini'], taller: ['s2', 'bloqueTaller'], recursos: ['s3', null] };
 function irA(id, foco) {
   if (ALIAS[id]) { const [p, a] = ALIAS[id]; irA(p, foco); if (a) setTimeout(() => abrirDestino(a), 60); return; }
   if (!pestanas.some(p => p.dataset.panel === id) || !puedeVer(id)) id = puedeVer('s1') ? 's1' : primeraVisible();
@@ -3826,8 +3846,7 @@ const MAT_SESIONES = [
     { en: 'productos', t: 'Lo que sale de cada app', d: 'Documentos sacados de las apps con datos inventados: así queda el trabajo terminado.' },
     { en: 'lecturas1', t: 'Cómic, infografías y guía' } ] },
   { id: 's2', grupos: [ { en: 'lecturas2', t: 'Cómic e infografía' } ] },
-  { id: 's3', grupos: [ { en: 'lecturas3', t: 'Infografía' } ] },
-  { id: 's4', grupos: [
+  { id: 's3', grupos: [
     { en: 'importar', t: 'Para cargar datos en vuestra app', d: 'Los mismos documentos de prueba, para ensayar la importación antes de usar los reales.' },
     { en: 'lecturas4', t: 'Infografías' } ] }
 ];
@@ -4339,7 +4358,7 @@ $('respEnviar').onclick = async () => {
 /* ── Mando (móvil) y ventana de ponente ── */
 const mando = $('mando');
 const M = { inicio: Date.now(), reloj: null };
-const TITULOS_PANEL = { s1: 'Sesión 1', s2: 'Sesión 2', s3: 'Sesión 3', s4: 'Sesión 4', galeria: 'Galería', directo: 'Directo' };
+const TITULOS_PANEL = { s1: 'Sesión 1', s2: 'Sesión 2', s3: 'Sesión 3', galeria: 'Galería', directo: 'Directo' };
 function tituloDiapo(i) { const d = diapos[i]; if (!d) return ''; const h = d.querySelector('h2'); return h ? h.textContent.trim() : 'Diapositiva ' + (i + 1); }
 function mmss(ms) { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
 function pintarMando() {
@@ -5017,7 +5036,7 @@ FX.troglodita.cat = FX.registro.cat = 'En el aula';
 ['evaluaciones', 'horarios', 'teletrabajo', 'pdfaword', 'sustituciones'].forEach(k => Object.assign(FX[k], { cat: 'Gestión del centro', g: 3 }));
 const GRUPOS = [
   { n: 'Sin base de datos', s: 'Funcionan en el navegador · las harás en la sesión 2', c: '#0A8FA3' },
-  { n: 'Con base de datos', s: 'Guardan los datos en la nube · sesiones 3 y 4', c: '#2F6BEA' },
+  { n: 'Con base de datos', s: 'Guardan los datos en la nube · sesión 3', c: '#2F6BEA' },
   { n: 'El ecosistema', s: 'Todas las apps del centro en una', c: '#8057F5' }
 ];
 ['troglodita', 'portal', 'registro', 'aulapt', 'agora', 'sda', 'resolucion', 'horarios', 'sustituciones', 'pdfaword', 'podcast', 'capiguia', 'pcentro', 'capitexto', 'mural', 'tiempo'].forEach(k => FX[k] && Object.assign(FX[k], { cat: 'Sin base de datos', g: 0 }));
@@ -5330,8 +5349,8 @@ window.DIRECTO_PUENTE = { S, emitir, FB, ref };   // para la guía de privacidad
 })();
 
 /* ── Guion con reloj ── */
-const GUIONES = window.GUIONES = { s1: [{"h": "0:00", "m": 6, "t": "Bienvenida", "hace": ["Antes de empezar, en la pestaña Directo, marca que los asistentes solo ven la Sesión 1.", "Pulsa «Empezar sesión en directo» para que el QR de la radiografía esté listo.", "Preséntate en treinta segundos."]}, {"h": "0:06", "m": 8, "t": "Privacidad y datos: qué sí y qué no", "hace": ["Muestra el ejemplo de «así no / así sí»: es lo que más se recuerda.", "Recorre el semáforo con un ejemplo de cada color.", "Haz en voz alta dos casos del «Ponte a prueba»."]}, {"h": "0:14", "m": 8, "t": "La radiografía del claustro y tu punto de partida", "hace": ["Si el QR no aparece, pulsa «Empezar sesión en directo» en la pestaña Directo.", "Comenta en voz alta dos o tres respuestas según llegan.", "Quédate con los temas que más se repiten: los usarás en la sesión 2.", "Después, pulsa «Abrir la encuesta» (tres preguntas). Al cerrarla, pulsa «Descargar resultados» y guárdalos."]}, {"h": "0:22", "m": 4, "t": "Así nació una app", "hace": ["Recorre la línea del tiempo hito a hito con sus botones.", "Lee en voz alta uno de los encargos reales: se ve que es lenguaje normal.", "No expliques todavía cómo se hace."]}, {"h": "0:26", "m": 15, "t": "Las apps del cole · Sin base de datos", "hace": ["Pon el escaparate en pantalla completa y abre cada app desde su tarjeta.", "Mándalas a los móviles con 📲 mientras las enseñas: ninguna pide usuario.", "Un minuto por app. El Troglodita primero: rompe el hielo."]}, {"h": "0:41", "m": 13, "t": "Las apps del cole · Con base de datos", "hace": ["Entra con tu usuario desde tu ordenador, con un centro inventado.", "Manda a los móviles el enlace (verán la entrada) y su documento de ejemplo con 📄.", "En Teletrabajo, invítalos a entrar como Invitado."]}, {"h": "0:54", "m": 4, "t": "Las apps del cole · El ecosistema", "hace": ["Enseña Capitoolappciones: el panel del día y el asistente.", "Cierra con la pregunta de qué app se llevarían: prepara la votación."]}, {"h": "0:58", "m": 15, "t": "Pruébalas en tu móvil", "hace": ["Pasea por la sala mientras prueban.", "Apunta las dudas que se repitan: te servirán en las sesiones siguientes.", "A mitad de bloque, pide que prueben una segunda app."]}, {"h": "1:13", "m": 15, "t": "Crea un juego en diez minutos", "hace": ["Enseña en la pantalla dónde está Canvas.", "Quien termine antes, que pida un cambio en una sola frase.", "Proyecta dos o tres juegos del grupo."]}, {"h": "1:28", "m": 5, "t": "La votación", "hace": ["Pulsa «Abrir la votación» y pon el marcador en pantalla completa.", "Se vota en un par de minutos desde el móvil: cuando hayan votado casi todos, pulsa «Cerrar y descubrir la ganadora»."]}, {"h": "1:33", "m": 5, "t": "Qué viene ahora y reto del mes", "hace": ["Acuerda quién coordina en el centro y con qué cuenta de Google se creará todo en la sesión 4.", "Lee el reto del mes: usar el juego en clase y apuntar paso a paso la tarea que les quita tiempo."]}, {"h": "1:38", "m": 10, "t": "Repaso de la sesión y dudas", "hace": ["Recorre las seis ideas con una frase cada una.", "Pregunta en voz alta qué app se llevarían mañana y por qué.", "Abre turno de dudas; si no hay, proyecta otra vez uno de los juegos del grupo."]}], s2: [{"h": "0:00", "m": 10, "t": "Ronda del reto y lo que salió en la sesión 1", "hace": ["Pide dos o tres voluntarios que enseñen su juego del reto en la pantalla grande.", "Abre la pestaña Directo y proyecta las respuestas de la radiografía."]}, {"h": "0:10", "m": 10, "t": "Gemini por dentro", "hace": ["Proyecta Gemini y abre el menú +.", "Prueba en directo dos herramientas, Canvas la última."]}, {"h": "0:20", "m": 25, "t": "La rueda de participación", "hace": ["Haz tú la rueda a la vez que el grupo, proyectada.", "Pasea por la sala y ayuda a quien se atasque."]}, {"h": "0:45", "m": 10, "t": "Por qué ha funcionado: el método", "hace": ["Relaciona cada regla con lo que acaban de hacer en la rueda."]}, {"h": "0:55", "m": 25, "t": "Tu asistente y tu herramienta propia", "hace": ["Crea la skill en directo, paso a paso (y enseña las TOP Skills andaluzas).", "Enseña dos o tres herramientas del grupo al final."]}, {"h": "1:20", "m": 10, "t": "Taller de errores", "hace": ["Haz el primer nivel en la pantalla grande.", "Enseña dónde está la consola con F12."]}, {"h": "1:30", "m": 25, "t": "NotebookLM: tu centro en un cuaderno", "hace": ["Haz una pregunta real a un documento del centro.", "Genera el resumen en audio y pon un trozo."]}, {"h": "1:55", "m": 5, "t": "Reto del mes y dudas", "hace": ["Resuelve dudas y despide la sesión."]}], s3: [{"h": "0:00", "m": 10, "t": "Ronda del reto", "hace": ["Pide voluntarios antes de empezar.", "Proyecta sus herramientas en la pantalla grande."]}, {"h": "0:10", "m": 30, "t": "Publicar en GitHub Pages", "hace": ["Hazlo en directo con tu cuenta, paso a paso.", "Espera a que todos tengan su dirección antes de seguir."]}, {"h": "0:40", "m": 20, "t": "De web a app instalable", "hace": ["Enseña la instalación en tu móvil o en el ordenador."]}, {"h": "1:00", "m": 15, "t": "Que se vea bien", "hace": ["Compara el antes y el después en una app del grupo."]}, {"h": "1:15", "m": 15, "t": "Compartir y mantenerla al día", "hace": ["Que un compañero escanee el QR de otro.", "Sube un cambio pequeño en directo."]}, {"h": "1:30", "m": 25, "t": "Música con IA: la canción de tu clase", "hace": ["Haz una canción en directo con una letra del grupo.", "Ponla entera: es el momento más divertido."]}, {"h": "1:55", "m": 5, "t": "Reto del mes y dudas", "hace": ["Recuerda la cuenta de Google del centro.", "Resuelve dudas y despide la sesión."]}], s4: [{"h": "0:00", "m": 10, "t": "Dos sitios para guardar", "hace": ["Pon un ejemplo de cada tipo con apps que ya conocen."]}, {"h": "0:10", "m": 15, "t": "Datos del alumnado", "hace": ["Reparte los casos y deja tres minutos por pareja.", "Pon en común dos o tres respuestas."]}, {"h": "0:25", "m": 25, "t": "Firebase paso a paso", "hace": ["Hazlo en directo con la cuenta del centro.", "No sigas hasta que todos tengan el proyecto creado."]}, {"h": "0:50", "m": 25, "t": "Tu app del centro", "hace": ["Sigue los cuatro pasos con la app ganadora.", "Comprueba que todos llegan a abrirla publicada."]}, {"h": "1:15", "m": 10, "t": "Prueba de la cerradura", "hace": ["Haz tú la prueba con alguien del grupo."]}, {"h": "1:25", "m": 10, "t": "La segunda opinión", "hace": ["Enseña una revisión real y qué se cambió por ella."]}, {"h": "1:35", "m": 15, "t": "Galería final y recreativa del claustro", "hace": ["Abre la Recreativa en la pantalla grande.", "Anuncia la favorita del claustro al final."]}, {"h": "1:50", "m": 10, "t": "Cómo seguir", "hace": ["Acordad responsable y suplente de la app del centro.", "Despide la formación y da las gracias."]}] };
-const VISTOS_K = 'guion-vistos';
+const GUIONES = window.GUIONES = {s1: [{"h": "0:00", "m": 6, "t": "Bienvenida", "hace": ["Antes de empezar, en la pestaña Directo, marca que los asistentes solo ven la Sesión 1.", "Pulsa «Empezar sesión en directo» para que el QR de la radiografía esté listo.", "Preséntate en treinta segundos."]}, {"h": "0:06", "m": 8, "t": "Privacidad y datos: qué sí y qué no", "hace": ["Muestra el ejemplo de «así no / así sí»: es lo que más se recuerda.", "Recorre el semáforo con un ejemplo de cada color.", "Haz en voz alta dos casos del «Ponte a prueba»."]}, {"h": "0:14", "m": 8, "t": "La radiografía del claustro y tu punto de partida", "hace": ["Si el QR no aparece, pulsa «Empezar sesión en directo» en la pestaña Directo.", "Comenta en voz alta dos o tres respuestas según llegan.", "Quédate con los temas que más se repiten: los usarás en la sesión 2.", "Después, pulsa «Abrir la encuesta» (tres preguntas). Al cerrarla, pulsa «Descargar resultados» y guárdalos."]}, {"h": "0:22", "m": 4, "t": "Así nació una app", "hace": ["Recorre la línea del tiempo hito a hito con sus botones.", "Lee en voz alta uno de los encargos reales: se ve que es lenguaje normal.", "No expliques todavía cómo se hace."]}, {"h": "0:26", "m": 15, "t": "Las apps del cole · Sin base de datos", "hace": ["Pon el escaparate en pantalla completa y abre cada app desde su tarjeta.", "Mándalas a los móviles con 📲 mientras las enseñas: ninguna pide usuario.", "Un minuto por app. El Troglodita primero: rompe el hielo."]}, {"h": "0:41", "m": 13, "t": "Las apps del cole · Con base de datos", "hace": ["Entra con tu usuario desde tu ordenador, con un centro inventado.", "Manda a los móviles el enlace (verán la entrada) y su documento de ejemplo con 📄.", "En Teletrabajo, invítalos a entrar como Invitado."]}, {"h": "0:54", "m": 4, "t": "Las apps del cole · El ecosistema", "hace": ["Enseña Capitoolappciones: el panel del día y el asistente.", "Cierra con la pregunta de qué app se llevarían: prepara la votación."]}, {"h": "0:58", "m": 15, "t": "Pruébalas en tu móvil", "hace": ["Pasea por la sala mientras prueban.", "Apunta las dudas que se repitan: te servirán en las sesiones siguientes.", "A mitad de bloque, pide que prueben una segunda app."]}, {"h": "1:13", "m": 15, "t": "Crea un juego en diez minutos", "hace": ["Enseña en la pantalla dónde está Canvas.", "Quien termine antes, que pida un cambio en una sola frase.", "Proyecta dos o tres juegos del grupo."]}, {"h": "1:28", "m": 5, "t": "La votación", "hace": ["Pulsa «Abrir la votación» y pon el marcador en pantalla completa.", "Se vota en un par de minutos desde el móvil: cuando hayan votado casi todos, pulsa «Cerrar y descubrir la ganadora»."]}, {"h": "1:33", "m": 5, "t": "Qué viene ahora y reto del mes", "hace": ["Acuerda quién coordina en el centro y con qué cuenta de Google se creará todo en la sesión 3.", "Lee el reto del mes: usar el juego en clase y apuntar paso a paso la tarea que les quita tiempo."]}, {"h": "1:38", "m": 10, "t": "Repaso de la sesión y dudas", "hace": ["Recorre las seis ideas con una frase cada una.", "Pregunta en voz alta qué app se llevarían mañana y por qué.", "Abre turno de dudas; si no hay, proyecta otra vez uno de los juegos del grupo."]}], s2: [{"h": "0:00", "m": 5, "t": "Ronda del reto y lo que salió en la sesión 1", "hace": ["Pide dos o tres voluntarios que enseñen su juego del reto en la pantalla grande.", "Abre la pestaña Directo y proyecta las respuestas de la radiografía."]}, {"h": "0:05", "m": 15, "t": "Tu asistente para hacer apps", "hace": ["Crea la skill en directo, paso a paso.", "Que la guarden antes de seguir."]}, {"h": "0:20", "m": 30, "t": "Tu herramienta propia", "hace": ["Primero el encargo que pregunta.", "Un cambio cada vez.", "Que guarden index.html en una carpeta nueva."]}, {"h": "0:50", "m": 30, "t": "Publicar en GitHub Pages", "hace": ["Hazlo en directo con tu cuenta, paso a paso.", "Espera a que todos tengan su dirección antes de seguir."]}, {"h": "1:20", "m": 25, "t": "Skills: ocho asistentes listos para usar", "hace": ["Crea una skill en directo y pruébala con una ficha real sin nombres.", "Que cada persona elija dos, no las ocho.", "Mientras Gemini piensa, abre el recreo."]}, {"h": "1:45", "m": 5, "t": "Reto del mes y dudas", "hace": ["Para la sesión 3: cuenta de Google del centro.", "Enseña dónde está «Para casa»."]}], s3: [{"h": "0:00", "m": 10, "t": "Dos sitios para guardar", "hace": ["Pon un ejemplo de cada tipo con apps que ya conocen."]}, {"h": "0:10", "m": 10, "t": "Datos del alumnado", "hace": ["Reparte los casos y deja tres minutos por pareja.", "Pon en común dos o tres respuestas."]}, {"h": "0:20", "m": 25, "t": "Firebase paso a paso", "hace": ["Hazlo en directo con la cuenta del centro.", "No sigas hasta que todos tengan el proyecto creado.", "Si el grupo va justo: un solo Firebase, el del centro, en la pantalla grande."]}, {"h": "0:45", "m": 35, "t": "Tu app del centro", "hace": ["Sigue los cuatro pasos con la app ganadora.", "Comprueba que todos llegan a abrirla publicada."]}, {"h": "1:20", "m": 10, "t": "Prueba de la cerradura", "hace": ["Haz tú la prueba con alguien del grupo."]}, {"h": "1:30", "m": 10, "t": "Galería final y recreativa del claustro", "hace": ["Abre la Recreativa en la pantalla grande.", "Anuncia la favorita del claustro al final."]}, {"h": "1:40", "m": 5, "t": "Cómo seguir", "hace": ["Acordad responsable y suplente de la app del centro.", "Despide la formación y da las gracias."]}]};
+const VISTOS_K = 'guion-vistos-3s';
 window.partesVistas = sid => (leer(VISTOS_K, {}) || {})[sid] || [];
 function marcarVista(sid, i, si) {
   const v = leer(VISTOS_K, {}) || {}; const l = new Set(v[sid] || []);
@@ -5784,7 +5803,7 @@ document.addEventListener('click', async e => {
 });
 // ── Aviso de novedades (una sola vez en cada dispositivo) ──
 (function () {
-  const ID = 'formacion-novedades-2026-12-05-cabecera';
+  const ID = 'formacion-novedades-2026-12-23-tres';
   if (typeof esPonente === 'function' && !esPonente()) return;
   try { if (localStorage.getItem(ID)) return; } catch (e) { return; }
   const d = document.createElement('div');
@@ -5792,7 +5811,7 @@ document.addEventListener('click', async e => {
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(27,42,78,.45);display:flex;align-items:center;justify-content:center;padding:16px';
   d.innerHTML = '<div style="background:#fff;max-width:440px;width:100%;border-radius:16px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25)">'
     + '<div style="font-family:var(--display);font-size:1.3rem;font-weight:600;margin-bottom:8px">Novedades</div>'
-    + '<p style="margin-bottom:14px">✨ Nueva cabecera animada: la red neuronal cobra vida.</p>'
+    + '<p style="margin-bottom:14px">📅 La formación pasa a <b>tres sesiones</b>. En la Sesión 2, primero la app y después las Skills. Lo que no cabe queda en «Para casa».</p>'
     + '<button class="btn azul" style="width:100%">Entendido</button></div>';
   d.querySelector('button').onclick = () => { try { localStorage.setItem(ID, '1'); } catch (e) {} d.remove(); };
   document.body.appendChild(d);
@@ -5811,10 +5830,10 @@ document.addEventListener('click', async e => {
     var s=po.querySelector('strong'); po.setAttribute('data-ini',(s?s.textContent:po.textContent).trim().charAt(0).toUpperCase());
     po.innerHTML='<div class="ponente-txt">'+po.innerHTML+'</div>';
   }
-  // Índice de las cuatro sesiones en la portada (sale de cada sesión: título, mes y «Te llevas»)
+  // Índice de las tres sesiones en la portada (sale de cada sesión: título, mes y «Te llevas»)
   var ini=$('panel-inicio'), dirTit=$('bloqueDirecto');
   if(ini&&dirTit&&!document.querySelector('.indice')){
-    var items=['s1','s2','s3','s4'].map(function(id){
+    var items=['s1','s2','s3'].map(function(id){
       var t=document.querySelector('.pestana[data-panel="'+id+'"]'), p=$('panel-'+id); if(!t||!p) return '';
       var tit=t.textContent.replace(/^\s*\d+\s*·\s*/,'').trim(), n=id.slice(1);
       var etq=(p.querySelector('.ses-etq')||{}).textContent||'', mes=(etq.match(/Mes\s*\d+/)||[''])[0];
@@ -5822,7 +5841,7 @@ document.addEventListener('click', async e => {
       if(lleva.length>120) lleva=lleva.slice(0,117).replace(/\s+\S*$/,'')+'…';
       return '<li><button type="button" style="--ses:var(--s'+n+')" data-ir="'+id+'"><span class="n">'+n+'</span>'+(mes?'<span class="mes">'+esc(mes)+'</span>':'')+'<b>'+esc(tit)+'</b>'+(lleva?'<span class="lleva"><strong>Te llevas:</strong> '+esc(lleva)+'</span>':'')+'</button></li>';
     }).join('');
-    var h=document.createElement('h3'); h.className='bloque'; h.textContent='Las cuatro sesiones';
+    var h=document.createElement('h3'); h.className='bloque'; h.textContent='Las tres sesiones';
     var ul=document.createElement('ul'); ul.className='indice'; ul.innerHTML=items;
     dirTit.parentNode.insertBefore(h,dirTit); dirTit.parentNode.insertBefore(ul,dirTit);
     if(window.aplicarAcceso) aplicarAcceso();
@@ -5921,7 +5940,7 @@ document.addEventListener('click', async e => {
 /* ══════════ REDISEÑO 2026-11: indicador de progreso de sesiones (solo visual) ══════════ */
 (function(){
   var caja=document.getElementById('sesProgreso'); if(!caja) return;
-  var ids=['s1','s2','s3','s4'], bolas=caja.querySelectorAll('span'), rayas=caja.querySelectorAll('i');
+  var ids=['s1','s2','s3'], bolas=caja.querySelectorAll('span'), rayas=caja.querySelectorAll('i');
   function pinta(){
     var a=document.querySelector('section.panel.activo'), k=a?ids.indexOf(a.id.replace('panel-','')):-1;
     caja.hidden=k<0; if(k<0) return;
