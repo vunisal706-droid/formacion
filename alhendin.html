@@ -1902,9 +1902,6 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
     <p class="ses-etq">Sesión única · Alhendín</p>
     <h2>Cuatro formas de usar la IA en tu centro</h2>
   </div>
-  <p class="ses-lleva"><strong>Te llevas:</strong> qué se puede y qué no se puede hacer con los datos, las cuatro formas de usar la IA y una app adaptada a tu centro y publicada en internet.</p>
-  <p><strong>Antes de venir:</strong> crea tu cuenta gratuita en <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a> y comprueba que entras. Trae el móvil con batería y, si puede ser, un ordenador por pareja con <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> abierto.</p>
-
   <section class="entra" id="entrar-web" aria-labelledby="entraTit">
     <p class="entra-k">📲 Lo primero</p>
     <h3 id="entraTit">Entra en la web de la formación</h3>
@@ -1939,6 +1936,8 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
       <p>Si al abrir la web te pide una clave, escribe esta. Da igual en mayúsculas o en minúsculas.</p>
     </div>
   </section>
+  <p class="ses-lleva"><strong>Te llevas:</strong> qué se puede y qué no se puede hacer con los datos, las cuatro formas de usar la IA y una app adaptada a tu centro y publicada en internet.</p>
+  <p><strong>Antes de venir:</strong> crea tu cuenta gratuita en <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a> y comprueba que entras. Trae el móvil con batería y, si puede ser, un ordenador por pareja con <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> abierto.</p>
 
   <section class="vcard" id="activar-seneca">
     <div class="vcard-in">
@@ -5638,6 +5637,15 @@ document.addEventListener('click', e => {
 if ($('qrFijoQ')) pintarQR($('qrFijoQ'), BASE + '#sala=' + SALA_FIJA, 150);
 if ($('entraQR')) pintarQR($('entraQR'), BASE + '#sala=' + SALA_FIJA, 170);
 if ($('entraClave')) $('entraClave').textContent = ACCESO.claveAsistentes;
+/* «Lo primero: entra en la web» abre todas las sesiones: el bloque se coloca bajo el título de la que esté en pantalla */
+function colocarEntrada() {
+  const act = document.querySelector('section.panel.activo'), b = $('entrar-web');
+  if (!b || !act || !/^panel-s\d$/.test(act.id)) return;
+  const tit = act.querySelector('.intro');
+  if (tit && tit.nextElementSibling !== b) tit.after(b);
+}
+document.addEventListener('panel', colocarEntrada);
+colocarEntrada();
 Object.assign(window, { pizarraEnVivo, pizarraFin, asistenteEnVivo, recibirVoto });
 window.DIRECTO_PUENTE = { S, emitir, FB, ref };   // para la guía de privacidad (envío a los móviles)
 })();
@@ -6097,7 +6105,7 @@ document.addEventListener('click', async e => {
 });
 // ── Aviso de novedades (una sola vez en cada dispositivo) ──
 (function () {
-  const ID = 'formacion-novedades-2026-12-27-cuatro-formas';
+  const ID = 'formacion-novedades-2026-12-27-entrada';
   if (typeof esPonente === 'function' && !esPonente()) return;
   try { if (localStorage.getItem(ID)) return; } catch (e) { return; }
   const d = document.createElement('div');
@@ -6105,7 +6113,7 @@ document.addEventListener('click', async e => {
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(27,42,78,.45);display:flex;align-items:center;justify-content:center;padding:16px';
   d.innerHTML = '<div style="background:#fff;max-width:440px;width:100%;border-radius:16px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25)">'
     + '<div style="font-family:var(--display);font-size:1.3rem;font-weight:600;margin-bottom:8px">Novedades</div>'
-    + '<p style="margin-bottom:14px">🧭 Nueva infografía: consulta, skill, app y plugin.</p>'
+    + '<p style="margin-bottom:14px">📲 Todas las sesiones empiezan ahora con «Entra en la web de la formación».</p>'
     + '<button class="btn azul" style="width:100%">Entendido</button></div>';
   d.querySelector('button').onclick = () => { try { localStorage.setItem(ID, '1'); } catch (e) {} d.remove(); };
   document.body.appendChild(d);

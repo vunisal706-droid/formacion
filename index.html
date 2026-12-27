@@ -1906,9 +1906,6 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
     <p class="ses-etq">Sesión 1 de 3 · Mes 1 · Primero ver, después elegir</p>
     <h2>Las apps del cole</h2>
   </div>
-  <p class="ses-lleva"><strong>Te llevas:</strong> todas las apps del cole vistas y las que más te interesen probadas en tu móvil, un juego hecho por ti con Gemini y la app que más le interesa a tu centro, elegida por votación.</p>
-  <p><strong>Antes de venir:</strong> el móvil con batería y, si puede ser, un ordenador por pareja con <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> abierto y funcionando.</p>
-
   <section class="entra" id="entrar-web" aria-labelledby="entraTit">
     <p class="entra-k">📲 Lo primero</p>
     <h3 id="entraTit">Entra en la web de la formación</h3>
@@ -1943,6 +1940,8 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
       <p>Si al abrir la web te pide una clave, escribe esta. Da igual en mayúsculas o en minúsculas.</p>
     </div>
   </section>
+  <p class="ses-lleva"><strong>Te llevas:</strong> todas las apps del cole vistas y las que más te interesen probadas en tu móvil, un juego hecho por ti con Gemini y la app que más le interesa a tu centro, elegida por votación.</p>
+  <p><strong>Antes de venir:</strong> el móvil con batería y, si puede ser, un ordenador por pareja con <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> abierto y funcionando.</p>
 
   <section class="vcard" id="activar-seneca">
     <div class="vcard-in">
@@ -3844,6 +3843,8 @@ const DIRECTO = {
    ──────────────────────────────────────────────────────────────── */
 const ACCESO = {
   claveAsistentes: 'Atarfe',
+  // claves de los otros colegios: desde aquí llevan a su página
+  otrosColegios: { clara: ['clara.html', 'formacion-clara'], alhendin: ['alhendin.html', 'formacion-alhendin'] },
   clavePonente: '9b5cf32104a718a99bec0be06c05ec53df7ae4a5671adb50dd4777cb671195d1',
   abiertas: ['s1']
 };
@@ -4054,6 +4055,8 @@ function pedirClave(soloPonente, despues) {
   $('puertaForm').onsubmit = e => {
     e.preventDefault();
     const c = $('puertaClave').value.trim().toLowerCase();
+    const cole = !soloPonente && ACCESO.otrosColegios[c.normalize('NFD').replace(/[\u0300-\u036f]/g, '')];
+    if (cole) { try { localStorage.setItem(cole[1] + ':rol', '"asistente"'); } catch (err) {} location.href = cole[0]; return; }
     let r = '';
     if (sha256('ia-en-el-cole:' + c) === ACCESO.clavePonente) r = 'ponente';
     else if (!soloPonente && c === String(ACCESO.claveAsistentes).toLowerCase()) r = 'asistente';
@@ -5638,6 +5641,15 @@ document.addEventListener('click', e => {
 if ($('qrFijoQ')) pintarQR($('qrFijoQ'), BASE + '#sala=' + SALA_FIJA, 150);
 if ($('entraQR')) pintarQR($('entraQR'), BASE + '#sala=' + SALA_FIJA, 170);
 if ($('entraClave')) $('entraClave').textContent = ACCESO.claveAsistentes;
+/* «Lo primero: entra en la web» abre todas las sesiones: el bloque se coloca bajo el título de la que esté en pantalla */
+function colocarEntrada() {
+  const act = document.querySelector('section.panel.activo'), b = $('entrar-web');
+  if (!b || !act || !/^panel-s\d$/.test(act.id)) return;
+  const tit = act.querySelector('.intro');
+  if (tit && tit.nextElementSibling !== b) tit.after(b);
+}
+document.addEventListener('panel', colocarEntrada);
+colocarEntrada();
 Object.assign(window, { pizarraEnVivo, pizarraFin, asistenteEnVivo, recibirVoto });
 window.DIRECTO_PUENTE = { S, emitir, FB, ref };   // para la guía de privacidad (envío a los móviles)
 })();
@@ -6097,7 +6109,7 @@ document.addEventListener('click', async e => {
 });
 // ── Aviso de novedades (una sola vez en cada dispositivo) ──
 (function () {
-  const ID = 'formacion-novedades-2026-12-27-s2-sin-ronda';
+  const ID = 'formacion-novedades-2026-12-27-entrada';
   if (typeof esPonente === 'function' && !esPonente()) return;
   try { if (localStorage.getItem(ID)) return; } catch (e) { return; }
   const d = document.createElement('div');
@@ -6105,7 +6117,7 @@ document.addEventListener('click', async e => {
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(27,42,78,.45);display:flex;align-items:center;justify-content:center;padding:16px';
   d.innerHTML = '<div style="background:#fff;max-width:440px;width:100%;border-radius:16px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25)">'
     + '<div style="font-family:var(--display);font-size:1.3rem;font-weight:600;margin-bottom:8px">Novedades</div>'
-    + '<p style="margin-bottom:14px">🗓️ La Sesión 2 empieza directamente con el plan de hoy, sin ronda del reto.</p>'
+    + '<p style="margin-bottom:14px">📲 Todas las sesiones empiezan ahora con «Entra en la web de la formación».</p>'
     + '<button class="btn azul" style="width:100%">Entendido</button></div>';
   d.querySelector('button').onclick = () => { try { localStorage.setItem(ID, '1'); } catch (e) {} d.remove(); };
   document.body.appendChild(d);

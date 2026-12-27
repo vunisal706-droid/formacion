@@ -1906,9 +1906,6 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
     <p class="ses-etq">Sesión 1 de 3 · Ver, crear y empezar a usarlo</p>
     <h2>La IA en tu clase desde mañana</h2>
   </div>
-  <p class="ses-lleva"><strong>Te llevas:</strong> un juego hecho por ti con Gemini, dos skills listas para usar, otra hecha a tu medida y la app que más le interesa a tu centro, elegida por votación.</p>
-  <p><strong>Antes de venir:</strong> el móvil con batería y, si puede ser, un ordenador por pareja con <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> abierto y funcionando. Trae pensada una tarea que repitas cada semana.</p>
-
   <section class="entra" id="entrar-web" aria-labelledby="entraTit">
     <p class="entra-k">📲 Lo primero</p>
     <h3 id="entraTit">Entra en la web de la formación</h3>
@@ -1920,10 +1917,20 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
         <div class="entra-qr" id="entraQR" aria-label="Código QR para entrar en la web de la formación"></div>
         <p>Abre la cámara del móvil y apunta al código. Entras directamente, sin escribir nada.</p>
       </div>
-      <div class="entra-via" style="--c:#4CAF50">
+      <div class="entra-via" style="--c:#2F9BE0">
         <span class="entra-num">2</span>
+        <h4>🏫 Desde la web del CEIP Capitulaciones</h4>
+        <ol class="entra-ruta">
+          <li><span>1</span><div>Entra en <b>colegiocapitulaciones.com</b></div></li>
+          <li><span>2</span><div>Baja hasta <b>«Nuestros proyectos»</b></div></li>
+          <li><span>3</span><div>Busca la tarjeta <b>«IA en el cole · Formación»</b></div></li>
+          <li><span>4</span><div>Pulsa <b>«Entrar»</b></div></li>
+        </ol>
+      </div>
+      <div class="entra-via" style="--c:#4CAF50">
+        <span class="entra-num">3</span>
         <h4>⌨️ Escribiendo la dirección</h4>
-        <a class="entra-url" href="https://vunisal706-droid.github.io/formacion/clara.html" target="_blank" rel="noopener">vunisal706-droid.github.io/<wbr>formacion/clara.html</a>
+        <a class="entra-url" href="https://vunisal706-droid.github.io/formacion/" target="_blank" rel="noopener">vunisal706-droid.github.io/<wbr>formacion</a>
         <p>Guárdala en favoritos: te servirá en las tres sesiones y para volver desde casa.</p>
       </div>
     </div>
@@ -1933,6 +1940,8 @@ header.cab.vivo .red-neuronal{opacity:0;transition:opacity .8s}
       <p>Si al abrir la web te pide una clave, escribe esta. Da igual en mayúsculas o en minúsculas.</p>
     </div>
   </section>
+  <p class="ses-lleva"><strong>Te llevas:</strong> un juego hecho por ti con Gemini, dos skills listas para usar, otra hecha a tu medida y la app que más le interesa a tu centro, elegida por votación.</p>
+  <p><strong>Antes de venir:</strong> el móvil con batería y, si puede ser, un ordenador por pareja con <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> abierto y funcionando. Trae pensada una tarea que repitas cada semana.</p>
 
   <section class="vcard" id="activar-seneca">
     <div class="vcard-in">
@@ -3751,7 +3760,8 @@ const DIRECTO = {
    Ojo: es una puerta sencilla, no un sistema seguro: el código de la web es público.
    ──────────────────────────────────────────────────────────────── */
 const ACCESO = {
-  claveAsistentes: 'Atarfe',
+  claveAsistentes: 'Clara',
+  otrasClaves: ['atarfe'],
   clavePonente: '9b5cf32104a718a99bec0be06c05ec53df7ae4a5671adb50dd4777cb671195d1',
   abiertas: ['s1']
 };
@@ -3964,7 +3974,7 @@ function pedirClave(soloPonente, despues) {
     const c = $('puertaClave').value.trim().toLowerCase();
     let r = '';
     if (sha256('ia-en-el-cole:' + c) === ACCESO.clavePonente) r = 'ponente';
-    else if (!soloPonente && c === String(ACCESO.claveAsistentes).toLowerCase()) r = 'asistente';
+    else if (!soloPonente && (c === String(ACCESO.claveAsistentes).toLowerCase() || ACCESO.otrasClaves.includes(c))) r = 'asistente';
     if (!r) { $('puertaError').textContent = 'Esa clave no es correcta.'; $('puertaClave').select(); return; }
     $('puertaClave').value = ''; p.classList.remove('ver'); fijarRol(r); if (despues) despues();
   };
@@ -5546,6 +5556,15 @@ document.addEventListener('click', e => {
 if ($('qrFijoQ')) pintarQR($('qrFijoQ'), BASE + '#sala=' + SALA_FIJA, 150);
 if ($('entraQR')) pintarQR($('entraQR'), BASE + '#sala=' + SALA_FIJA, 170);
 if ($('entraClave')) $('entraClave').textContent = ACCESO.claveAsistentes;
+/* «Lo primero: entra en la web» abre todas las sesiones: el bloque se coloca bajo el título de la que esté en pantalla */
+function colocarEntrada() {
+  const act = document.querySelector('section.panel.activo'), b = $('entrar-web');
+  if (!b || !act || !/^panel-s\d$/.test(act.id)) return;
+  const tit = act.querySelector('.intro');
+  if (tit && tit.nextElementSibling !== b) tit.after(b);
+}
+document.addEventListener('panel', colocarEntrada);
+colocarEntrada();
 Object.assign(window, { pizarraEnVivo, pizarraFin, asistenteEnVivo, recibirVoto });
 window.DIRECTO_PUENTE = { S, emitir, FB, ref };   // para la guía de privacidad (envío a los móviles)
 })();
@@ -6005,7 +6024,7 @@ document.addEventListener('click', async e => {
 });
 // ── Aviso de novedades (una sola vez en cada dispositivo) ──
 (function () {
-  const ID = 'formacion-novedades-2026-12-27-cuatro-formas';
+  const ID = 'formacion-novedades-2026-12-27-entrada';
   if (typeof esPonente === 'function' && !esPonente()) return;
   try { if (localStorage.getItem(ID)) return; } catch (e) { return; }
   const d = document.createElement('div');
@@ -6013,7 +6032,7 @@ document.addEventListener('click', async e => {
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(27,42,78,.45);display:flex;align-items:center;justify-content:center;padding:16px';
   d.innerHTML = '<div style="background:#fff;max-width:440px;width:100%;border-radius:16px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25)">'
     + '<div style="font-family:var(--display);font-size:1.3rem;font-weight:600;margin-bottom:8px">Novedades</div>'
-    + '<p style="margin-bottom:14px">🧭 Nueva infografía en la Sesión 1: consulta, skill, app y plugin.</p>'
+    + '<p style="margin-bottom:14px">📲 Todas las sesiones empiezan ahora con «Entra en la web de la formación».</p>'
     + '<button class="btn azul" style="width:100%">Entendido</button></div>';
   d.querySelector('button').onclick = () => { try { localStorage.setItem(ID, '1'); } catch (e) {} d.remove(); };
   document.body.appendChild(d);
