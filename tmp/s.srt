@@ -1,6 +1,6 @@
 1
 00:00:00,200 --> 00:00:04,450
-El parte mensual de ausencias. Ya no se cuelga en el tablón. Con perfil Dirección.
+El parte mensual de ausencias. Ya no se cuelga en el tablón. Para Jefatura de Estudios.
 
 2
 00:00:04,700 --> 00:00:08,650
@@ -28,7 +28,7 @@ Espera a que acabe el mes: diciembre, en enero
 
 8
 00:00:29,700 --> 00:00:32,950
-Entra con el perfil Dirección
+Es tarea de Jefatura de Estudios
 
 9
 00:00:33,000 --> 00:00:35,850
