@@ -1,0 +1,191 @@
+1
+00:00:00,200 --> 00:00:04,450
+Arqueo de caja y conciliación bancaria. Con perfil Responsable Gestión Económica.
+
+2
+00:00:04,700 --> 00:00:08,450
+El arqueo es contar el dinero de la caja
+
+3
+00:00:08,500 --> 00:00:12,450
+La conciliación es mirar el saldo del banco
+
+4
+00:00:12,500 --> 00:00:16,450
+Los dos tienen que decir lo mismo que Séneca
+
+5
+00:00:16,700 --> 00:00:20,650
+El arqueo, todos los meses
+
+6
+00:00:20,700 --> 00:00:24,850
+La conciliación, al menos dos veces al año
+
+7
+00:00:24,900 --> 00:00:28,850
+Se hacen al mes siguiente: diciembre, en enero
+
+8
+00:00:29,100 --> 00:00:32,350
+Entra con el perfil de gestión económica
+
+9
+00:00:32,400 --> 00:00:36,050
+Menú Gestión económica → Generación de Anexos
+
+10
+00:00:36,100 --> 00:00:39,450
+Y ahí, Arqueo de caja
+
+11
+00:00:39,700 --> 00:00:43,450
+Arriba a la derecha, pulsa Nuevo
+
+12
+00:00:43,500 --> 00:00:47,450
+Pon las dos fechas: el día que lo haces
+
+13
+00:00:47,500 --> 00:00:49,450
+Elige el mes
+
+14
+00:00:49,500 --> 00:00:51,550
+Y pulsa Recalcular
+
+15
+00:00:51,600 --> 00:00:54,850
+Séneca pone lo que debería haber
+
+16
+00:00:55,100 --> 00:00:58,050
+Cuenta billetes y monedas
+
+17
+00:00:58,100 --> 00:01:00,950
+Escribe lo que hay de verdad
+
+18
+00:01:01,000 --> 00:01:03,250
+¿Sale igual? Perfecto
+
+19
+00:01:03,300 --> 00:01:07,450
+Pulsa Aceptar, el ✓ de arriba
+
+20
+00:01:07,700 --> 00:01:11,450
+Por ejemplo: «Falta anotar el tique de los sellos»
+
+21
+00:01:11,500 --> 00:01:15,250
+El arqueo se hace siempre
+
+22
+00:01:15,300 --> 00:01:19,050
+Si te pasas, ingrésalo en el banco
+
+23
+00:01:19,300 --> 00:01:22,050
+Está en el mismo menú
+
+24
+00:01:22,100 --> 00:01:25,050
+Entra en Conciliación bancaria
+
+25
+00:01:25,100 --> 00:01:28,050
+Ten a mano el extracto del banco
+
+26
+00:01:28,300 --> 00:01:31,450
+Pulsa Nuevo
+
+27
+00:01:31,500 --> 00:01:37,050
+Las dos fechas y el mes, igual que antes
+
+28
+00:01:37,100 --> 00:01:39,450
+Pulsa Recalcular
+
+29
+00:01:39,500 --> 00:01:42,450
+Este es el saldo que tiene Séneca
+
+30
+00:01:42,700 --> 00:01:46,850
+Mira en el banco el saldo del último día del mes
+
+31
+00:01:46,900 --> 00:01:49,050
+Y escríbelo en Saldo según banco
+
+32
+00:01:49,100 --> 00:01:51,150
+¿Son iguales? Ya está
+
+33
+00:01:51,200 --> 00:01:54,850
+Pulsa Aceptar ✓
+
+34
+00:01:55,100 --> 00:01:59,050
+Pide en Documentos el Anexo V, los movimientos
+
+35
+00:01:59,100 --> 00:02:02,450
+Compáralo con el extracto, línea a línea
+
+36
+00:02:02,500 --> 00:02:06,850
+Aquí falta anotar una comisión de 12 €
+
+37
+00:02:07,100 --> 00:02:18,450
+Mira cuál es la tuya
+
+38
+00:02:18,500 --> 00:02:22,850
+Lo verde se suma al banco y lo rojo se resta
+
+39
+00:02:23,100 --> 00:02:26,850
+Al banco le faltan 12 €
+
+40
+00:02:26,900 --> 00:02:31,250
+Escríbelos en su casilla
+
+41
+00:02:31,300 --> 00:02:35,650
+Explícalo en Observaciones
+
+42
+00:02:35,700 --> 00:02:38,850
+Ya cuadra. Recalcula y acepta
+
+43
+00:02:38,900 --> 00:02:42,450
+Mejor aún: anótala en Séneca y repite
+
+44
+00:02:42,700 --> 00:02:46,450
+Ve a Documentos → Gestión económica → Anexos
+
+45
+00:02:46,500 --> 00:02:50,250
+Pide los dos: elige el mes y acepta
+
+46
+00:02:50,300 --> 00:02:54,050
+Fírmalos en Documentos solicitados: secretaría y dirección
+
+47
+00:02:54,100 --> 00:02:57,850
+Se guardan solos en Séneca. No hay que enviarlos
+
+48
+00:02:58,000 --> 00:03:11,600
+Haz una captura y guárdalo
