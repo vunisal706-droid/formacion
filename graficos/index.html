@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>De un juego feo a uno bonito · IA en el cole</title><meta name="theme-color" content="#F5F8FC"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#0B1F3A;--s:#52617A;--az:#1F5FD6;--tq:#00808C;--vi:#6A42DB;--li:#DCE5F1;--pa:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.6 Inter,system-ui,sans-serif;color:var(--t);background:linear-gradient(120deg,#eaf3ff,#e9faf8,#f2edff,#eaf3ff);background-size:300% 300%;animation:f 40s ease infinite}@keyframes f{50%{background-position:100% 60%}}
+main,header{width:min(1120px,100% - 40px);margin:auto}h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(2.1rem,5vw,3.5rem)}h2{font-size:clamp(1.55rem,3.2vw,2.2rem);margin-bottom:10px}h3{font-size:1.2rem}p{max-width:68ch;margin:0 0 14px}a{color:var(--az)}
+header{padding:44px 0 26px}header p{font-size:1.15rem;margin-top:16px;color:#33435c}section{margin:0 0 30px;background:var(--pa);border:1px solid var(--li);border-radius:24px;padding:clamp(20px,3.4vw,38px)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}nav a{background:#fff;border:1px solid var(--li);border-radius:99px;padding:9px 16px;text-decoration:none;font-weight:600;font-size:.95rem}
+.cmp{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;user-select:none;touch-action:pan-y;--x:50%;background:#0b1f3a}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.cmp .an{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff}.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}.cmp em{position:absolute;bottom:14px;background:#fff;border-radius:99px;padding:5px 15px;font:700 .95rem Inter,sans-serif;z-index:2;pointer-events:none}.cmp em:nth-of-type(1){left:14px}.cmp em:nth-of-type(2){right:14px}.cmp u{position:absolute;left:var(--x);top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;z-index:2;display:grid;place-items:center;text-decoration:none;font-weight:800;color:var(--az);pointer-events:none}.cmp:focus-within u{outline:4px solid var(--az)}
+.fa{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.fa figure{margin:0}.fa img,.tr img{width:100%;height:auto;border-radius:14px;display:block;aspect-ratio:16/9;object-fit:cover}figcaption{margin-top:10px}figcaption b{font:800 1.12rem Manrope,Inter,sans-serif;display:block}figcaption q{display:block;color:var(--vi);font-weight:600;quotes:none;margin-top:4px}
+.re{display:grid;grid-template-columns:1fr 1fr;gap:16px 34px;margin:20px 0 0;padding:0;list-style:none}.re b{display:block;font:800 1.1rem Manrope,Inter,sans-serif}.re li{border-top:3px solid var(--tq);padding-top:12px}
+.tr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0}.tr a{font-weight:700}
+.pr{margin:14px 0 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 .98rem/1.55 Inter,sans-serif;background:#F3F7FD;border:1px solid var(--li);border-radius:16px;padding:20px;margin:0;max-height:440px;overflow:auto}mark{background:#FFEFB0;color:inherit;border-radius:4px;padding:0 3px}.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.b{font:700 1rem Inter,sans-serif;border:0;border-radius:13px;background:var(--az);color:#fff;padding:13px 20px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.b:hover{background:#174BB0}.b.s{background:#E3ECFC;color:#174BB0}.b.s:hover{background:#d3e1fa}.b.ok{background:#0B7A4B;color:#fff}:focus-visible{outline:3px solid var(--vi);outline-offset:3px}
+.pa{border-top:1px solid var(--li);padding:6px 0}.pa[open]{padding-bottom:22px}.pa summary{display:flex;gap:16px;align-items:center;padding:13px 0;cursor:pointer;list-style:none;min-height:60px}.pa summary::-webkit-details-marker{display:none}.pa summary::after{content:"";margin-left:auto;flex:none;width:11px;height:11px;border:solid var(--az);border-width:0 3px 3px 0;transform:rotate(45deg);transition:.2s}.pa[open] summary::after{transform:rotate(225deg)}.pa i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--tq);color:#fff;display:grid;place-items:center;font:800 1.1rem Manrope,Inter,sans-serif}.pa summary b{font:800 1.14rem Manrope,Inter,sans-serif;display:block}.pa small{color:var(--s);font-size:.97rem}#ima .pa i{background:var(--vi)}
+ol.p{padding-left:1.3em;max-width:70ch}ol.p li{margin-bottom:7px}.ojo{background:#FFF6DC;border-radius:14px;padding:15px 19px;margin:18px 0 0;max-width:none}.fi{background:conic-gradient(#e7edf5 25%,#fff 0 50%,#e7edf5 0 75%,#fff 0) 0 0/26px 26px;border:1px solid var(--li);border-radius:14px;overflow:hidden;margin:16px 0}.fi img{width:100%;height:auto;display:block}
+.q{border-top:1px solid var(--li);padding:16px 0}.q p{margin:5px 0 10px}table{border-collapse:collapse;width:100%;margin:14px 0}td,th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--li);vertical-align:top}.w{overflow-x:auto}footer{text-align:center;color:var(--s);font-size:.9rem;padding:6px 20px 40px}
+@media(max-width:760px){.fa,.re,.tr{grid-template-columns:1fr}body{font-size:17px}.b{width:100%;justify-content:center}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header><h1>De un juego feo a uno bonito</h1><p>Tienes un juego que funciona, pero son cuatro cajas de colores. Aquí está cómo mejorarlo con Gemini, con los prompts listos para copiar.</p>
+<nav><a href="#caso">El caso</a><a href="#reglas">Las reglas</a><a href="#uno">Con un solo prompt</a><a href="#pasos">Paso a paso</a><a href="#ima">Con imágenes</a><a href="#fallo">Si algo falla</a><a href="#gem">¿Funciona en Gemini?</a></nav></header><main>
+<section id="caso"><h2>El caso: El Caballero de Santa Fe</h2><p>Es el mismo juego de multiplicar: se anda, se salta y se abren cofres. Arrastra la línea para comparar.</p>
+<div class="cmp"><img src="img/cab4.webp" alt="El juego ahora: caballero con armadura, tienda de campaña y la Alhambra iluminada de noche"><img class="an" src="img/cab1.webp" alt="El juego antes: formas planas y un fondo sencillo"><em>Antes</em><em>Ahora</em><u>↔</u><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y ahora"></div>
+<div class="fa"><figure><img src="img/cab1.webp" loading="lazy" width="1120" height="630" alt="Antes"><figcaption><b>Antes</b>Todo dibujado con código y formas sencillas. Se juega bien, pero parece de otra época.</figcaption></figure><figure><img src="img/cab2.webp" loading="lazy" width="1120" height="630" alt="Primera mejora"><figcaption><b>Primera mejora</b>Personajes, tiendas y cofres con volumen. Noche con luna, niebla y luz en las antorchas. La pregunta pasa a un cartel claro.<q>Se pidió: gráficos más realistas, sin tocar el juego.</q></figcaption></figure><figure><img src="img/cab3.webp" loading="lazy" width="1120" height="630" alt="Segunda mejora"><figcaption><b>Segunda mejora</b>Armadura nueva y usada, no de estreno. La Alhambra iluminada al fondo. Los enemigos se mueven mejor.<q>Se pidió: que nada parezca recién estrenado.</q></figcaption></figure><figure><img src="img/cab4.webp" loading="lazy" width="1120" height="630" alt="Ahora"><figcaption><b>Ahora</b>El paisaje ya es una lámina ilustrada, recortada en capas que se mueven a distinta velocidad.<q>Se pidió: usar láminas como paisaje.</q></figcaption></figure></div>
+<p style="margin-top:20px">No salió de un solo encargo: fueron muchas vueltas, mirando el resultado cada vez. Este se hizo con Claude. Para practicar usaremos Gemini y un juego más pequeño. <a href="https://vunisal706-droid.github.io/caballero/" target="_blank" rel="noopener">Jugar al Caballero</a></p></section>
+<section id="reglas"><h2>Lo que hay que saber antes</h2><p>«Hazlo más bonito» no sirve. La IA necesita que le digas qué cambiar y qué dejar quieto.</p><ul class="re">
+<li><b>Guarda una copia del juego que funciona</b>Si algo se estropea, vuelves a ella en un segundo.</li><li><b>Di siempre lo que no se toca</b>Preguntas, puntos, vidas, velocidad y choques. Si no, la IA también los «mejora».</li><li><b>Un cambio cada vez</b>Primero el protagonista, luego el fondo, luego los objetos. Así sabes qué ha roto qué.</li><li><b>Pide cosas que se puedan ver</b>«Madera con veta y herrajes con reflejo» funciona. «Un cofre chulo», no.</li><li><b>Di el color y la luz</b>En la prueba, «una cueva luminosa» salió oscura. Con «de día, colores claros, nada de pantalla oscura» salió bien.</li><li><b>Juega después de cada cambio</b>Una partida entera: acierta, falla, pierde y gana.</li></ul></section>
+<section id="uno"><h2>Con un solo prompt</h2><p>Para empezar o si hay poco tiempo. Hay un juego feo preparado para practicar: se llama «La cueva de las tablas».</p>
+<div class="tr"><div><img src="img/feo.webp" alt="Juego con cajas de colores" width="1120" height="630"><p><b>El juego feo</b><br><a href="juego-feo.html" target="_blank">Jugar</a> · <a href="juego-feo.html" download>Descargar</a></p></div><div><img src="img/rapido.webp" alt="El mismo juego con una exploradora en una cueva" width="1120" height="630"><p><b>Con un prompt</b><br>Lo hizo Gemini en 40 segundos.<br><a href="ejemplo-rapido/" target="_blank">Jugar</a></p></div><div><img src="img/imagenes.webp" alt="El mismo juego con imágenes ilustradas" width="1120" height="630"><p><b>Con imágenes</b><br>También de Gemini. Está más abajo.<br><a href="ejemplo-imagenes/" target="_blank">Jugar</a></p></div></div>
+<ol class="p"><li>Entra en <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>.</li><li>Pulsa <b>+</b>, después <b>Más herramientas</b> y elige <b>Canvas</b>.</li><li>Pulsa aquí «Copiar con el juego de práctica dentro» y pégalo en Gemini.</li><li>Envíalo, espera un minuto y pulsa <b>Vista previa</b> para jugar.</li></ol><div class="pr"><pre id="p-rapido">Te paso el código completo de un juego educativo que funciona bien, pero es muy feo: todo son cajas de colores. Mejora SOLO cómo se ve y cómo se oye.
+
+LO QUE NO SE TOCA: las preguntas, las respuestas, las vidas, los puntos, la velocidad, los controles, los choques y el tamaño de cada cosa para chocar. El dibujo puede ser más grande que la caja, pero la caja sigue igual.
+
+CAMBIA ESTO, dibujando con código en el canvas:
+1. Protagonista: una exploradora con sombrero, mochila y botas. Cuerpo con formas redondeadas, luces y sombras. Mueve piernas y brazos al andar y tiene una postura para saltar.
+2. Enemigos: murciélagos de cueva con alas que se mueven y ojos que se ven bien.
+3. Cofres: madera con veta, herrajes de metal y cerradura. Al abrirse, levantan la tapa y salen chispas doradas.
+4. Fondo: el interior de una cueva de día, con una salida al fondo por donde entra el sol. Colores claros y alegres: nada de pantalla oscura. En 3 capas que se mueven a distinta velocidad. Lo lejano, más claro y borroso.
+5. Suelo y plataformas: piedra con grietas, musgo y piedrecitas. Cada trozo, distinto.
+6. Luz: viene siempre de arriba a la izquierda. Sombra debajo de cada personaje y de cada cofre. Solo brillan las antorchas y los cristales.
+7. Pregunta: cartel claro, la operación muy grande y botones grandes que se puedan pulsar en una pizarra digital.
+8. Sonidos hechos con WebAudio, sin archivos: salto, acierto, error y cofre. Con un botón para quitar el sonido.
+
+Nada de sangre ni de sustos. El juego tiene que ir fluido en un ordenador antiguo: dibuja el fondo y el suelo una sola vez y guárdalos.
+
+Dame el archivo index.html completo, de principio a fin, sin recortes ni «el resto sigue igual». Todo en un solo archivo, sin librerías ni imágenes de internet.
+
+<mark>[pega aquí el código]</mark></pre><div class="bt"><button class="b" data-c="rapido">Copiar el prompt</button><button class="b s" data-j="rapido">Copiar con el juego de práctica dentro</button></div></div>
+<p class="ojo"><b>Con tu propio juego:</b> copia el prompt, cambia los dibujos por los de tu tema y pega debajo el código de tu juego. Si el código es muy largo (más de unas 1.000 líneas), Gemini puede cortarlo: pide los cambios uno a uno.</p></section>
+<section id="pasos"><h2>Paso a paso</h2><p>Queda mejor y se controla más. Haz los siete en la misma conversación, en este orden. Lo marcado en amarillo lo cambias tú.</p><details class="pa" id="plan"><summary><i>1</i><span><b>Que mire antes de tocar</b><small>Te dice qué falla y qué no va a tocar. No cambia nada.</small></span></summary><div class="pr"><pre id="p-plan">Te paso el código completo de un juego educativo. Funciona bien, pero es muy feo. Todavía NO cambies nada ni escribas código.
+
+Contéstame corto y en palabras sencillas:
+1. Qué partes del código dibujan (fondo, suelo, protagonista, enemigos, objetos, marcador, pregunta).
+2. Qué partes no hay que tocar para que el juego siga funcionando igual.
+3. Las 5 cosas que más afean el juego, de peor a menos mala.
+4. Un plan en pasos pequeños para mejorarlo, un paso cada vez.
+
+<mark>[pega aquí el código]</mark></pre><div class="bt"><button class="b" data-c="plan">Copiar el prompt</button><button class="b s" data-j="plan">Copiar con el juego de práctica dentro</button></div></div></details><details class="pa" id="heroe"><summary><i>2</i><span><b>El protagonista</b><small>Es lo que más se mira. Se empieza por aquí.</small></span></summary><div class="pr"><pre id="p-heroe">Cambia SOLO el dibujo del protagonista. Lo demás se queda como está.
+
+Quiero <mark>[una exploradora con sombrero, mochila y botas]</mark>. Dibújala con código en el canvas:
+- Formas redondeadas, nada de rectángulos sueltos. Se tienen que distinguir cabeza, pelo, cuerpo, brazos, manos, piernas y botas.
+- Cada parte con su zona de luz y su zona de sombra. La luz viene de arriba a la izquierda.
+- Un borde fino más claro para que destaque sobre el fondo.
+- Ropa usada, no recién estrenada: algún pliegue, polvo en las botas.
+- Movimiento: respira cuando está quieta, mueve piernas y brazos al andar, y tiene una postura para subir y otra para caer.
+- Mira hacia donde anda.
+
+LO QUE NO SE TOCA: las preguntas, las respuestas, las vidas, los puntos, la velocidad, los controles, los choques y el tamaño de cada cosa para chocar. El dibujo puede ser más grande que la caja, pero la caja sigue igual.
+
+Dame el archivo index.html completo, de principio a fin, sin recortes ni «el resto sigue igual». Todo en un solo archivo, sin librerías ni imágenes de internet.</pre><div class="bt"><button class="b" data-c="heroe">Copiar el prompt</button></div></div></details><details class="pa" id="fondo"><summary><i>3</i><span><b>El fondo</b><small>Da profundidad y hace que el juego parezca un lugar.</small></span></summary><div class="pr"><pre id="p-fondo">Cambia SOLO el fondo.
+
+Quiero <mark>[el interior de una cueva de día, con cristales y una salida al fondo por donde entra el sol]</mark>. Colores claros y alegres: nada de pantalla oscura.
+- 3 capas que se mueven a distinta velocidad: la del fondo casi quieta, la de delante más rápida.
+- Lo lejano, más claro, más azulado y algo borroso. Lo cercano, más definido.
+- Repetición con variación: muchas rocas, estalactitas y plantas, cada una con tamaño, giro y color distintos.
+- Algo de neblina y rayos de luz suaves.
+- El fondo no puede confundirse con las plataformas ni con los enemigos: menos contraste que ellos.
+- Dibuja cada capa una sola vez en un canvas aparte y guárdala, para que el juego vaya fluido.
+
+LO QUE NO SE TOCA: las preguntas, las respuestas, las vidas, los puntos, la velocidad, los controles, los choques y el tamaño de cada cosa para chocar. El dibujo puede ser más grande que la caja, pero la caja sigue igual.
+
+Dame el archivo index.html completo, de principio a fin, sin recortes ni «el resto sigue igual». Todo en un solo archivo, sin librerías ni imágenes de internet.</pre><div class="bt"><button class="b" data-c="fondo">Copiar el prompt</button></div></div></details><details class="pa" id="objetos"><summary><i>4</i><span><b>Suelo, objetos y enemigos</b><small>Cada material, con su aspecto.</small></span></summary><div class="pr"><pre id="p-objetos">Cambia SOLO el suelo, las plataformas, los cofres y los enemigos.
+
+- Suelo y plataformas: <mark>[piedra con grietas, musgo en el borde y piedrecitas]</mark>. Que no se repita siempre el mismo trozo.
+- Cofres: madera con veta, herrajes de metal con un reflejo y cerradura. Cerrados, tienen un halo suave para verse desde el final de la clase. Abiertos, con la tapa levantada.
+- Enemigos: <mark>[murciélagos de cueva con alas que se mueven]</mark>. Que se vean simpáticos, no terroríficos.
+- Sombra suave debajo de cada cosa que toca el suelo.
+
+LO QUE NO SE TOCA: las preguntas, las respuestas, las vidas, los puntos, la velocidad, los controles, los choques y el tamaño de cada cosa para chocar. El dibujo puede ser más grande que la caja, pero la caja sigue igual.
+
+Dame el archivo index.html completo, de principio a fin, sin recortes ni «el resto sigue igual». Todo en un solo archivo, sin librerías ni imágenes de internet.</pre><div class="bt"><button class="b" data-c="objetos">Copiar el prompt</button></div></div></details><details class="pa" id="vida"><summary><i>5</i><span><b>Que se note al jugar</b><small>Golpes, saltos, chispas y sonidos.</small></span></summary><div class="pr"><pre id="p-vida">El dibujo ya me gusta, no lo cambies. Añade SOLO la sensación al jugar:
+
+- Salto: se estira un poco al subir, se aplasta un poco al caer y levanta polvo.
+- Golpe de un enemigo: destello breve y unas chispas. Sin sangre.
+- Cofre abierto: se levanta la tapa y salen chispas doradas.
+- Las antorchas, los cristales y las plantas se mueven un poco.
+- Sonidos con WebAudio, sin archivos: salto, golpe, acierto, error y final. Que no sean pitidos planos.
+- Un botón 🔊 / 🔇 siempre visible que recuerde lo que eligió el alumno.
+- Si el ordenador tiene activado «reducir movimiento», quita los temblores y las chispas.
+
+LO QUE NO SE TOCA: las preguntas, las respuestas, las vidas, los puntos, la velocidad, los controles, los choques y el tamaño de cada cosa para chocar. El dibujo puede ser más grande que la caja, pero la caja sigue igual.
+
+Dame el archivo index.html completo, de principio a fin, sin recortes ni «el resto sigue igual». Todo en un solo archivo, sin librerías ni imágenes de internet.</pre><div class="bt"><button class="b" data-c="vida">Copiar el prompt</button></div></div></details><details class="pa" id="pregunta"><summary><i>6</i><span><b>La pregunta y los carteles</b><small>Lo que de verdad enseña tiene que ser lo que mejor se vea.</small></span></summary><div class="pr"><pre id="p-pregunta">Cambia SOLO la pantalla de la pregunta, el marcador y los carteles de inicio y final.
+
+- Cartel de color claro, con borde y sombra, en el mismo estilo que el juego.
+- La operación, muy grande. Se tiene que leer desde el final de la clase.
+- Botones de respuesta grandes y separados, para tocarlos con el dedo en la pizarra digital.
+- Acierto: verde y una frase de ánimo. Error: nada de rojo fuerte ni de castigo, se anima a probar otra vez.
+- El marcador, con dibujos (corazones y monedas), no solo con palabras.
+- Nada se pisa ni se sale de la pantalla, ni en el móvil ni en la pizarra.
+
+Las zonas donde se pulsa tienen que coincidir con los botones dibujados.
+
+LO QUE NO SE TOCA: las preguntas, las respuestas, las vidas, los puntos, la velocidad, los controles, los choques y el tamaño de cada cosa para chocar. El dibujo puede ser más grande que la caja, pero la caja sigue igual.
+
+Dame el archivo index.html completo, de principio a fin, sin recortes ni «el resto sigue igual». Todo en un solo archivo, sin librerías ni imágenes de internet.</pre><div class="bt"><button class="b" data-c="pregunta">Copiar el prompt</button></div></div></details><details class="pa" id="revisa"><summary><i>7</i><span><b>Que lo revise con una captura</b><small>Hazle una foto al juego y adjúntala.</small></span></summary><div class="pr"><pre id="p-revisa">Te adjunto una captura del juego tal como se ve ahora. Mírala como si fueras un diseñador de videojuegos muy exigente.
+
+1. Dime las 5 cosas que peor quedan, de más a menos grave. Sé concreto: qué es y dónde está.
+2. Arregla solo las 2 primeras. Lo demás no lo toques.
+3. Comprueba que se puede jugar la partida entera: andar, saltar, abrir los cofres, responder bien, responder mal, perder y ganar.
+
+Dame el archivo index.html completo, de principio a fin, sin recortes.</pre><div class="bt"><button class="b" data-c="revisa">Copiar el prompt</button></div></div></details></section>
+<section id="ima"><h2>Con imágenes: el salto grande</h2><p>El código dibuja bien, pero tiene un techo. Para pasar de ahí, las imágenes las hace la IA y el juego solo las enseña. Es lo que se hizo con el paisaje del Caballero.</p>
+<div class="fi"><img src="ejemplo-imagenes/heroe.png" alt="La exploradora en cuatro posturas: andando, parada, andando y saltando" loading="lazy" width="960" height="540"></div><p>Esta tira la hizo Gemini con los prompts A y B. Las cuatro figuras son el mismo personaje.</p>
+<details class="pa" id="imgheroe"><summary><i>A</i><span><b>Imagen del protagonista</b><small>En Gemini, con «Crear imágenes».</small></span></summary><div class="pr"><pre id="p-imgheroe">Crea una imagen para un videojuego infantil de plataformas.
+
+Personaje: <mark>[una exploradora de unos 10 años con sombrero de ala, mochila, pañuelo y botas gastadas]</mark>.
+Vista: de perfil, mirando a la derecha, de cuerpo entero, de pie.
+Estilo: ilustración de videojuego actual, con volumen, luces y sombras. Luz desde arriba a la izquierda. Ropa usada, no recién estrenada.
+Fondo: transparente.
+Nada más en la imagen: ni suelo, ni sombra, ni letras, ni marco.
+Formato vertical. Que se vea entera, sin cortar el sombrero ni las botas.
+
+El personaje tiene que ser inventado: no lo copies de ningún juego, serie o película.</pre><div class="bt"><button class="b" data-c="imgheroe">Copiar el prompt</button></div></div></details><details class="pa" id="imgandar"><summary><i>B</i><span><b>Las posturas para andar</b><small>En la misma conversación, para que salga el mismo personaje.</small></span></summary><div class="pr"><pre id="p-imgandar">Con este mismo personaje, sin cambiarle la ropa, los colores ni las proporciones, crea una tira con 4 posturas en una sola fila, todas de perfil mirando a la derecha:
+
+1. Andando, con la pierna derecha delante.
+2. Andando, con las piernas juntas.
+3. Andando, con la pierna izquierda delante.
+4. Saltando, con las rodillas dobladas.
+
+Las 4 figuras, del mismo tamaño, con los pies a la misma altura. Deja un hueco ancho entre figura y figura: que no se toquen.
+Fondo: transparente. Sin letras, sin números, sin líneas y sin suelo.</pre><div class="bt"><button class="b" data-c="imgandar">Copiar el prompt</button></div></div></details><details class="pa" id="imgfondo"><summary><i>C</i><span><b>Imagen del fondo</b><small>También en «Crear imágenes», en una conversación nueva.</small></span></summary><div class="pr"><pre id="p-imgfondo">Crea el fondo de un videojuego infantil de plataformas.
+
+Lugar: <mark>[el interior de una cueva luminosa de día, con cristales y una salida al fondo por donde entra el sol]</mark>.
+Estilo: ilustración de videojuego actual, con profundidad. Lo lejano, más claro y algo borroso.
+Formato: horizontal, muy ancho (21:9).
+El tercio de abajo, tranquilo y con pocos detalles, porque ahí irán el suelo y los personajes.
+Poco contraste, para que los personajes destaquen encima.
+Sin personas, sin animales, sin letras y sin botones.</pre><div class="bt"><button class="b" data-c="imgfondo">Copiar el prompt</button></div></div></details><details class="pa" id="meter"><summary><i>D</i><span><b>Meter las imágenes en el juego</b><small>De vuelta a Canvas, con el código del juego.</small></span></summary><div class="pr"><pre id="p-meter">Tengo estas imágenes guardadas en la misma carpeta que el juego:
+- heroe.png: una tira con 4 posturas en fila, todas del mismo ancho, mirando a la derecha y con fondo transparente. Las 3 primeras son para andar y la 4 para saltar. Parada, usa la 2.
+- fondo.jpg: el fondo, muy ancho.
+
+Cambia el juego para que use esas imágenes:
+- Cárgalas por su nombre, desde la misma carpeta (heroe.png y fondo.jpg).
+- Si una imagen no carga, sale el dibujo que hay ahora. El juego nunca se queda en blanco.
+- El protagonista mide 110 de alto. Los pies, justo en el suelo. Si anda hacia la izquierda, dale la vuelta. No lo deformes.
+- Al principio del código pon dos números con su explicación, ALTO_HEROE y PIES_HEROE, para que yo pueda cambiarlos si se ve grande, pequeño, flotando o hundido.
+- El fondo se mueve más despacio que el suelo y llena toda la pantalla, sin deformarse.
+- Cuando la imagen del fondo esté cargada, no dibujes el fondo antiguo.
+- Deja una sombra suave debajo del protagonista.
+
+LO QUE NO SE TOCA: las preguntas, las respuestas, las vidas, los puntos, la velocidad, los controles, los choques y el tamaño de cada cosa para chocar. El dibujo puede ser más grande que la caja, pero la caja sigue igual.
+
+Dame el archivo index.html completo, de principio a fin, sin recortes.
+
+<mark>[si empiezas una conversación nueva, pega aquí el código del juego]</mark></pre><div class="bt"><button class="b" data-c="meter">Copiar el prompt</button></div></div></details>
+<h3 style="margin-top:26px">Cómo se junta todo</h3><ol class="p"><li>Crea una carpeta en el ordenador.</li><li>Descarga la tira y guárdala ahí como <b>heroe.png</b>. El fondo, como <b>fondo.jpg</b>. Si se ha descargado como .png, deja ese nombre y cámbialo también en el prompt D.</li><li>En Canvas, pulsa <b>Código</b>, copia todo, pégalo en el Bloc de notas y guárdalo en la carpeta como <b>index.html</b>.</li><li>Abre index.html con doble clic.</li><li>Para publicarlo, sube la carpeta entera a GitHub, con las imágenes.</li></ol>
+<p class="ojo"><b>En Canvas no verás las imágenes.</b> Es normal: están en tu carpeta, no en Gemini. Ahí sale el dibujo antiguo. Las verás al abrir el archivo desde la carpeta.</p>
+<p class="ojo"><b>¿Flota o se hunde?</b> Al principio del código está PIES_HEROE. En nuestra prueba flotaba un poco y se arregló cambiando un 0 por un 5.</p></section>
+<section id="fallo"><h2>Si algo falla</h2><p>Copia la frase y mándala en la misma conversación.</p><div class="q"><h3>Sale el código cortado</h3><p id="r-0">Has cortado el código. Dame el archivo index.html completo, desde &lt;!DOCTYPE html&gt; hasta &lt;/html&gt;, sin comentarios del tipo «aquí va lo de antes».</p><button class="b s" data-r="0">Copiar</button></div><div class="q"><h3>Algo ha dejado de funcionar</h3><p id="r-1">Antes de tu último cambio [los cofres se abrían] y ahora no. Busca qué has tocado, explícamelo en una frase y arregla solo eso. El dibujo nuevo se queda.</p><button class="b s" data-r="1">Copiar</button></div><div class="q"><h3>No me gusta lo último</h3><p id="r-2">Deshaz solo el último cambio y vuelve a la versión anterior. Después propónme 3 ideas distintas con palabras, sin código, y elijo yo.</p><button class="b s" data-r="2">Copiar</button></div><div class="q"><h3>Va lento</h3><p id="r-3">El juego va a tirones. Dibuja el fondo y el suelo una sola vez en un canvas aparte, quita los desenfoques que se calculan en cada fotograma y deja como mucho 60 chispas a la vez. Que se vea igual.</p><button class="b s" data-r="3">Copiar</button></div><div class="q"><h3>La imagen trae fondo</h3><p id="r-4">Quítale el fondo a esta imagen y déjalo transparente. No cambies nada del personaje.</p><button class="b s" data-r="4">Copiar</button></div><div class="q"><h3>No tiene arreglo</h3><p style="margin:0">Vuelve a la copia que guardaste o pulsa la flecha de deshacer de Canvas.</p></div></section>
+<section id="gem"><h2>¿Funciona en Gemini?</h2><p>Sí. Lo probamos el 2 de enero de 2027 con el modelo «Automático» y una cuenta personal de pago (Plus).</p><div class="w"><table><tr><th>Prueba</th><th>Resultado</th></tr><tr><td>Un solo prompt</td><td>40 segundos. Se juega entero y respeta las reglas. Salió oscuro y se corrigió el prompt.</td></tr><tr><td>Cambiar solo el fondo</td><td>26 segundos. Claro y alegre a la primera.</td></tr><tr><td>Personaje y cuatro posturas</td><td>Unos 25 segundos cada uno. Fondo transparente y mismo personaje. Dos de las posturas de andar salieron casi iguales.</td></tr><tr><td>Imagen del fondo</td><td>Menos de medio minuto. A la primera.</td></tr><tr><td>Meter las imágenes en el juego</td><td>27 segundos. Solo hubo que ajustar los pies.</td></tr></table></div>
+<p>Los demás pasos siguen la misma fórmula, pero no están probados uno a uno. Con la cuenta gratuita o la del colegio puede haber menos usos al día o faltar alguna opción: pruébalo antes de usarlo en clase.</p><p>Gemini no da siempre lo mismo. Si no te gusta, pídelo otra vez. Los prompts de código también sirven en Claude y en ChatGPT.</p>
+<p class="ojo"><b>Dos límites.</b> Personajes inventados, nunca copiados de películas o de otros juegos. Y no subas fotos ni nombres de alumnado para hacer personajes.</p></section></main><footer>IA en el cole · Víctor Única Salas</footer>
+<script>
+const limpio=k=>document.getElementById('p-'+k).textContent;let juego=fetch('juego-feo.html').then(r=>r.ok?r.text():Promise.reject()).catch(()=>null);
+async function copia(b,t){const a=b.textContent;let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}b.textContent=ok?'Copiado':'No se ha podido copiar';b.classList.add('ok');setTimeout(()=>{b.textContent=a;b.classList.remove('ok')},1800)}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;const d=b.dataset;if(d.c)copia(b,limpio(d.c));if(d.r)copia(b,document.getElementById('r-'+d.r).textContent);if(d.j){const j=await juego;j?copia(b,limpio(d.j).replace('[pega aquí el código]',()=>j)):(b.textContent='Descarga el juego y pégalo a mano')}});
+document.querySelector('.cmp input').addEventListener('input',e=>e.target.parentNode.style.setProperty('--x',e.target.value+'%'));
+function abre(){const d=location.hash&&document.querySelector(location.hash);if(d&&d.tagName==='DETAILS')d.open=true}addEventListener('hashchange',abre);abre();
+</script></body></html>
