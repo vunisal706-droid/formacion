@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cueva de las tablas</title>
+<style>
+  body{margin:0;background:#ddd;font-family:Arial;text-align:center}
+  canvas{display:block;margin:0 auto;width:100vw;max-width:calc(100vh*16/9);background:#9cf;touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<script>
+const c = document.getElementById('c'), x = c.getContext('2d');
+const SUELO = 460, ANCHO = 2600;
+
+// ---------- DATOS DEL JUEGO ----------
+let estado, heroe, cofres, bichos, plataformas, camara, vidas, puntos, pregunta, teclas = {};
+
+function empezar() {
+  estado = 'menu'; vidas = 3; puntos = 0; camara = 0; pregunta = null;
+  heroe = { x: 60, y: SUELO - 60, w: 36, h: 60, vx: 0, vy: 0, suelo: true, mira: 1, golpe: 0 };
+  cofres = [420, 900, 1400, 1850, 2300].map(px => ({ x: px, y: SUELO - 34, w: 44, h: 34, abierto: false }));
+  cofres[1].y = 326; cofres[3].y = 326;
+  plataformas = [{ x: 820, y: 360, w: 200, h: 20 }, { x: 1770, y: 360, w: 200, h: 20 }];
+  bichos = [650, 1180, 1640, 2100].map(px => ({ x: px, y: SUELO - 30, w: 36, h: 30, vx: 1.2, x0: px }));
+}
+
+function nuevaPregunta(cofre) {
+  const a = 2 + Math.floor(Math.random() * 8), b = 1 + Math.floor(Math.random() * 10), r = a * b;
+  const o = new Set([r]);
+  while (o.size < 3) { const n = r + Math.floor(Math.random() * 11) - 5; if (n > 0) o.add(n); }
+  pregunta = { a, b, r, opciones: [...o].sort(() => Math.random() - 0.5), cofre, aviso: '' };
+  estado = 'pregunta';
+}
+
+function responder(i) {
+  if (pregunta.opciones[i] === pregunta.r) {
+    pregunta.cofre.abierto = true; puntos += 10; estado = 'jugando'; teclas = {};
+    if (cofres.every(k => k.abierto)) estado = 'ganar';
+  } else pregunta.aviso = 'Casi. Prueba otra vez.';
+}
+
+// ---------- MOVIMIENTO Y CHOQUES ----------
+const toca = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+
+function mover() {
+  const h = heroe;
+  h.vx = teclas.der ? 4 : teclas.izq ? -4 : 0;
+  if (h.vx) h.mira = Math.sign(h.vx);
+  if (teclas.salto && h.suelo) { h.vy = -14; h.suelo = false; }
+  const pieAntes = h.y + h.h;
+  h.vy += 0.6; h.x = Math.max(0, Math.min(ANCHO - h.w, h.x + h.vx)); h.y += h.vy; h.suelo = false;
+  if (h.y + h.h >= SUELO) { h.y = SUELO - h.h; h.vy = 0; h.suelo = true; }
+  for (const p of plataformas)
+    if (h.vy >= 0 && pieAntes <= p.y + 1 && h.y + h.h >= p.y && h.x + h.w > p.x && h.x < p.x + p.w) { h.y = p.y - h.h; h.vy = 0; h.suelo = true; }
+  for (const b of bichos) {
+    b.x += b.vx; if (Math.abs(b.x - b.x0) > 90) b.vx *= -1;
+    if (h.golpe === 0 && toca(h, b)) { vidas--; h.golpe = 90; if (vidas === 0) estado = 'perder'; }
+  }
+  if (h.golpe > 0) h.golpe--;
+  for (const k of cofres) if (!k.abierto && toca(h, k)) { nuevaPregunta(k); break; }
+  camara = Math.max(0, Math.min(ANCHO - c.width, h.x - 300));
+}
+
+// ---------- DIBUJO ----------
+function caja(color, a, b, w, h) { x.fillStyle = color; x.fillRect(a, b, w, h); }
+function texto(t, a, b, n, color = '#000') { x.fillStyle = color; x.font = n + 'px Arial'; x.textAlign = 'center'; x.fillText(t, a, b); }
+
+function dibujarFondo() { caja('#9cf', 0, 0, c.width, c.height); }
+function dibujarSuelo() { caja('#6b4', 0, SUELO, c.width, 80); for (const p of plataformas) caja('#963', p.x - camara, p.y, p.w, p.h); }
+function dibujarHeroe() {
+  if (heroe.golpe % 10 > 5) return;
+  const a = heroe.x - camara, b = heroe.y;
+  caja('#c00', a, b + 20, 36, 40); caja('#fc9', a + 6, b, 24, 20); caja('#000', a + (heroe.mira > 0 ? 22 : 10), b + 6, 4, 4);
+}
+function dibujarBicho(k) { caja('#090', k.x - camara, k.y, k.w, k.h); }
+function dibujarCofre(k) { caja(k.abierto ? '#ccc' : '#f90', k.x - camara, k.y, k.w, k.h); }
+function dibujarMarcador() { texto('Vidas: ' + vidas + '   Puntos: ' + puntos, 130, 30, 20); }
+
+const botones = () => pregunta.opciones.map((o, i) => ({ x: 250 + i * 160, y: 330, w: 140, h: 80, o }));
+function dibujarPregunta() {
+  caja('#fff', 180, 90, 600, 360);
+  texto(pregunta.a + ' x ' + pregunta.b + ' = ?', 480, 210, 60); texto(pregunta.aviso, 480, 280, 24, '#00c');
+  for (const k of botones()) { caja('#ccc', k.x, k.y, k.w, k.h); texto(k.o, k.x + 70, k.y + 55, 40); }
+}
+function dibujarCartel(t, s) { caja('#fff', 180, 150, 600, 220); texto(t, 480, 250, 40); texto(s, 480, 310, 22); }
+
+function dibujar() {
+  dibujarFondo(); dibujarSuelo();
+  cofres.forEach(dibujarCofre); bichos.forEach(dibujarBicho); dibujarHeroe(); dibujarMarcador();
+  if (estado === 'pregunta') dibujarPregunta();
+  if (estado === 'menu') dibujarCartel('La cueva de las tablas', 'Abre los 5 cofres. Toca o pulsa Intro para empezar.');
+  if (estado === 'ganar') dibujarCartel('¡Lo has conseguido!', 'Puntos: ' + puntos + '. Toca para jugar otra vez.');
+  if (estado === 'perder') dibujarCartel('¡Uy! Otra vez será', 'Toca para volver a empezar.');
+}
+
+// ---------- CONTROLES: teclado, ratón y pantalla táctil ----------
+const mapa = { ArrowLeft: 'izq', ArrowRight: 'der', ArrowUp: 'salto', ' ': 'salto' };
+function seguir() { if (estado === 'menu') estado = 'jugando'; else if (estado === 'ganar' || estado === 'perder') empezar(); }
+addEventListener('keydown', e => {
+  if (mapa[e.key]) { teclas[mapa[e.key]] = true; e.preventDefault(); }
+  if (e.key === 'Enter') seguir();
+  if (estado === 'pregunta' && '123'.includes(e.key)) responder(+e.key - 1);
+});
+addEventListener('keyup', e => { if (mapa[e.key]) teclas[mapa[e.key]] = false; });
+c.addEventListener('pointerdown', e => {
+  const r = c.getBoundingClientRect(), a = (e.clientX - r.left) * c.width / r.width, b = (e.clientY - r.top) * c.height / r.height;
+  if (estado === 'pregunta') { botones().forEach((k, i) => { if (a > k.x && a < k.x + k.w && b > k.y && b < k.y + k.h) responder(i); }); return; }
+  if (estado !== 'jugando') return seguir();
+  teclas = {}; if (b < 270) teclas.salto = true; teclas[a < 480 ? 'izq' : 'der'] = true; // arriba salta, abajo anda
+});
+addEventListener('pointerup', () => { teclas = {}; });
+
+empezar();
+setInterval(() => { if (estado === 'jugando') mover(); }, 1000 / 60);
+(function bucle() { dibujar(); requestAnimationFrame(bucle); })();
+</script>
+</body>
+</html>
